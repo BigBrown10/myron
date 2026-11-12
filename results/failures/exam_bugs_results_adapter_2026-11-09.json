@@ -1,0 +1,408 @@
+{
+ "arm": "adapter",
+ "rows": [
+  {
+   "id": "scanny__python-pptx.278b47b1.lm_rewrite__z0xlj083",
+   "file_hit": false,
+   "gold_files": [
+    "src/pptx/chart/datalabel.py"
+   ],
+   "pred_files": [],
+   "judge_match": true
+  },
+  {
+   "id": "tornadoweb__tornado.d5ac65c1.func_pm_remove_assign__oerpl6il",
+   "file_hit": false,
+   "gold_files": [
+    "tornado/httpclient.py"
+   ],
+   "pred_files": []
+  },
+  {
+   "id": "rubik__radon.54b88e58.func_basic__4643uzuw",
+   "file_hit": false,
+   "gold_files": [
+    "radon/cli/tools.py"
+   ],
+   "pred_files": [
+    "main.py",
+    "radon.c",
+    "setup.py",
+    "test_file.py"
+   ],
+   "judge_match": true
+  },
+  {
+   "id": "seperman__deepdiff.ed252022.func_pm_remove_loop__0mv0vh4o",
+   "file_hit": true,
+   "gold_files": [
+    "deepdiff/delta.py"
+   ],
+   "pred_files": [
+    "deepdiff/delta.py"
+   ]
+  },
+  {
+   "id": "marshmallow-code__marshmallow.9716fc62.combine_file__ngnyfe96",
+   "file_hit": false,
+   "gold_files": [
+    "src/marshmallow/decorators.py"
+   ],
+   "pred_files": [],
+   "judge_match": true
+  },
+  {
+   "id": "pylint-dev__astroid.b114f6b5.func_pm_remove_loop__ccey94b0",
+   "file_hit": false,
+   "gold_files": [
+    "astroid/nodes/scoped_nodes/scoped_nodes.py"
+   ],
+   "pred_files": []
+  },
+  {
+   "id": "pandas-dev__pandas.95280573.func_pm_ctrl_invert_if__i98azprx",
+   "file_hit": false,
+   "gold_files": [
+    "pandas/core/arrays/arrow/array.py"
+   ],
+   "pred_files": [
+    "pandas/core/arrays/arrow.py"
+   ],
+   "judge_match": true
+  },
+  {
+   "id": "google__textfsm.c31b6007.func_basic__ajsqn8d7",
+   "file_hit": false,
+   "gold_files": [
+    "textfsm/parser.py"
+   ],
+   "pred_files": [
+    "textfsm/textfsm.py"
+   ]
+  },
+  {
+   "id": "tkrajina__gpxpy.09fc46b3.func_basic__0jl9oodv",
+   "file_hit": false,
+   "gold_files": [
+    "test.py"
+   ],
+   "pred_files": [
+    "geo.py"
+   ],
+   "judge_match": true
+  },
+  {
+   "id": "scanny__python-pptx.278b47b1.combine_file__azm9h28m",
+   "file_hit": false,
+   "gold_files": [
+    "src/pptx/presentation.py"
+   ],
+   "pred_files": []
+  },
+  {
+   "id": "wtforms__wtforms-605",
+   "file_hit": false,
+   "gold_files": [
+    "CHANGES.rst",
+    "src/wtforms/fields/core.py"
+   ],
+   "pred_files": [
+    "self.c",
+    "wtforms.fields.c",
+    "wtforms/fields/core.py"
+   ],
+   "judge_match": true
+  },
+  {
+   "id": "pypa__setuptools-1108",
+   "file_hit": false,
+   "gold_files": [
+    "setuptools/dist.py"
+   ],
+   "pred_files": []
+  },
+  {
+   "id": "paramiko__paramiko.23f92003.func_basic__31f1lo3s",
+   "file_hit": false,
+   "gold_files": [
+    "paramiko/sftp_file.py"
+   ],
+   "pred_files": [
+    "ssh.c"
+   ],
+   "judge_match": true
+  },
+  {
+   "id": "pydicom__pydicom.7d361b3d.combine_file__k987p19x",
+   "file_hit": false,
+   "gold_files": [
+    "src/pydicom/util/dump.py"
+   ],
+   "pred_files": []
+  },
+  {
+   "id": "rubik__radon.54b88e58.combine_file__34a07l8b",
+   "file_hit": false,
+   "gold_files": [
+    "radon/cli/tools.py"
+   ],
+   "pred_files": [
+    "block.c"
+   ],
+   "judge_match": true
+  },
+  {
+   "id": "pydata__patsy.a5d16484.func_basic__ffq2ckt5",
+   "file_hit": true,
+   "gold_files": [
+    "patsy/eval.py"
+   ],
+   "pred_files": [
+    "patsy/eval.py"
+   ]
+  },
+  {
+   "id": "adrienverge__yamllint.8513d9b9.combine_module__iqikguo8",
+   "file_hit": false,
+   "gold_files": [
+    "yamllint/rules/brackets.py",
+    "yamllint/rules/document_end.py"
+   ],
+   "pred_files": [],
+   "judge_match": true
+  },
+  {
+   "id": "pallets__jinja.ada0a9a6.func_basic__yveeosyq",
+   "file_hit": false,
+   "gold_files": [
+    "src/jinja2/meta.py"
+   ],
+   "pred_files": [
+    "jinja2/meta.py"
+   ]
+  },
+  {
+   "id": "scanny__python-pptx.278b47b1.func_basic__8d2df9oh",
+   "file_hit": false,
+   "gold_files": [
+    "src/pptx/opc/shared.py"
+   ],
+   "pred_files": [],
+   "judge_match": true
+  },
+  {
+   "id": "tweepy__tweepy.91a41c6e.func_pm_remove_assign__5abllwl8",
+   "file_hit": false,
+   "gold_files": [
+    "tweepy/models.py"
+   ],
+   "pred_files": []
+  },
+  {
+   "id": "aio-libs__async-timeout.d0baa9f1.func_basic__aqzl677s",
+   "file_hit": false,
+   "gold_files": [
+    "async_timeout/__init__.py"
+   ],
+   "pred_files": [],
+   "judge_match": true
+  },
+  {
+   "id": "sqlfluff__sqlfluff.50a1c4b6.func_pm_op_break_chains__nvxiwtk6",
+   "file_hit": false,
+   "gold_files": [
+    "src/sqlfluff/core/templaters/placeholder.py"
+   ],
+   "pred_files": [
+    "sqlfluff/core/templaters.py"
+   ]
+  },
+  {
+   "id": "seperman__deepdiff.ed252022.func_pm_remove_loop__705j05vm",
+   "file_hit": false,
+   "gold_files": [
+    "deepdiff/deephash.py"
+   ],
+   "pred_files": [],
+   "judge_match": true
+  },
+  {
+   "id": "stanfordnlp__dspy.651a4c71.func_pm_ctrl_shuffle__sfp972zt",
+   "file_hit": true,
+   "gold_files": [
+    "dspy/dsp/utils/dpr.py"
+   ],
+   "pred_files": [
+    "dspy/dsp/utils/dpr.py"
+   ]
+  },
+  {
+   "id": "marshmallow-code__webargs.dbde72fe.func_basic__j8yz1gsm",
+   "file_hit": false,
+   "gold_files": [
+    "src/webargs/aiohttpparser.py"
+   ],
+   "pred_files": [
+    "web.js"
+   ],
+   "judge_match": true
+  },
+  {
+   "id": "scoutapp__scout_apm_python-668",
+   "file_hit": true,
+   "gold_files": [
+    "CHANGELOG.md",
+    "src/scout_apm/core/backtrace.py"
+   ],
+   "pred_files": [
+    ".__file__.rs",
+    "src/scout_apm/core/backtrace.py"
+   ]
+  },
+  {
+   "id": "paramiko__paramiko.23f92003.combine_file__ajbzp8fh",
+   "file_hit": false,
+   "gold_files": [
+    "paramiko/ecdsakey.py"
+   ],
+   "pred_files": [],
+   "judge_match": true
+  },
+  {
+   "id": "facebookresearch__hydra.0f03eb60.lm_rewrite__fd507nww",
+   "file_hit": false,
+   "gold_files": [
+    "hydra/_internal/grammar/grammar_functions.py"
+   ],
+   "pred_files": []
+  },
+  {
+   "id": "django-money__django-money.835c1ab8.combine_module__0lhup9di",
+   "file_hit": false,
+   "gold_files": [
+    "djmoney/contrib/exchange/backends/base.py",
+    "djmoney/contrib/exchange/models.py"
+   ],
+   "pred_files": [
+    "djmoney.c"
+   ],
+   "judge_match": true
+  },
+  {
+   "id": "scanny__python-pptx.278b47b1.func_pm_ctrl_shuffle__w23xskz2",
+   "file_hit": false,
+   "gold_files": [
+    "src/pptx/text/text.py"
+   ],
+   "pred_files": [
+    "pptx/oxml/font.py"
+   ]
+  },
+  {
+   "id": "pygments__pygments.27649ebb.func_pm_op_break_chains__djyjb8xv",
+   "file_hit": false,
+   "gold_files": [
+    "pygments/formatters/html.py"
+   ],
+   "pred_files": [],
+   "judge_match": true
+  },
+  {
+   "id": "encode__starlette.db5063c2.combine_file__pwz9m9qi",
+   "file_hit": false,
+   "gold_files": [
+    "starlette/convertors.py"
+   ],
+   "pred_files": [
+    "starlette.c",
+    "starlette/converters.py"
+   ]
+  },
+  {
+   "id": "pytest-dev__iniconfig.16793ead.combine_module__qvvm0oht",
+   "file_hit": false,
+   "gold_files": [
+    "src/iniconfig/__init__.py",
+    "src/iniconfig/exceptions.py"
+   ],
+   "pred_files": [
+    "self.c"
+   ],
+   "judge_match": true
+  },
+  {
+   "id": "pydata__patsy.a5d16484.lm_rewrite__zyzy14zr",
+   "file_hit": false,
+   "gold_files": [
+    "patsy/categorical.py"
+   ],
+   "pred_files": []
+  },
+  {
+   "id": "life4__textdistance.c3aca916.func_basic__8i3sammb",
+   "file_hit": true,
+   "gold_files": [
+    "textdistance/algorithms/base.py"
+   ],
+   "pred_files": [
+    "textdistance/algorithms/base.py"
+   ],
+   "judge_match": true
+  },
+  {
+   "id": "burnash__gspread.a8be3b96.func_pm_remove_assign__eceew352",
+   "file_hit": false,
+   "gold_files": [
+    "gspread/worksheet.py"
+   ],
+   "pred_files": [
+    "gspread/spreadsheet.py"
+   ]
+  },
+  {
+   "id": "enthought__traits-929",
+   "file_hit": false,
+   "gold_files": [
+    "traits-stubs/traits-stubs/trait_types.pyi",
+    "traits/trait_types.py",
+    "traits/traits_listener.py"
+   ],
+   "pred_files": [
+    "src/constant.py"
+   ],
+   "judge_match": true
+  },
+  {
+   "id": "jaraco__inflect.c079a96a.lm_rewrite__pgq3cr03",
+   "file_hit": false,
+   "gold_files": [
+    "inflect/__init__.py"
+   ],
+   "pred_files": []
+  },
+  {
+   "id": "sqlfluff__sqlfluff.50a1c4b6.func_pm_op_swap__nxa8aaie",
+   "file_hit": false,
+   "gold_files": [
+    "src/sqlfluff/core/parser/segments/base.py"
+   ],
+   "pred_files": [
+    "core/parser/segments/base.py",
+    "sqlfluff.c"
+   ],
+   "judge_match": true
+  },
+  {
+   "id": "arp242__goatcounter.854b1dd2.func_pm_op_swap__0l2m2l2m",
+   "file_hit": false,
+   "gold_files": [
+    "pkg/geo/maxminddb/decoder.go"
+   ],
+   "pred_files": [
+    "decoder.go"
+   ]
+  }
+ ],
+ "file_hit_rate": 0.125,
+ "judge_match_rate": 1.0
+}

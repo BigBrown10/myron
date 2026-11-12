@@ -1,0 +1,120 @@
+[
+ {
+  "instance_id": "django__django-10554",
+  "solved": false,
+  "calls": 9,
+  "minutes": 9.3,
+  "grade_tail": "    order_by = self.get_order_by()\n               ^^^^^^^^^^^^^^^^^^^\n  File \"/app/repo/django/db/models/sql/compiler.py\", line 359, in get_order_by\n    raise DatabaseError('ORDER BY term does not match any column in the result set.')\ndjango.db.utils.DatabaseError: ORDER BY term does not match any column in the result set.\n",
+  "trace": [
+   "[1] $ python -m pytest tests/test_models.py -x -q 2>&1 | tail -20",
+   "[2] grep $ git grep -l \"union\" django/db/models/query.py",
+   "[3] read /app/repo/django/db/models/query.py 100-200",
+   "[4] grep $ git grep -l \"union\" django/db/models/sql/compiler.py",
+   "[5] read /app/repo/django/db/models/sql/compiler.py 100-200",
+   "[6] apply_diff FAILED",
+   "[7] apply_diff FAILED",
+   "[8] apply_diff FAILED",
+   "[9] apply_diff FAILED",
+   "[wall clock limit]"
+  ]
+ },
+ {
+  "instance_id": "django__django-10880",
+  "solved": false,
+  "calls": 6,
+  "minutes": 4.5,
+  "grade_tail": "\nFAILED (errors=1)\nDestroying test database for alias 'default'\u2026\nTesting against Django installed in '/app/repo/django'\nSystem check identified no issues (0 silenced).\n",
+  "trace": [
+   "[1] grep $ grep -n \"DISTINCT\" app/repo/django/db/models/expressions.py",
+   "[2] grep $ grep -n \"DISTINCT\" app/repo/django/db/models/aggregates.py",
+   "[3] grep $ grep -n \"DISTINCT\" app/repo/django/db/models/queries.py",
+   "[4] apply_diff FAILED",
+   "[5] apply_diff FAILED",
+   "[6] apply_diff FAILED",
+   "[max steps without submit]"
+  ]
+ },
+ {
+  "instance_id": "django__django-11066",
+  "solved": false,
+  "calls": 1,
+  "minutes": 3.9,
+  "grade_tail": "FAILED (failures=1)\nDestroying test database for alias 'default'...\nDestroying test database for alias 'other'...\nTesting against Django installed in '/app/repo/django'\nSystem check identified no issues (0 silenced).\n",
+  "trace": [
+   "[1] apply_diff FAILED",
+   "[max steps without submit]"
+  ]
+ },
+ {
+  "instance_id": "django__django-11099",
+  "solved": false,
+  "calls": 14,
+  "minutes": 5.3,
+  "grade_tail": "FAILED (failures=2, skipped=7)\nDestroying test database for alias 'default'...\nDestroying test database for alias 'other'...\nTesting against Django installed in '/app/repo/django'\nSystem check identified no issues (0 silenced).\n",
+  "trace": [
+   "[4] read contrib/auth/__init__.py 0-150",
+   "[5] read contrib/auth/__init__.py 1-15",
+   "[6] grep $ contrib/auth/__init__.py 'UsernameValidator'",
+   "[7] read contrib/auth/validators.py 0-50",
+   "[8] read contrib/auth/validators.py 1-50",
+   "[9] read contrib/auth/__init__.py 0-50",
+   "[10] read contrib/auth/__init__.py 1-50",
+   "[11] read contrib/auth/validators.py 0-100",
+   "[12] read contrib/auth/validators.py 1-100",
+   "[13] grep $ contrib/auth/validators.py 'Username'",
+   "[14] grep $ contrib/auth/__init__.py 'Username'",
+   "[max steps without submit]"
+  ]
+ },
+ {
+  "instance_id": "django__django-11119",
+  "solved": false,
+  "calls": 5,
+  "minutes": 3.7,
+  "grade_tail": "Ran 1370 tests in 12.649s\n\nFAILED (failures=2, skipped=5)\nTesting against Django installed in '/app/repo/django'\nSystem check identified no issues (0 silenced).\n",
+  "trace": [
+   "[1] grep $ Engine.render_to_string",
+   "[2] grep $ render_to_string",
+   "[3] grep $ autoescape",
+   "[4] grep $ Context",
+   "[5] apply_diff FAILED",
+   "[max steps without submit]"
+  ]
+ },
+ {
+  "instance_id": "django__django-11138",
+  "solved": false,
+  "calls": 7,
+  "minutes": 6.3,
+  "grade_tail": "\nFAILED (failures=1, skipped=8)\nDestroying test database for alias 'default'...\nTesting against Django installed in '/app/repo/django'\nSystem check identified no issues (0 silenced).\n",
+  "trace": [
+   "[1] grep $ \"TIME_ZONE\"",
+   "[2] grep $ \"USE_TZ\"",
+   "[3] grep $ \"timezone.make_aware\"",
+   "[4] grep $ \"DATABASES\"",
+   "[5] grep $ \"USE_TZ\" /app/repo/django/db/backends/mysql/operations.py",
+   "[6] grep $ \"TIME_ZONE\" /app/repo/django/db/backends/mysql/operations.py",
+   "[7] $ python -m pytest django/db/backends/mysql/operations.py -x -q 2>&1 | tail -20",
+   "[max steps without submit]"
+  ]
+ },
+ {
+  "instance_id": "django__django-11141",
+  "solved": false,
+  "calls": 9,
+  "minutes": 10.8,
+  "grade_tail": "FAILED (errors=1)\nDestroying test database for alias 'default'...\nDestroying test database for alias 'other'...\nTesting against Django installed in '/app/repo/django'\nSystem check identified no issues (0 silenced).\n",
+  "trace": [
+   "[1] grep $ \"migrations\"",
+   "[2] grep $ \"__file__\"",
+   "[3] read \"/app/repo/django/core/management/commands/migrate.py\" 0-150",
+   "[4] read \"/app/repo/django/core/management/commands/migrate.py\" 1-150",
+   "[5] read \"/app/repo/django/core/management/commands/migrate.py\" 100-150",
+   "[6] read \"/app/repo/django/core/management/commands/migrate.py\" 50-100",
+   "[7] read \"/app/repo/django/core/management/commands/migrate.py\" 150-200",
+   "[8] read \"/app/repo/django/core/management/commands/migrate.py\" 200-250",
+   "[9] read \"/app/repo/django/core/management/commands/migrate.py\" 0-50",
+   "[wall clock limit]"
+  ]
+ }
+]

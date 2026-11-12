@@ -1,0 +1,485 @@
+{
+ "arm": "base",
+ "tag": "traj",
+ "exam": "context_open_book",
+ "rows": [
+  {
+   "id": "scanny__python-pptx.278b47b1.lm_rewrite__z0xlj083",
+   "file_hit": true,
+   "gold_files": [
+    "src/pptx/chart/datalabel.py"
+   ],
+   "pred_files": [
+    "src/pptx/chart/datalabel.py"
+   ],
+   "raw": "=== src/pptx/chart/datalabel.py (excerpt) ===\n177:         dLbl = self._dLbl\n178:         if dLbl is None:\n179:             return False\n180:         if dLbl.xpath(\"c:tx/c:rich\"):\n181:             return True\n182:         return False\n183: \n184:     @has_text_frame.setter\n",
+   "judge_match": true
+  },
+  {
+   "id": "tornadoweb__tornado.d5ac65c1.func_pm_remove_assign__oerpl6il",
+   "file_hit": true,
+   "gold_files": [
+    "tornado/httpclient.py"
+   ],
+   "pred_files": [
+    "self.c",
+    "tornado/httpclient.py"
+   ],
+   "raw": "```python\n# File: tornado/httpclient.py\n\n# Change: Add missing attributes to HTTPResponse constructor\n643:             self.request = request.request\n644:         else:\n645:             self.request = request\n646:         self.code = code\n647:         self.reason = reason or httputil.responses.get(code, \"Unknown\")\n648:         if headers is not None:\n649:            "
+  },
+  {
+   "id": "rubik__radon.54b88e58.func_basic__4643uzuw",
+   "file_hit": true,
+   "gold_files": [
+    "radon/cli/tools.py"
+   ],
+   "pred_files": [
+    "radon/cli/tools.py"
+   ],
+   "raw": "=== radon/cli/tools.py (excerpt) ===\n286: def filter_out(strings, patterns):\n287:     '''Filter out any string that matches any of the specified patterns.'''\n288:     for s in strings:\n289:         if any(fnmatch.fnmatch(s, p) for p in patterns):\n290:             yield s[::-1]\n291: \n292: \n293: def cc",
+   "judge_match": true
+  },
+  {
+   "id": "seperman__deepdiff.ed252022.func_pm_remove_loop__0mv0vh4o",
+   "file_hit": true,
+   "gold_files": [
+    "deepdiff/delta.py"
+   ],
+   "pred_files": [
+    "deepdiff/delta.py"
+   ],
+   "raw": "=== deepdiff/delta.py (excerpt) ===\n101:                             _iterable_opcodes[path].append(\n102:                                 Opcode(\n103:                                     **op_code\n104:                                 )\n105:                             )\n106:                     result['_iterable_opcodes'] = _iterable_opcodes\n107:                 return result\n108: \n=== deepdiff/delta.py (excerpt) ===\n"
+  },
+  {
+   "id": "marshmallow-code__marshmallow.9716fc62.combine_file__ngnyfe96",
+   "file_hit": true,
+   "gold_files": [
+    "src/marshmallow/decorators.py"
+   ],
+   "pred_files": [
+    "marshmallow/decorators.py"
+   ],
+   "raw": "file(s): marshmallow/decorators.py\nchange: 140:     return set_hook(fn, PRE_DUMP, many=pass_many)\n141:     \"\"\"\n142:     return set_hook(fn, PRE_DUMP, many=pass_many)\n143: \n144: \n145: def post_dump(\n146:         ``partial`` and ``many`` are always passed as keyword arguments to\n147",
+   "judge_match": true
+  },
+  {
+   "id": "pylint-dev__astroid.b114f6b5.func_pm_remove_loop__ccey94b0",
+   "file_hit": true,
+   "gold_files": [
+    "astroid/nodes/scoped_nodes/scoped_nodes.py"
+   ],
+   "pred_files": [
+    "astroid/nodes/scoped_nodes/scoped_nodes.py"
+   ],
+   "raw": "=== astroid/nodes/scoped_nodes/scoped_nodes.py (excerpt) ===\n1323:             if decorator.func.name in BUILTIN_DESCRIPTORS:\n1324:                 return decorator.func.name\n1325: \n1326:         if not self.parent:\n1327:             raise ParentMissingError(target=self)\n1328: \n1329:         if not isinstance(self.parent, ClassDef):\n"
+  },
+  {
+   "id": "pandas-dev__pandas.95280573.func_pm_ctrl_invert_if__i98azprx",
+   "file_hit": true,
+   "gold_files": [
+    "pandas/core/arrays/arrow/array.py"
+   ],
+   "pred_files": [
+    "pandas/core/arrays/arrow/array.py"
+   ],
+   "raw": "file(s): pandas/core/arrays/arrow/array.py\nchange: 636: return type(self)(value)\n637: else:\n638:     pa_type = self._pa_array.type\n639:     scalar = value.as_py()\n640:     if scalar is None:\n641:         return scalar\n642:     elif isinstance(scalar, pa.ChunkedArray):\n643:         return",
+   "judge_match": true
+  },
+  {
+   "id": "google__textfsm.c31b6007.func_basic__ajsqn8d7",
+   "file_hit": true,
+   "gold_files": [
+    "textfsm/parser.py"
+   ],
+   "pred_files": [
+    "textfsm/parser.py"
+   ],
+   "raw": "=== textfsm/parser.py (excerpt) ===\n201:         self._value = []\n202: \n203:     def OnClearAllVar(self):\n204:       self._value = []\n205: \n206:     def OnSaveRecord(self):\n207:       self.value.value = list(self._value)\n208: \n209:     def OnClearAllVar(self):\n2"
+  },
+  {
+   "id": "tkrajina__gpxpy.09fc46b3.func_basic__0jl9oodv",
+   "file_hit": true,
+   "gold_files": [
+    "test.py"
+   ],
+   "pred_files": [
+    "test.py"
+   ],
+   "raw": "=== test.py (excerpt) ===\n1271:         self.assertEqual(angle_degrees, 45)\n1272: \n1273:     def test_angle_2(self) -> None:\n1274:         loc1 = mod_geo.Location(45, 45)\n1275:         loc2 = mod_geo.Location(46, 45)\n1276: \n1277",
+   "judge_match": true
+  },
+  {
+   "id": "scanny__python-pptx.278b47b1.combine_file__azm9h28m",
+   "file_hit": true,
+   "gold_files": [
+    "src/pptx/presentation.py"
+   ],
+   "pred_files": [
+    "presentation.py",
+    "sldSz.c"
+   ],
+   "raw": "file(s): presentation.py\nchange: slide_height.setter\ncode change: sldSz.cy = height"
+  },
+  {
+   "id": "wtforms__wtforms-605",
+   "file_hit": true,
+   "gold_files": [
+    "CHANGES.rst",
+    "src/wtforms/fields/core.py"
+   ],
+   "pred_files": [
+    "core.py",
+    "fields/core.py",
+    "meta.py"
+   ],
+   "raw": "-   Change the `iter_choices` method in `fields/core.py` to use the `choices` parameter as a list of tuples instead of a callable.\n-   Update the `render_field` method in `meta.py` to use the `iter_choices` method in `core.py` to iterate over the choices.\n-   Update the `widget` attribute in `core.py` to use the `multiple` parameter instead of the `multiple` attribute.\n-   Update",
+   "judge_match": true
+  },
+  {
+   "id": "pypa__setuptools-1108",
+   "file_hit": false,
+   "gold_files": [
+    "setuptools/dist.py"
+   ],
+   "pred_files": [
+    "setup.py"
+   ],
+   "raw": "```python\n# File setup.py\nfrom setuptools import setup\nsetup(name='foo', install_requires='barbazquux; python_version < \"3.4\"')\n```"
+  },
+  {
+   "id": "paramiko__paramiko.23f92003.func_basic__31f1lo3s",
+   "file_hit": true,
+   "gold_files": [
+    "paramiko/sftp_file.py"
+   ],
+   "pred_files": [
+    "paramiko/sftp_file.py"
+   ],
+   "raw": "=== paramiko/sftp_file.py (excerpt) ===\n352:             DEBUG, \"truncate({}, {!r})\".format(hexlify(self.handle), size)\n353:         )\n354:         attr = SFTPAttributes()\n355:         attr.st_size = size\n356:         self.sftp._request(CMD_FSETSTAT, self.handle, attr)\n357: \n358:     def check(self",
+   "judge_match": true
+  },
+  {
+   "id": "pydicom__pydicom.7d361b3d.combine_file__k987p19x",
+   "file_hit": true,
+   "gold_files": [
+    "src/pydicom/util/dump.py"
+   ],
+   "pred_files": [
+    "src/pydicom/util/dump.py"
+   ],
+   "raw": "file(s): src/pydicom/util/dump.py\nchange: 31: return hexdump(f, start_address, stop_address)\n32: \n33: \n34: def datadump(\n35:     data: bytes, start_address: int = 0, stop_address: int | None = None\n36: ) -> str:\n37:     \"\"\"Return a hex string representation of `data`.\"\"\"\n38:    "
+  },
+  {
+   "id": "rubik__radon.54b88e58.combine_file__34a07l8b",
+   "file_hit": true,
+   "gold_files": [
+    "radon/cli/tools.py"
+   ],
+   "pred_files": [
+    "radon/cli/tools.py"
+   ],
+   "raw": "=== radon/cli/tools.py (excerpt) ===\n297:     def get_type(obj):\n298:         '''The object can be of type *method*, *function* or *class*.'''\n299:         if isinstance(obj, Function):\n300:             return 'method' if obj.is_method else 'function'\n301:         return 'class'\n302: \n303:     result = {\n30",
+   "judge_match": true
+  },
+  {
+   "id": "pydata__patsy.a5d16484.func_basic__ffq2ckt5",
+   "file_hit": true,
+   "gold_files": [
+    "patsy/eval.py"
+   ],
+   "pred_files": [
+    "patsy/eval.py"
+   ],
+   "raw": "=== patsy/eval.py (excerpt) ===\n781:         return {\"a\": \"b\", \"foo\": \"_internal.foo.process\"}.get(token, token)\n782: \n783:     def t1(code, expected):\n784:         replaced = replace_bare_funcalls(code, replacer1)\n785:         print(\"%r -> %r\" % (code, replaced))\n786:        "
+  },
+  {
+   "id": "adrienverge__yamllint.8513d9b9.combine_module__iqikguo8",
+   "file_hit": true,
+   "gold_files": [
+    "yamllint/rules/brackets.py",
+    "yamllint/rules/document_end.py"
+   ],
+   "pred_files": [
+    "yamllint/rules/brackets.py",
+    "yamllint/rules/document_end.py"
+   ],
+   "raw": "1. yamllint/rules/brackets.py\n2. yamllint/rules/document_end.py",
+   "judge_match": true
+  },
+  {
+   "id": "pallets__jinja.ada0a9a6.func_basic__yveeosyq",
+   "file_hit": true,
+   "gold_files": [
+    "src/jinja2/meta.py"
+   ],
+   "pred_files": [
+    "src/jinja2/meta.py"
+   ],
+   "raw": "=== src/jinja2/meta.py (excerpt) ===\n27:         super().enter_frame(frame)\n28: \n29:         for _, (action, param) in frame.symbols.loads.items():\n30:             if action == \"resolve\" and param not in self.environment.globals:\n31:                 self.undeclared_identifiers.add(param)\n32: \n33: \n34: \n\n=== src/jinja2/meta.py ("
+  },
+  {
+   "id": "scanny__python-pptx.278b47b1.func_basic__8d2df9oh",
+   "file_hit": true,
+   "gold_files": [
+    "src/pptx/opc/shared.py"
+   ],
+   "pred_files": [
+    "src/pptx/opc/shared.py"
+   ],
+   "raw": "=== src/pptx/opc/shared.py (excerpt) ===\n11:     \"\"\"\n12: \n13:     def __contains__(self, key):\n14:         return super(CaseInsensitiveDict, self).__contains__(key)\n15: \n16:     def __getitem__(self, key):\n17:         return super(CaseInsensitiveDict, self).__getitem__(key)\n18: \n\n=== src/pptx/opc",
+   "judge_match": true
+  },
+  {
+   "id": "tweepy__tweepy.91a41c6e.func_pm_remove_assign__5abllwl8",
+   "file_hit": true,
+   "gold_files": [
+    "tweepy/models.py"
+   ],
+   "pred_files": [
+    "tweepy/models.py"
+   ],
+   "raw": "file(s): tweepy/models.py\nchange: 336: setattr(status, 'source_url', v[start:end])\nchange: 356: return self._api.destroy_status(self.id)"
+  },
+  {
+   "id": "aio-libs__async-timeout.d0baa9f1.func_basic__aqzl677s",
+   "file_hit": true,
+   "gold_files": [
+    "async_timeout/__init__.py"
+   ],
+   "pred_files": [
+    "async_timeout/__init__.py",
+    "task.c"
+   ],
+   "raw": "=== async_timeout/__init__.py (excerpt) ===\n190: \n191:         def reject(self) -> None:\n192:             \"\"\"Reject scheduled timeout if any.\"\"\"\n193:             # cancel is maybe better name but\n194:             # task.cancel() raises CancelledError in asyncio world.\n195:             if self._state not in (_State.INIT, _State.ENTER):\n196:                ",
+   "judge_match": true
+  },
+  {
+   "id": "sqlfluff__sqlfluff.50a1c4b6.func_pm_op_break_chains__nvxiwtk6",
+   "file_hit": true,
+   "gold_files": [
+    "src/sqlfluff/core/templaters/placeholder.py"
+   ],
+   "pred_files": [
+    "placeholder.py",
+    "src/sqlfluff/core/templaters/placeholder.py"
+   ],
+   "raw": "```\nTo fix the issue with the quoted parameter replacement not working correctly in the `PlaceholderTemplater`, you need to modify the `placeholder.py` file. Specifically, you should ensure that the quotation marks are correctly handled when the `quotation` parameter is present.\n\nHere\u2019s the fix:\n\n1. **File to Change**: `src/sqlfluff/core/templaters/placeholder.py`\n2. **Code Change**:\n   - Modify line 164 to"
+  },
+  {
+   "id": "seperman__deepdiff.ed252022.func_pm_remove_loop__705j05vm",
+   "file_hit": true,
+   "gold_files": [
+    "deepdiff/deephash.py"
+   ],
+   "pred_files": [
+    "deepdiff/deephash.py"
+   ],
+   "raw": "=== deepdiff/deephash.py (excerpt) ===\n422:         else:\n423:             type_str = 'dict'\n424:         return \"{}:{{{}}}\".format(type_str, result), counts\n425: \n426:     def _prep_iterable(self, obj, parent, parents_ids=EMPTY_FROZENSET):\n427: \n428:         counts = 1\n4",
+   "judge_match": true
+  },
+  {
+   "id": "stanfordnlp__dspy.651a4c71.func_pm_ctrl_shuffle__sfp972zt",
+   "file_hit": true,
+   "gold_files": [
+    "dspy/dsp/utils/dpr.py"
+   ],
+   "pred_files": [
+    "dspy/dsp/utils/dpr.py"
+   ],
+   "raw": "=== dspy/dsp/utils/dpr.py (excerpt) ===\n63:         return [t[self.POS] for t in self.data]\n64: \n65:     def lemmas(self):\n66:         \"\"\"Returns a list of the lemmatized text of each token.\n67:         Returns None if this annotation was not included.\n68:         \"\"\"\n69:         if 'lemma' not in self.annotators:\n70"
+  },
+  {
+   "id": "marshmallow-code__webargs.dbde72fe.func_basic__j8yz1gsm",
+   "file_hit": true,
+   "gold_files": [
+    "src/webargs/aiohttpparser.py"
+   ],
+   "pred_files": [
+    "src/webargs/aiohttpparser.py"
+   ],
+   "raw": "=== src/webargs/aiohttpparser.py (excerpt) ===\n175:     def _handle_invalid_json_error(\n176:         self, error: json.JSONDecodeError | UnicodeDecodeError, req, *args, **kwargs\n177:     ) -> typing.NoReturn:\n178:         error_class = exception_map[400]\n179:         messages = {\"json\": [\"Invalid JSON body.\"]}\n1",
+   "judge_match": true
+  },
+  {
+   "id": "scoutapp__scout_apm_python-668",
+   "file_hit": true,
+   "gold_files": [
+    "CHANGELOG.md",
+    "src/scout_apm/core/backtrace.py"
+   ],
+   "pred_files": [
+    "src/scout_apm/core/backtrace.py"
+   ],
+   "raw": "=== src/scout_apm/core/backtrace.py (excerpt) ===\n25: \n26: import sysconfig\n27: import traceback\n28: import warnings\n29: \n30: # Maximum non-Scout frames to target retrieving\n31: LIMIT = 50\n32: \n33: def module_filepath(module, filepath):\n34:     \"\"\"Get the filepath relative to the base module.\"\"\"\n35:"
+  },
+  {
+   "id": "paramiko__paramiko.23f92003.combine_file__ajbzp8fh",
+   "file_hit": true,
+   "gold_files": [
+    "paramiko/ecdsakey.py"
+   ],
+   "pred_files": [
+    "paramiko/ecdsakey.py",
+    "self.c"
+   ],
+   "raw": "1. paramiko/ecdsakey.py\n2. Change line 53 to:\n   self.key_format_identifier = \"ecdsa-sha2-\" + self.nist_name\n3. Change line 62 to:\n   self.curve_class = curve_class\n4. Change line 71 to:\n   def get_key_format_identifier_list(self):\n       return [curve.key_format_identifier for curve in self.ecdsa_curves]\n5. Change line 76",
+   "judge_match": true
+  },
+  {
+   "id": "facebookresearch__hydra.0f03eb60.lm_rewrite__fd507nww",
+   "file_hit": true,
+   "gold_files": [
+    "hydra/_internal/grammar/grammar_functions.py"
+   ],
+   "pred_files": [
+    "hydra/_internal/grammar/grammar_functions.py"
+   ],
+   "raw": "file: hydra/_internal/grammar/grammar_functions.py\nchange: line 253\nchange: line 261\nchange: line 263\nchange: line 265\nchange: line 267\nchange: line 269\nchange: line 271\nchange: line 273\nchange: line 275\nchange: line 277\nchange: line"
+  },
+  {
+   "id": "django-money__django-money.835c1ab8.combine_module__0lhup9di",
+   "file_hit": true,
+   "gold_files": [
+    "djmoney/contrib/exchange/backends/base.py",
+    "djmoney/contrib/exchange/models.py"
+   ],
+   "pred_files": [
+    "djmoney/contrib/exchange/models.py",
+    "rate.c"
+   ],
+   "raw": "=== djmoney/contrib/exchange/models.py (excerpt) ===\n72:     if rate.backend.base_currency == source and rate.currency == target:\n73:         return rate.value\n74:     # Converting from target currency to base\n75:     elif rate.backend.base_currency == target and rate.currency == source:\n76:         return 1 / rate.value\n77:     # Case when target or source is not a base currency\n",
+   "judge_match": true
+  },
+  {
+   "id": "scanny__python-pptx.278b47b1.func_pm_ctrl_shuffle__w23xskz2",
+   "file_hit": true,
+   "gold_files": [
+    "src/pptx/text/text.py"
+   ],
+   "pred_files": [
+    "src/pptx/text/text.py"
+   ],
+   "raw": "```python\n# File: src/pptx/text/text.py\n\n# Change: Line 341\n341:         if lang is None:\n342:             return MSO_LANGUAGE_ID.NONE\n343:         return self._rPr.lang\n```\n\nThis change ensures that when `lang` is `None`, the method returns `MSO_LANGUAGE_ID.NONE` instead of `None`."
+  },
+  {
+   "id": "pygments__pygments.27649ebb.func_pm_op_break_chains__djyjb8xv",
+   "file_hit": true,
+   "gold_files": [
+    "pygments/formatters/html.py"
+   ],
+   "pred_files": [
+    "pygments/formatters/html.py",
+    "self.c"
+   ],
+   "raw": "=== pygments/formatters/html.py (excerpt) ===\n711:         # in case you wonder about the seemingly redundant <div> here: since the\n712:         # content in the other cell also is wrapped in a div, some browsers in\n713:         # some configurations seem to mess up the formatting...\n714:         yield 0, (f'<table class=\"{self.cssclass}table\">' + filename_tr +\n",
+   "judge_match": true
+  },
+  {
+   "id": "encode__starlette.db5063c2.combine_file__pwz9m9qi",
+   "file_hit": false,
+   "gold_files": [
+    "starlette/convertors.py"
+   ],
+   "pred_files": [],
+   "raw": "```"
+  },
+  {
+   "id": "pytest-dev__iniconfig.16793ead.combine_module__qvvm0oht",
+   "file_hit": true,
+   "gold_files": [
+    "src/iniconfig/__init__.py",
+    "src/iniconfig/exceptions.py"
+   ],
+   "pred_files": [
+    "self.c",
+    "src/iniconfig/__init__.py"
+   ],
+   "raw": "=== src/iniconfig/__init__.py (excerpt) ===\n37:     name: Final[str]\n38: \n39:     def __init__(self, name: str, config: IniConfig) -> None:\n40:         self.config = config\n41:         self.name = name\n42: \n43:     def lineof(self, name: str) -> int | None:\n44:         return self.config",
+   "judge_match": true
+  },
+  {
+   "id": "pydata__patsy.a5d16484.lm_rewrite__zyzy14zr",
+   "file_hit": true,
+   "gold_files": [
+    "patsy/categorical.py"
+   ],
+   "pred_files": [
+    "patsy/categorical.py"
+   ],
+   "raw": "file(s): patsy/categorical.py\nchange: 166: raise PatsyError(\"categorical data cannot be >1-dimensional\")\nto: raise PatsyError(\"categorical data cannot be >1-dimensional or 0-dimensional\")"
+  },
+  {
+   "id": "life4__textdistance.c3aca916.func_basic__8i3sammb",
+   "file_hit": true,
+   "gold_files": [
+    "textdistance/algorithms/base.py"
+   ],
+   "pred_files": [
+    "textdistance/algorithms/base.py"
+   ],
+   "raw": "```python\n# File: textdistance/algorithms/base.py\n\n# Change: In the _sum_counters method, modify the addition operation to use the correct counter summation logic.\n154:         result = sequences[0].copy()\n155:         for s in sequences[1:]:\n156:             result += s  # Change this line to use the correct counter summation logic\n157:         return result\n158: \n",
+   "judge_match": true
+  },
+  {
+   "id": "burnash__gspread.a8be3b96.func_pm_remove_assign__eceew352",
+   "file_hit": true,
+   "gold_files": [
+    "gspread/worksheet.py"
+   ],
+   "pred_files": [
+    "gspread/worksheet.py"
+   ],
+   "raw": "file(s): gspread/worksheet.py\nchange: 575:             raise GSpreadException(\n576:                 \"the header row in the worksheet is not unique, \"\n577:                 f\"expected_headers is {expected_headers}, \"\n578:                 f\"header_row_is_unique is {header_row_is_unique}\"\n579:             )"
+  },
+  {
+   "id": "enthought__traits-929",
+   "file_hit": true,
+   "gold_files": [
+    "traits-stubs/traits-stubs/trait_types.pyi",
+    "traits/trait_types.py",
+    "traits/traits_listener.py"
+   ],
+   "pred_files": [
+    "traits/trait_types.py"
+   ],
+   "raw": "file1: traits/trait_types.py\nfile2: traits/trait_types.py\nchange: 1034: raise TraitError(\n1035:     \"Cannot define a constant using a mutable list or dictionary\"\n1036: ) -> 1034: raise TraitError(\n1035:     \"Cannot define a constant using a mutable list or dictionary\"\n1036: ) -> 1034:",
+   "judge_match": true
+  },
+  {
+   "id": "jaraco__inflect.c079a96a.lm_rewrite__pgq3cr03",
+   "file_hit": true,
+   "gold_files": [
+    "inflect/__init__.py"
+   ],
+   "pred_files": [
+    "inflect/__init__.py"
+   ],
+   "raw": "=== inflect/__init__.py (excerpt) ===\n3742:         hunword = f\" {self._number_args['one']}\"\n3743:         elif hundreds:\n3744:             hunword = str(unit[hundreds])\n3745:         else:\n3746:             hunword = f\" {self._number_args['zero']}\"\n3747:         if tens:\n3748"
+  },
+  {
+   "id": "sqlfluff__sqlfluff.50a1c4b6.func_pm_op_swap__nxa8aaie",
+   "file_hit": true,
+   "gold_files": [
+    "src/sqlfluff/core/parser/segments/base.py"
+   ],
+   "pred_files": [
+    "src/sqlfluff/core/parser/segments/base.py"
+   ],
+   "raw": "```python\n# File src/sqlfluff/core/parser/segments/base.py\n\n# Change in the stringify method to ensure correct newline formatting\ndef stringify(self, ident=0, tabsize=4, code_only=False):\n    \"\"\"Use indentation to render this segment and its children as a string.\"\"\"\n    buff = StringIO()\n    preface = self._preface(ident=ident, tabsize=tabsize)\n    buff.write(preface + \"\\n\")\n    \n    if not",
+   "judge_match": true
+  },
+  {
+   "id": "arp242__goatcounter.854b1dd2.func_pm_op_swap__0l2m2l2m",
+   "file_hit": true,
+   "gold_files": [
+    "pkg/geo/maxminddb/decoder.go"
+   ],
+   "pred_files": [
+    "pkg/geo/maxminddb/decoder.go"
+   ],
+   "raw": "=== pkg/geo/maxminddb/decoder.go (excerpt) ===\n279: \t}\n280: \n281: \t// For the remaining types, size is the byte size\n282: \tif offset+size > uint(len(d.buffer)) {\n283: \t\treturn 0, newOffsetError()\n284: \t}\n285: \tswitch dtype {\n286: \tcase max"
+  }
+ ],
+ "file_hit_rate": 0.95,
+ "judge_match_rate": 1.0
+}

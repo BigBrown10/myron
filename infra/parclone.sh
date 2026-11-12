@@ -1,5 +1,5 @@
 #!/bin/bash
-# parclone.sh — kill the slow sequential sweep, parallel-clone all 150 repos,
+# parclone.sh - kill the slow sequential sweep, parallel-clone all 150 repos,
 # then relaunch big_sweep.sh (its clone step skips existing dirs instantly).
 cd /workspace
 PY=/venv/main/bin/python

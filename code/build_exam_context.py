@@ -1,8 +1,8 @@
-"""build_exam_context.py — build the OPEN-BOOK version of the bug exam.
+"""build_exam_context.py - build the OPEN-BOOK version of the bug exam.
 
 The curriculum is grounded (issue + failing tests + RELEVANT CODE excerpts
 from the gold patch's pre-image), but the exam was closed-book: report only.
-So the exam tests a different skill than what lessons teach — that's one
+So the exam tests a different skill than what lessons teach - that's one
 reason file_hit sat at 12-15%.
 
 This rewrites the same 40 exam ids with the SAME RELEVANT CODE extraction
@@ -10,7 +10,7 @@ used for training (ground_pairs.py, byte-identical extractor). Zero
 curriculum leak: excerpts come from each exam row's OWN gold patch pre-image;
 the gold patch itself is never shown, only the buggy code it edits.
 
-Output: exam_bugs_context.jsonl — same fields as exam_bugs.jsonl plus
+Output: exam_bugs_context.jsonl - same fields as exam_bugs.jsonl plus
 "grounding" (the RELEVANT CODE block).
 """
 import json
@@ -41,7 +41,7 @@ def main():
         for r in out:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
     print(f"open-book exam: {len(out)} rows written "
-          f"({dropped} dropped — no extractable pre-image)")
+          f"({dropped} dropped - no extractable pre-image)")
 
 
 if __name__ == "__main__":

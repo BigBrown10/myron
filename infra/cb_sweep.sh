@@ -1,5 +1,5 @@
 #!/bin/bash
-# cb_sweep.sh — the 3 closed-book arms on the LARGE exam (fix: EXAM_FILE env).
+# cb_sweep.sh - the 3 closed-book arms on the LARGE exam (fix: EXAM_FILE env).
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 export HF_HUB_OFFLINE=0
 export TOKENIZERS_PARALLELISM=false

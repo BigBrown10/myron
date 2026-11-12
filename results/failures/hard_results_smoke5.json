@@ -1,0 +1,67 @@
+{
+ "arm": "base",
+ "rows": [
+  {
+   "id": "pytest-dev__pytest-xdist-901",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "changelog/555.improvement.rst",
+    "src/xdist/dsession.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX:"
+  },
+  {
+   "id": "pandas-dev__pandas-49212",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "doc/source/whatsnew/v1.5.3.rst",
+    "pandas/io/formats/style.py",
+    "pandas/io/formats/style_render.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed: .rst\r\n```\n</details>"
+  },
+  {
+   "id": "pytest-dev__pytest-xdist-901",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "changelog/555.improvement.rst",
+    "src/xdist/dsession.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX:"
+  },
+  {
+   "id": "pandas-dev__pandas-49212",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "doc/source/whatsnew/v1.5.3.rst",
+    "pandas/io/formats/style.py",
+    "pandas/io/formats/style_render.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed: .rst\r\n```\n</details>"
+  },
+  {
+   "id": "qiskit__qiskit-11432",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "qiskit/circuit/quantumcircuit.py",
+    "releasenotes/notes/assign-by-name-305f2bbf89099174.yaml",
+    "releasenotes/notes/fix-circuit-compose-duplicate-59de6c1c51f58e54.yaml"
+   ],
+   "pred_files": [
+    "/tests/benchmark.py",
+    "cratedocs/Cargo.tomo"
+   ],
+   "raw": "FIX: File(s) that must be changed: /tests/benchmark.py\ncratedocs/Cargo.tomo"
+  }
+ ],
+ "file_hit_rate": 0.0
+}

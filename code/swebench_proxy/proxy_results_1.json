@@ -1,0 +1,23 @@
+[
+ {
+  "instance_id": "django__django-13406",
+  "solved": false,
+  "calls": 19,
+  "minutes": 3.8,
+  "grade_tail": "\nFAILED (failures=4)\nDestroying test database for alias 'default'...\nTesting against Django installed in '/app/repo/django'\nSystem check identified no issues (0 silenced).\n",
+  "trace": [
+   "[9] read /app/repo/django/db/models/query.py 190-210",
+   "[10] read /app/repo/django/db/models/query.py 820-850",
+   "[11] $ python -c \"import pickle; from django.db import models; from django.db.models import Sum; ",
+   "[12] $ cat <<EOF > reproduce_issue.py\nimport os\nimport sys\nimport pickle\nimport django\nfrom djang",
+   "[13] $ python -c \"import django; from django.conf import settings; settings.configure(DATABASES={",
+   "[14] $ python -c \"import django; from django.conf import settings; settings.configure(DATABASES={",
+   "[15] $ python -c \"import django; from django.conf import settings; settings.configure(DATABASES={",
+   "[16] $ python -c \"import django; from django.conf import settings; settings.configure(DATABASES={",
+   "[17] $ python -c \"import django; from django.conf import settings; settings.configure(DATABASES={",
+   "[18] $ cat <<EOF > reproduce.py\nimport os\nimport pickle\nimport django\nfrom django.conf import set",
+   "[19] $ cat <<EOF > reproduce.py\nimport os\nimport pickle\nimport django\nfrom django.conf import set",
+   "[max steps without submit]"
+  ]
+ }
+]

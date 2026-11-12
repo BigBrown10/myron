@@ -1,0 +1,139 @@
+[
+ {
+  "instance_id": "django__django-15161",
+  "solved": false,
+  "calls": 11,
+  "minutes": 4.0,
+  "grade_tail": "Ran 799 tests in 73.623s\n\nFAILED (failures=3, skipped=2, expected failures=1)\nDestroying test database for alias 'default'...\nDestroying test database for alias 'other'...\n",
+  "trace": [
+   "[1] $ grep -n \"def deconstruct\" django/db/models/expressions.py | head -n 20",
+   "[2] $ grep -r \"def deconstruct\" django/db/models/ | grep \".py\" | head -n 20",
+   "[3] $ grep -n \"def deconstruct\" django/db/models/expressions.py | head -n 20",
+   "[4] read django/db/models/expressions.py 1-100",
+   "[5] $ grep -n \"def deconstruct\" django/db/models/expressions.py",
+   "[6] $ grep -n \"def deconstruct\" django/db/models/expressions.py | head -n 20 || echo \"Not found\"",
+   "[7] $ grep -r \"def deconstruct\" django/db/models/expressions.py | head -n 20 || echo \"Not found\"",
+   "[8] $ grep -r \"class F\" django/db/models/expressions.py | head -n 20",
+   "[9] read django/db/models/expressions.py 150-300",
+   "[10] $ grep -n \"class F\" django/db/models/expressions.py | head -n 5",
+   "[11] read django/db/models/expressions.py 582-650",
+   "[max steps without submit]"
+  ]
+ },
+ {
+  "instance_id": "django__django-15252",
+  "solved": false,
+  "calls": 25,
+  "minutes": 4.5,
+  "grade_tail": "Ran 698 tests in 61.128s\n\nFAILED (failures=1, errors=1, skipped=7)\nDestroying test database for alias 'default'...\nDestroying test database for alias 'other'...\n",
+  "trace": [
+   "[15] $ python -m pytest tests/migrations/test_executor.py -x -q 2>&1 | tail -20",
+   "[16] $ python -m pytest tests/migrations/test_executor.py -k \"test_alter_id_type_with_fk\" -x -q 2",
+   "[17] $ grep -r \"ensure_schema\" django/db/migrations/recorder.py | head -n 20",
+   "[18] read django/db/migrations/recorder.py 60-80",
+   "[19] $ grep -r \"allow_migrate\" django/db/migrations/executor.py | head -n 20",
+   "[20] read django/db/migrations/executor.py 100-200",
+   "[21] read django/db/migrations/executor.py 150-250",
+   "[22] read django/db/migrations/executor.py 210-250",
+   "[23] read django/db/migrations/executor.py 230-260",
+   "[24] read django/db/migrations/executor.py 240-260",
+   "[25] read django/db/migrations/executor.py 240-255",
+   "[max steps without submit]"
+  ]
+ },
+ {
+  "instance_id": "django__django-15268",
+  "solved": false,
+  "calls": 0,
+  "minutes": 4.2,
+  "grade_tail": "Ran 630 tests in 79.422s\n\nFAILED (failures=3, skipped=1)\nDestroying test database for alias 'default'...\nDestroying test database for alias 'other'...\n",
+  "trace": [
+   "[max steps without submit]"
+  ]
+ },
+ {
+  "instance_id": "django__django-15315",
+  "solved": false,
+  "calls": 25,
+  "minutes": 1.2,
+  "grade_tail": "----------------------------------------------------------------------\nRan 428 tests in 0.612s\n\nFAILED (failures=1, skipped=55)\nDestroying test database for alias 'default'...\n",
+  "trace": [
+   "[15] $ printf \"from django.db import models\\nf = models.CharField(max_length=200)\\nd = {f: 1}\\ncl",
+   "[16] $ printf \"from django.db import models\\nf = models.CharField(max_length=200)\\nd = {f: 1}\\ncl",
+   "[17] $ printf \"from django.db import models\\nf = models.CharField(max_length=200)\\nd = {f: 1}\\ncl",
+   "[18] $ printf \"from django.db import models\\nf = models.CharField(max_length=200)\\nd = {f: 1}\\ncl",
+   "[19] $ printf \"from django.db import models\\nf = models.CharField(max_length=200)\\nd = {f: 1}\\ncl",
+   "[20] $ printf \"from django.db import models\\nf = models.CharField(max_length=200)\\nd = {f: 1}\\ncl",
+   "[21] $ printf \"from django.db import models\\nf = models.CharField(max_length=200)\\nd = {f: 1}\\ncl",
+   "[22] $ printf \"from django.db import models\\nf = models.CharField(max_length=200)\\nd = {f: 1}\\ncl",
+   "[23] $ printf \"from django.db import models\\nf = models.CharField(max_length=200)\\nd = {f: 1}\\ncl",
+   "[24] $ printf \"from django.db import models\\nf = models.CharField(max_length=200)\\nd = {f: 1}\\ncl",
+   "[25] $ grep -r \"def __hash__\" django/db/models/fields/ | head -20",
+   "[max steps without submit]"
+  ]
+ },
+ {
+  "instance_id": "django__django-15503",
+  "solved": false,
+  "calls": 25,
+  "minutes": 4.6,
+  "grade_tail": "----------------------------------------------------------------------\nRan 429 tests in 0.849s\n\nFAILED (failures=9, skipped=55)\nDestroying test database for alias 'default'...\n",
+  "trace": [
+   "[15] read django/db/models/fields/json.py 130-150",
+   "[16] $ python -c \"from django.db.models.fields.json import compile_json_path; print(compile_json_",
+   "[17] $ python -c \"from django.db.models.fields.json import compile_json_path; print(compile_json_",
+   "[18] $ python -c \"from django.db.models.fields.json import compile_json_path; print(compile_json_",
+   "[19] $ python -c \"from django.db.models.fields.json import compile_json_path; print(compile_json_",
+   "[20] $ python -c \"from django.db.models.fields.json import compile_json_path; print(compile_json_",
+   "[21] $ python -c \"from django.db.models.fields.json import compile_json_path; print(compile_json_",
+   "[22] $ python -c \"from django.db.models.fields.json import compile_json_path; print(compile_json_",
+   "[23] $ python -c \"from django.db.models.fields.json import compile_json_path; print(compile_json_",
+   "[24] $ python -c \"from django.db.models.fields.json import compile_json_path; print(compile_json_",
+   "[25] $ python -c \"from django.db.models.fields.json import compile_json_path; print(f\\\"Testing 'f",
+   "[max steps without submit]"
+  ]
+ },
+ {
+  "instance_id": "django__django-15525",
+  "solved": false,
+  "calls": 2,
+  "minutes": 1.1,
+  "grade_tail": "Ran 95 tests in 3.021s\n\nFAILED (errors=1, skipped=3)\nDestroying test database for alias 'default'...\nDestroying test database for alias 'other'...\n",
+  "trace": [
+   "[1] $ ls -R /app/repo/django/core/serializers/base.py\n\nWait, I should check if the file exists f",
+   "[2] read /app/repo/django/core/serializers/base.py 3300-3400",
+   "[max steps without submit]"
+  ]
+ },
+ {
+  "instance_id": "django__django-15569",
+  "solved": false,
+  "calls": 25,
+  "minutes": 2.0,
+  "grade_tail": "----------------------------------------------------------------------\nRan 632 tests in 7.874s\n\nFAILED (failures=2, skipped=87)\nDestroying test database for alias 'default'...\n",
+  "trace": [
+   "[15] $ python -c \"from django.db.models.query_utils import RegisterLookupMixin; class MockLookup:",
+   "[16] $ python -c \"from django.db.models.query_utils import RegisterLookupMixin; class MockLookup:",
+   "[17] $ python -c \"from django.db.models.query_utils import RegisterLookupMixin; class MockLookup:",
+   "[18] $ python -c \"from django.db.models.query_utils import RegisterLookupMixin; class MockLookup:",
+   "[19] $ python -c \"from django.db.models.query_utils import RegisterLookupMixin; class MockLookup:",
+   "[20] $ python -c \"from django.db.models.query_utils import RegisterLookupMixin; class MockLookup:",
+   "[21] $ python -c \"from django.db.models.query_utils import RegisterLookupMixin; class MockLookup:",
+   "[22] $ python -c \"from django.db.models.query_utils import RegisterLookupMixin; class MockLookup:",
+   "[23] $ python -c \"from django.db.models.query_utils import RegisterLookupMixin; class MockLookup:",
+   "[24] $ python -c \"from django.db.models.query_utils import RegisterLookupMixin; class MockLookup:",
+   "[25] $ python -c \"from django.db.models.query_utils import RegisterLookupMixin; class MockLookup:",
+   "[call budget hit before submit]"
+  ]
+ },
+ {
+  "instance_id": "django__django-15731",
+  "solved": false,
+  "calls": 0,
+  "minutes": 1.0,
+  "grade_tail": "----------------------------------------------------------------------\nRan 61 tests in 0.199s\n\nFAILED (failures=1, skipped=2)\nDestroying test database for alias 'default'...\n",
+  "trace": [
+   "[max steps without submit]"
+  ]
+ }
+]

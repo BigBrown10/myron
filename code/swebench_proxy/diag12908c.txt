@@ -1,0 +1,17 @@
+test patch rc: 1 rebuilt patch: 1 hunks kept, 0 empty files created
+pytest rc: 0
+..............s...........s..     [100%]
+=============================== warnings summary ===============================
+tests/queries/test_qs_combinators.py::QuerySetSetOperationTests::test_order_by_same_type
+tests/queries/test_qs_combinators.py::QuerySetSetOperationTests::test_order_by_same_type
+tests/queries/test_qs_combinators.py::QuerySetSetOperationTests::test_ordering
+tests/queries/test_qs_combinators.py::QuerySetSetOperationTests::test_ordering_by_f_expression
+tests/queries/test_qs_combinators.py::QuerySetSetOperationTests::test_simple_difference
+tests/queries/test_qs_combinators.py::QuerySetSetOperationTests::test_simple_intersection
+tests/queries/test_qs_combinators.py::QuerySetSetOperationTests::test_simple_union
+  /app/repo/tests/queries/test_qs_combinators.py:18: RemovedInDjango51Warning: assertQuerysetEqual() is deprecated in favor of assertQuerySetEqual().
+    self.assertQuerysetEqual(queryset, expected_numbers, self.number_transform, ordered)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+27 passed, 2 skipped, 7 warnings, 39 subtests passed in 6.37s
+

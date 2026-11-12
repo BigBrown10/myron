@@ -1,9 +1,9 @@
-"""glm_loop.py — the living-model loop (user's product vision, 2026-11-09).
+"""glm_loop.py - the living-model loop (user's product vision, 2026-11-09).
 
   1. GLM (Azure, bills Azure only) picks a bug the model has never seen.
   2. myron-4b (local Ollama, $0) attempts the fix.
   3. GLM grades: did the attempt address the root cause?
-  4. On FAILURE: GLM writes a "how" lesson (not the answer — the reasoning:
+  4. On FAILURE: GLM writes a "how" lesson (not the answer - the reasoning:
      what the bug was, why the naive fix fails, what the fix does). This is
      the user's explicit requirement: "not a memorization of just the answer
      but the how".

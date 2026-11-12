@@ -1,4 +1,4 @@
-"""Free continuous learning loop — stage 1: harvest verified training pairs.
+"""Free continuous learning loop - stage 1: harvest verified training pairs.
 
 Reads every bench's results file, keeps ONLY objectively-verified outcomes:
   - MATH: exact-match normalize() grades (no judge fallback rows)
@@ -9,7 +9,7 @@ Failures become "lesson" chat items only if the correct answer is known
 (already true: these benches ship gold answers).
 
 Output: training_pairs.jsonl  (chat-format messages, adapter-ready)
-        exam_set.json         (50 frozen held-out rows — never trained on)
+        exam_set.json         (50 frozen held-out rows - never trained on)
 """
 import json
 import random

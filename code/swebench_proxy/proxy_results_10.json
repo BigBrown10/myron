@@ -1,0 +1,198 @@
+[
+ {
+  "instance_id": "django__django-12908",
+  "solved": false,
+  "calls": 25,
+  "minutes": 1.1,
+  "grade_tail": "test patch failed to apply: rebuilt patch: 1 hunks kept, 0 empty files created",
+  "trace": [
+   "[15] $ python -c \"from django.db.models import Model, IntegerField; class Sample(Model): name = I",
+   "[16] $ python -c \"from django.db.models import Model, IntegerField; class Sample(Model): pass; pr",
+   "[17] $ python -c \"from django.db.models import Model; class Sample(Model): pass; print('test')\" 2",
+   "[18] $ python -c \"from django.db import models; class Sample(models.Model): pass; print('test')\" ",
+   "[19] $ python -c \"import django; print('ok')\" 2>&1 | head -n 20",
+   "[20] $ python -c \"import django; from django.db.models.query import QuerySet; qs = QuerySet(); pr",
+   "[21] $ grep -n \"def distinct\" django/db/models/query.py | head -n 5",
+   "[22] read django/db/models/query.py 1137-1150",
+   "[23] read django/db/models/query.py 990-1010",
+   "[24] read django/db/models/query.py 1137-1150",
+   "[25] $ python -c \"from django.db.models.query import QuerySet; class MockQuerySet(QuerySet): def ",
+   "[call budget hit before submit]"
+  ]
+ },
+ {
+  "instance_id": "django__django-16046",
+  "solved": true,
+  "calls": 25,
+  "minutes": 4.0,
+  "grade_tail": ".......                                              [100%]\n7 passed, 20 subtests passed in 4.13s\n",
+  "trace": [
+   "[15] $ python -c \"import django; from django.conf import settings; settings.configure(USE_L10N=Tr",
+   "[16] $ python -c \"import django; from django.conf import settings; settings.configure(USE_L10N=Tr",
+   "[17] $ python -c \"import django; from django.conf import settings; settings.configure(USE_L10N=Tr",
+   "[18] $ python -c \"import django; from django.conf import settings; settings.configure(USE_L10N=Tr",
+   "[19] $ python -c \"import django; from django.conf import settings; settings.configure(USE_L10N=Tr",
+   "[20] $ python -c \"import django; from django.conf import settings; settings.configure(USE_L10N=Tr",
+   "[21] read django/utils/numberformat.py 65-80",
+   "[22] $ python -c \"import django; from django.conf import settings; settings.configure(USE_L10N=Tr",
+   "[23] $ python -c \"print(f'\\\"{str(None)}\\\"')\" 2>&1 | tail -n 5",
+   "[24] $ python -c \"import django; from django.conf import settings; settings.configure(USE_L10N=Tr",
+   "[25] $ python -c \"import django; from django.conf import settings; settings.configure(USE_L10N=Tr",
+   "[max steps without submit]"
+  ]
+ },
+ {
+  "instance_id": "django__django-15498",
+  "solved": true,
+  "calls": 5,
+  "minutes": 8.4,
+  "grade_tail": "..............................                                           [100%]\n30 passed in 8.15s\n",
+  "trace": [
+   "[1] $ grep -r \"If-Modified-Since\" . | head -n 20",
+   "[2] $ grep -r \"If-Modified-Since\" . | head -n 20",
+   "[3] $ grep -r \"If-Modified-Since\" . | grep -C 2 \"exception\" | head -n 20",
+   "[4] $ grep -r \"If-Modified-Since\" . | grep -C 5 \"raise\" | head -n 20",
+   "[5] $ grep -r \"If-Modified-Since\" . | grep -v \".pyc\" | head -n 20",
+   "[wall clock limit]"
+  ]
+ },
+ {
+  "instance_id": "django__django-11049",
+  "solved": false,
+  "calls": 17,
+  "minutes": 5.2,
+  "grade_tail": "t must be in [DD] [[HH:]MM:]ss[.uuuuuu] format.\nE       ? ^              ^\n\nmodel_fields/test_durationfield.py:75: AssertionError\n=========================== short test summary info ============================\nFAILED model_fields/test_durationfield.py::TestValidation::test_invalid_string\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 7 passed in 13.82s\n",
+  "trace": [
+   "[7] $ grep -r \"Enter a valid duration.\" . | head -n 20",
+   "[8] $ grep -rn \"Enter a valid duration.\" . | head -n 20",
+   "[9] $ grep -rn \"Enter a valid duration.\" . | grep \"django/forms/fields.py\" | head -n 20",
+   "[10] read django/forms/fields.py 465-480",
+   "[11] $ python -c \"from django.core.validators import parse_duration; print(parse_duration('14:00'",
+   "[12] $ python -c \"from django.utils.duration import parse_duration; print(parse_duration('14:00')",
+   "[13] $ find . -name \"*duration*\" | head -n 20",
+   "[14] read django/utils/duration.py 1-50",
+   "[15] $ python -c \"import django.utils.duration; print(dir(django.utils.duration))\" 2>&1",
+   "[16] $ python -c \"from django.utils.duration import parse_duration; print(parse_duration('14:00')",
+   "[17] $ grep -r \"parse_duration\" . | head -n 20",
+   "[max steps without submit]"
+  ]
+ },
+ {
+  "instance_id": "django__django-15851",
+  "solved": true,
+  "calls": 18,
+  "minutes": 7.8,
+  "grade_tail": "........s.                                                               [100%]\n9 passed, 1 skipped in 14.14s\n",
+  "trace": [
+   "[8] $ find django -name \"manage.py\" | head -20| tail -20| grep -A 5 \"manage.py\" | head -20| tail",
+   "[9] $ find django -name manage.py",
+   "[10] $ find . -name manage.py | head -20",
+   "[11] $ python ./tests/i18n/sampleproject/manage.py dbshell --help | head -20",
+   "[12] $ python ./tests/i18n/sampleproject/manage.py dbshell -- -c 'SELECT 1;' | head -20| tail -20",
+   "[13] $ python ./tests/i18n/sampleproject/manage.py dbshell -- -c \"SELECT 1;\" | head -20| tail -20",
+   "[14] $ python ./tests/i18n/sampleproject/manage.py dbshell -- -c 'SELECT 1;' | head -20| tail -20",
+   "[15] $ python ./tests/i18n/sampleproject/manage.py dbshell -- -c 'SELECT 1;' | head -20| tail -20",
+   "[16] $ python ./tests/i18n/sampleproject/manage.py dbshell -- -c 'SELECT 1;' | head -20| tail -20",
+   "[17] $ python ./tests/i18n/sampleproject/manage.py dbshell -- -c 'SELECT 1;' | head -20| tail -20",
+   "[18] $ python ./tests/i18n/sampleproject/manage.py dbshell -- -c 'SELECT 1;' | head -20| tail -20",
+   "[max steps without submit]"
+  ]
+ },
+ {
+  "instance_id": "django__django-11133",
+  "solved": true,
+  "calls": 12,
+  "minutes": 1.8,
+  "grade_tail": ".................................................................        [100%]\n65 passed in 4.84s\n",
+  "trace": [
+   "[2] read django/http/response.py 1-100",
+   "[3] read django/http/response.py 100-250",
+   "[4] read django/http/response.py 240-260",
+   "[5] read django/http/response.py 230-250",
+   "[6] $ python -c 'from django.http import HttpResponse; response = HttpResponse(memoryview(b\"My C",
+   "[7] $ python -c 'import django; from django.conf import settings; from django.http import HttpRe",
+   "[8] $ python -c 'import os; os.environ.setdefault(\"DJANGO_SETTINGS_MODULE\", \"django.conf.setting",
+   "[9] $ python -c 'import django; from django.http import HttpResponse; response = HttpResponse(me",
+   "[10] $ python -c 'import django; from django.conf import settings; settings.configure(); from dja",
+   "[11] read django/http/response.py 230-250",
+   "[12] read django/http/response.py 230-245",
+   "[max steps without submit]"
+  ]
+ },
+ {
+  "instance_id": "django__django-11422",
+  "solved": false,
+  "calls": 20,
+  "minutes": 8.9,
+  "grade_tail": "^^^^^^^^^^^^^^^^\nE       TypeError: 'NoneType' object is not subscriptable\n\nutils_tests/test_autoreload.py:264: TypeError\n=========================== short test summary info ============================\nFAILED utils_tests/test_autoreload.py::StartDjangoTests::test_starts_thread_with_args\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 21 passed in 10.99s\n",
+  "trace": [
+   "[10] $ python ./tests/i18n/sampleproject/manage.py runserver --noreload || echo \"not a django pro",
+   "[11] $ python -c \"import sys; import django.utils.autoreload; print(f'__main__ spec: {sys.modules",
+   "[12] $ python -c \"import sys; import django.utils.autoreload; m = sys.modules.get('__main__'); pr",
+   "[13] $ python ./tests/i18n/sampleproject/manage.py runserver --noreload --settings=tests.i18n.sam",
+   "[14] $ export PYTHONPATH=$PYTHONPATH:. && python ./tests/i18n/sampleproject/manage.py runserver -",
+   "[15] $ export PYTHONPATH=$PYTHONPATH:. && python ./tests/i18n/sampleproject/manage.py runserver -",
+   "[16] $ export PYTHONPATH=$PYTHONPATH:$(dirname ./tests/i18n/sampleproject/manage.py) && python ./",
+   "[17] $ export PYTHONPATH=$PYTHONPATH:$(dirname ./tests/i18n/sampleproject/manage.py) && python ./",
+   "[18] $ export PYTHONPATH=$PYTHONPATH:$(dirname ./tests/i18n/sampleproject/manage.py) && python ./",
+   "[19] $ export PYTHONPATH=$PYTHONPATH:$(dirname ./tests/i18n/sampleproject/manage.py) && python ./",
+   "[20] $ python -c \"import sys; import django.utils.autoreload; m = sys.modules.get('__main__'); pr",
+   "[max steps without submit]"
+  ]
+ },
+ {
+  "instance_id": "django__django-10914",
+  "solved": false,
+  "calls": 5,
+  "minutes": 9.0,
+  "grade_tail": "ySetEqual().\n    self.assertQuerysetEqual(\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nFAILED test_utils/tests.py::AssertQuerysetEqualTests::test_ordered - Assertio...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 4 passed, 2 warnings in 13.56s\n",
+  "trace": [
+   "[1] $ grep -r \"FILE_UPLOAD_PERMISSIONS\" . | head -n 20",
+   "[2] $ find django -name \"*.py\" | xargs grep -l \"FILE_UPLOAD_PERMISSIONS\" | head -n 20",
+   "[3] $ find django -name \"settings.py\" | head -n 20",
+   "[4] $ find . -maxdepth 3 -name \"*.py\"",
+   "[5] $ find django -name \"settings.py\" -o -name \"conf.py\" | head -n 20",
+   "[wall clock limit]"
+  ]
+ },
+ {
+  "instance_id": "django__django-11964",
+  "solved": false,
+  "calls": 9,
+  "minutes": 317.8,
+  "grade_tail": "Suit.DIAMOND: 1>'\nE       - Suit.DIAMOND\nE       + <Suit.DIAMOND: 1>\nE       ? +            ++++\n\nmodel_enums/tests.py:50: AssertionError\n=========================== short test summary info ============================\nFAILED model_enums/tests.py::ChoicesTests::test_integerchoices - AssertionErr...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 13.70s\n",
+  "trace": [
+   "[1] $ ls -R /app/repo | grep -v \"venv\" | head -n 20",
+   "[2] $ python -m pytest -x -q --trace --version 2>&1 | head -n 20",
+   "[3] $ find . -name \"*tests.py*\" | grep testing/tests.py || find . -name \"*tests.py*\" | head -n 2",
+   "[4] $ python -m pytest tests/tests.py -x -q 2>&1 | grep -A 5 \"FAIL\" || echo \"No failures found\" ",
+   "[5] $ python manage.py test 2>&1 | grep -A 20 \"FAIL\" || echo \"No failures found\"",
+   "[6] $ python manage.py test --help | grep -A 5 \"test\"",
+   "[7] $ ls -F /app/repo/",
+   "[8] $ python setup.py test 2>&1 | grep -A 20 \"FAIL\" || echo \"No failures found\"",
+   "[9] $ python -m pytest tests/ 2>&1 | head -n 50",
+   "[wall clock limit]"
+  ]
+ },
+ {
+  "instance_id": "django__django-15202",
+  "solved": true,
+  "calls": 18,
+  "minutes": 3.6,
+  "grade_tail": "........                  [100%]\n8 passed, 47 subtests passed in 15.03s\n",
+  "trace": [
+   "[8] read django/forms/fields.py 660-680",
+   "[9] $ grep -n \"class URLField\" django/forms/fields.py",
+   "[10] $ python -c \"from django.forms import URLField; from django.core.validators import URLValida",
+   "[11] read django/forms/fields.py 130-150",
+   "[12] read django/core/validators.py 120-140",
+   "[13] $ python -c \"from django.forms import URLField; from django.core.validators import URLValida",
+   "[14] $ python -c \"from django.forms import URLField; from django.core.validators import URLValida",
+   "[15] $ python -c \"from django.forms import URLField; from django.core.validators import URLValida",
+   "[16] $ python -c \"from django.forms import URLField; from django.core.validators import URLValida",
+   "[17] $ python -c \"from django.forms import URLField; from django.core.validators import URLValida",
+   "[18] $ python -c \"from django.conf import settings; settings.configure(); from django.forms impor",
+   "[max steps without submit]"
+  ]
+ }
+]

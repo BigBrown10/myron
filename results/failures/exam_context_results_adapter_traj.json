@@ -1,0 +1,514 @@
+{
+ "arm": "adapter",
+ "tag": "traj",
+ "exam": "context_open_book",
+ "rows": [
+  {
+   "id": "scanny__python-pptx.278b47b1.lm_rewrite__z0xlj083",
+   "file_hit": true,
+   "gold_files": [
+    "src/pptx/chart/datalabel.py"
+   ],
+   "pred_files": [
+    "a/src/pptx/chart/datalabel.py",
+    "b/src/pptx/chart/datalabel.py"
+   ],
+   "raw": "diff --git a/src/pptx/chart/datalabel.py b/src/pptx/chart/datalabel.py\nindex af7cdf5..7117177 100644\n--- a/src/pptx/chart/datalabel.py\n+++ b/src/pptx/chart/datalabel.py\n@@ -177,10 +177,10 @@ class DataLabel(object):\n         dLbl = self._",
+   "judge_match": true
+  },
+  {
+   "id": "tornadoweb__tornado.d5ac65c1.func_pm_remove_assign__oerpl6il",
+   "file_hit": true,
+   "gold_files": [
+    "tornado/httpclient.py"
+   ],
+   "pred_files": [
+    "a/tornado/httpclient.py",
+    "b/tornado/httpclient.py",
+    "self.c"
+   ],
+   "raw": "diff --git a/tornado/httpclient.py b/tornado/httpclient.py\nindex 3a45ffd..1717752 100644\n--- a/tornado/httpclient.py\n+++ b/tornado/httpclient.py\n@@ -643,31 +643,11 @@ class HTTPResponse:\n             self.request = request.request\n         else:\n             self.request = request\n-        self.code ="
+  },
+  {
+   "id": "rubik__radon.54b88e58.func_basic__4643uzuw",
+   "file_hit": true,
+   "gold_files": [
+    "radon/cli/tools.py"
+   ],
+   "pred_files": [
+    "a/radon/cli/tools.py",
+    "b/radon/cli/tools.py"
+   ],
+   "raw": "diff --git a/radon/cli/tools.py b/radon/cli/tools.py\nindex cc8d4fa..6171753 100644\n--- a/radon/cli/tools.py\n+++ b/radon/cli/tools.py\n@@ -286,8 +286,8 @@ def get_file_list(directory, exclude_patterns):\n def filter_out(strings, patterns):\n     '''Filter out any string that matches",
+   "judge_match": true
+  },
+  {
+   "id": "seperman__deepdiff.ed252022.func_pm_remove_loop__0mv0vh4o",
+   "file_hit": true,
+   "gold_files": [
+    "deepdiff/delta.py"
+   ],
+   "pred_files": [
+    "a/deepdiff/delta.py",
+    "b/deepdiff/delta.py"
+   ],
+   "raw": "diff --git a/deepdiff/delta.py b/deepdiff/delta.py\nindex 8bafc9a..171775f 100644\n--- a/deepdiff/delta.py\n+++ b/deepdiff/delta.py\n@@ -95,14 +95,6 @@ class Delta:\n                 result = deserializer(obj)\n                 if result.get('_iterable_opcodes'):\n                     _iterable"
+  },
+  {
+   "id": "marshmallow-code__marshmallow.9716fc62.combine_file__ngnyfe96",
+   "file_hit": true,
+   "gold_files": [
+    "src/marshmallow/decorators.py"
+   ],
+   "pred_files": [
+    "a/src/marshmallow/decorators.py",
+    "b/src/marshmallow/decorators.py"
+   ],
+   "raw": "diff --git a/src/marshmallow/decorators.py b/src/marshmallow/decorators.py\nindex 965edb6..1117171 100644\n--- a/src/marshmallow/decorators.py\n+++ b/src/marshmallow/decorators.py\n@@ -138,7 +138,7 @@ def pre_dump(\n     .. versionchanged:: 3",
+   "judge_match": true
+  },
+  {
+   "id": "pylint-dev__astroid.b114f6b5.func_pm_remove_loop__ccey94b0",
+   "file_hit": true,
+   "gold_files": [
+    "astroid/nodes/scoped_nodes/scoped_nodes.py"
+   ],
+   "pred_files": [
+    "a/astroid/nodes/scoped_nodes/scoped_nodes.py",
+    "b/astroid/nodes/scoped_nodes/scoped_nodes.py"
+   ],
+   "raw": "diff --git a/astroid/nodes/scoped_nodes/scoped_nodes.py b/astroid/nodes/scoped_nodes/scoped_nodes.py\nindex 99ed796..171771f 100644\n--- a/astroid/nodes/scoped_nodes/scoped_nodes.py\n+++ b/astroid/nodes/scoped_nodes/scoped_nodes.py\n@@ -1319,9 +131"
+  },
+  {
+   "id": "pandas-dev__pandas.95280573.func_pm_ctrl_invert_if__i98azprx",
+   "file_hit": true,
+   "gold_files": [
+    "pandas/core/arrays/arrow/array.py"
+   ],
+   "pred_files": [
+    "a/pandas/core/arrays/arrow/array.py",
+    "b/pandas/core/arrays/arrow/array.py"
+   ],
+   "raw": "diff --git a/pandas/core/arrays/arrow/array.py b/pandas/core/arrays/arrow/array.py\nindex e2feda4..1111111 100644\n--- a/pandas/core/arrays/arrow/array.py\n+++ b/pandas/core/arrays/arrow/array.py\n@@ -589,10 +589,10 @@ class ArrowExtensionArray(\n                     isinstance(self._dtype",
+   "judge_match": true
+  },
+  {
+   "id": "google__textfsm.c31b6007.func_basic__ajsqn8d7",
+   "file_hit": true,
+   "gold_files": [
+    "textfsm/parser.py"
+   ],
+   "pred_files": [
+    "a/textfsm/parser.py",
+    "b/textfsm/parser.py"
+   ],
+   "raw": "diff --git a/textfsm/parser.py b/textfsm/parser.py\nindex c00c976..117171e 100755\n--- a/textfsm/parser.py\n+++ b/textfsm/parser.py\n@@ -201,7 +201,7 @@ class TextFSMOptions(object):\n         self._value = []\n \n     def OnClearAllVar(self):\n-      self._"
+  },
+  {
+   "id": "tkrajina__gpxpy.09fc46b3.func_basic__0jl9oodv",
+   "file_hit": true,
+   "gold_files": [
+    "test.py"
+   ],
+   "pred_files": [
+    "a/test.py",
+    "b/test.py"
+   ],
+   "raw": "diff --git a/test.py b/test.py\nindex 7dd6f44..171775f 100644\n--- a/test.py\n+++ b/test.py\n@@ -1271,17 +1271,17 @@ class GPXTests(mod_unittest.TestCase):\n         self.assertEqual(angle_degrees, 45)\n \n     def test_angle_2(self) -> None:\n-       ",
+   "judge_match": true
+  },
+  {
+   "id": "scanny__python-pptx.278b47b1.combine_file__azm9h28m",
+   "file_hit": true,
+   "gold_files": [
+    "src/pptx/presentation.py"
+   ],
+   "pred_files": [
+    "a/src/pptx/presentation.py",
+    "b/src/pptx/presentation.py"
+   ],
+   "raw": "diff --git a/src/pptx/presentation.py b/src/pptx/presentation.py\nindex a41bfd5..7177767 100644\n--- a/src/pptx/presentation.py\n+++ b/src/pptx/presentation.py\n@@ -47,6 +47,8 @@ class Presentation(PartElementProxy):\n \n         `file` can be either a file-path or a file-like"
+  },
+  {
+   "id": "wtforms__wtforms-605",
+   "file_hit": false,
+   "gold_files": [
+    "CHANGES.rst",
+    "src/wtforms/fields/core.py"
+   ],
+   "pred_files": [
+    "a/CHANGES.rs",
+    "b/CHANGES.rs"
+   ],
+   "raw": "diff --git a/CHANGES.rst b/CHANGES.rst\nindex 1066161..1117171 100644\n--- a/CHANGES.rst\n+++ b/CHANGES.rst\n@@ -23,6 +23,8 @@ Unreleased\n -   :class:`~fields.SelectField`, :class:`~fields.SelectMultipleField` and\n     :class:`~fields",
+   "judge_match": true
+  },
+  {
+   "id": "pypa__setuptools-1108",
+   "file_hit": true,
+   "gold_files": [
+    "setuptools/dist.py"
+   ],
+   "pred_files": [
+    "a/setuptools/dist.py",
+    "b/setuptools/dist.py"
+   ],
+   "raw": "diff --git a/setuptools/dist.py b/setuptools/dist.py\nindex 1041500..111717e 100644\n--- a/setuptools/dist.py\n+++ b/setuptools/dist.py\n@@ -349,14 +349,14 @@ class Distribution(CommandMixin, DistributionMetadata):\n                     \"setuptools, pip, and PyPI. Please see PEP 440"
+  },
+  {
+   "id": "paramiko__paramiko.23f92003.func_basic__31f1lo3s",
+   "file_hit": true,
+   "gold_files": [
+    "paramiko/sftp_file.py"
+   ],
+   "pred_files": [
+    "a/paramiko/sftp_file.py",
+    "b/paramiko/sftp_file.py"
+   ],
+   "raw": "diff --git a/paramiko/sftp_file.py b/paramiko/sftp_file.py\nindex c043ede..6777767 100644\n--- a/paramiko/sftp_file.py\n+++ b/paramiko/sftp_file.py\n@@ -352,7 +352,7 @@ class SFTPFile(BufferedFile):\n             DEBUG, \"truncate({}, {!r})\".format(hex",
+   "judge_match": true
+  },
+  {
+   "id": "pydicom__pydicom.7d361b3d.combine_file__k987p19x",
+   "file_hit": true,
+   "gold_files": [
+    "src/pydicom/util/dump.py"
+   ],
+   "pred_files": [
+    "a/src/pydicom/util/dump.py",
+    "b/src/pydicom/util/dump.py"
+   ],
+   "raw": "diff --git a/src/pydicom/util/dump.py b/src/pydicom/util/dump.py\nindex 32ec2f8..171775f 100644\n--- a/src/pydicom/util/dump.py\n+++ b/src/pydicom/util/dump.py\n@@ -27,15 +27,15 @@ def filedump(\n ) -> str:\n     \"\"\"Dump out the contents"
+  },
+  {
+   "id": "rubik__radon.54b88e58.combine_file__34a07l8b",
+   "file_hit": true,
+   "gold_files": [
+    "radon/cli/tools.py"
+   ],
+   "pred_files": [
+    "a/radon/cli/tools.py",
+    "b/radon/cli/tools.py"
+   ],
+   "raw": "diff --git a/radon/cli/tools.py b/radon/cli/tools.py\nindex cc8d4fa..6171777 100644\n--- a/radon/cli/tools.py\n+++ b/radon/cli/tools.py\n@@ -297,21 +297,21 @@ def cc_to_dict(obj):\n     def get_type(obj):\n         '''The object can be of type *method",
+   "judge_match": true
+  },
+  {
+   "id": "pydata__patsy.a5d16484.func_basic__ffq2ckt5",
+   "file_hit": true,
+   "gold_files": [
+    "patsy/eval.py"
+   ],
+   "pred_files": [
+    "a/patsy/eval.py",
+    "b/patsy/eval.py"
+   ],
+   "raw": "diff --git a/patsy/eval.py b/patsy/eval.py\nindex 9d1fba0..171775b 100644\n--- a/patsy/eval.py\n+++ b/patsy/eval.py\n@@ -781,10 +781,10 @@ def test_replace_bare_funcalls():\n         return {\"a\": \"b\", \"foo\": \"_"
+  },
+  {
+   "id": "adrienverge__yamllint.8513d9b9.combine_module__iqikguo8",
+   "file_hit": true,
+   "gold_files": [
+    "yamllint/rules/brackets.py",
+    "yamllint/rules/document_end.py"
+   ],
+   "pred_files": [
+    "a/yamllint/rules/brackets.py",
+    "b/yamllint/rules/brackets.py"
+   ],
+   "raw": "diff --git a/yamllint/rules/brackets.py b/yamllint/rules/brackets.py\nindex a2eaf5a..7171777 100644\n--- a/yamllint/rules/brackets.py\n+++ b/yamllint/rules/brackets.py\n@@ -155,7 +155,7 @@ DEFAULT = {'forbid': False}\n def check(conf",
+   "judge_match": true
+  },
+  {
+   "id": "pallets__jinja.ada0a9a6.func_basic__yveeosyq",
+   "file_hit": true,
+   "gold_files": [
+    "src/jinja2/meta.py"
+   ],
+   "pred_files": [
+    "a/src/jinja2/meta.py",
+    "b/src/jinja2/meta.py"
+   ],
+   "raw": "diff --git a/src/jinja2/meta.py b/src/jinja2/meta.py\nindex 2963bc4..111715f 100644\n--- a/src/jinja2/meta.py\n+++ b/src/jinja2/meta.py\n@@ -27,7 +27,7 @@ class _UndeclaredVariablesFinderVisitor(NodeVisitor):\n         super().enter_frame(frame)\n \n         for _, (action"
+  },
+  {
+   "id": "scanny__python-pptx.278b47b1.func_basic__8d2df9oh",
+   "file_hit": true,
+   "gold_files": [
+    "src/pptx/opc/shared.py"
+   ],
+   "pred_files": [
+    "a/src/pptx/opc/shared.py",
+    "b/src/pptx/opc/shared.py"
+   ],
+   "raw": "diff --git a/src/pptx/opc/shared.py b/src/pptx/opc/shared.py\nindex 713759c..171775f 100644\n--- a/src/pptx/opc/shared.py\n+++ b/src/pptx/opc/shared.py\n@@ -11,7 +11,7 @@ class CaseInsensitiveDict(dict):\n     \"\"\"\n \n     def __contains__(self",
+   "judge_match": true
+  },
+  {
+   "id": "tweepy__tweepy.91a41c6e.func_pm_remove_assign__5abllwl8",
+   "file_hit": true,
+   "gold_files": [
+    "tweepy/models.py"
+   ],
+   "pred_files": [
+    "a/tweepy/models.py",
+    "b/tweepy/models.py"
+   ],
+   "raw": "diff --git a/tweepy/models.py b/tweepy/models.py\nindex f29361e..717776d 100644\n--- a/tweepy/models.py\n+++ b/tweepy/models.py\n@@ -334,7 +334,6 @@ class Status(Model, HashableID):\n                     # <a href=\"{source_url}\" rel=\"nofollow\">{source}</a>\n                    "
+  },
+  {
+   "id": "aio-libs__async-timeout.d0baa9f1.func_basic__aqzl677s",
+   "file_hit": true,
+   "gold_files": [
+    "async_timeout/__init__.py"
+   ],
+   "pred_files": [
+    "a/async_timeout/__init__.py",
+    "b/async_timeout/__init__.py"
+   ],
+   "raw": "diff --git a/async_timeout/__init__.py b/async_timeout/__init__.py\nindex fe4aa58..1111771 100644\n--- a/async_timeout/__init__.py\n+++ b/async_timeout/__init__.py\n@@ -190,11 +190,11 @@ else:\n \n         def reject(self) -> None:\n             \"\"\"Reject scheduled timeout if any",
+   "judge_match": true
+  },
+  {
+   "id": "sqlfluff__sqlfluff.50a1c4b6.func_pm_op_break_chains__nvxiwtk6",
+   "file_hit": true,
+   "gold_files": [
+    "src/sqlfluff/core/templaters/placeholder.py"
+   ],
+   "pred_files": [
+    "a/src/sqlfluff/core/templaters/placeholder.py",
+    "b/src/sqlfluff/core/templaters/placeholder.py"
+   ],
+   "raw": "diff --git a/src/sqlfluff/core/templaters/placeholder.py b/src/sqlfluff/core/templaters/placeholder.py\nindex de708a8..171777e 100644\n--- a/src/sqlfluff/core/templaters/placeholder.py\n+++ b/src/sqlfluff/core/templaters/placeholder.py\n@@ -162,7 +162,7 @@ class PlaceholderTem"
+  },
+  {
+   "id": "seperman__deepdiff.ed252022.func_pm_remove_loop__705j05vm",
+   "file_hit": true,
+   "gold_files": [
+    "deepdiff/deephash.py"
+   ],
+   "pred_files": [
+    "a/deepdiff/deephash.py",
+    "b/deepdiff/deephash.py"
+   ],
+   "raw": "diff --git a/deepdiff/deephash.py b/deepdiff/deephash.py\nindex 1f293bd..717776f 100644\n--- a/deepdiff/deephash.py\n+++ b/deepdiff/deephash.py\n@@ -390,25 +390,6 @@ class DeepHash(Base):\n         counts = 1\n \n         key_text = \"%s",
+   "judge_match": true
+  },
+  {
+   "id": "stanfordnlp__dspy.651a4c71.func_pm_ctrl_shuffle__sfp972zt",
+   "file_hit": true,
+   "gold_files": [
+    "dspy/dsp/utils/dpr.py"
+   ],
+   "pred_files": [
+    "a/dspy/dsp/utils/dpr.py",
+    "b/dspy/dsp/utils/dpr.py"
+   ],
+   "raw": "diff --git a/dspy/dsp/utils/dpr.py b/dspy/dsp/utils/dpr.py\nindex 9f7713c..111775f 100644\n--- a/dspy/dsp/utils/dpr.py\n+++ b/dspy/dsp/utils/dpr.py\n@@ -63,13 +63,12 @@ class Tokens:\n         return [t[self.POS] for t in"
+  },
+  {
+   "id": "marshmallow-code__webargs.dbde72fe.func_basic__j8yz1gsm",
+   "file_hit": true,
+   "gold_files": [
+    "src/webargs/aiohttpparser.py"
+   ],
+   "pred_files": [
+    "a/src/webargs/aiohttpparser.py",
+    "b/src/webargs/aiohttpparser.py"
+   ],
+   "raw": "diff --git a/src/webargs/aiohttpparser.py b/src/webargs/aiohttpparser.py\nindex d266986..111715f 100644\n--- a/src/webargs/aiohttpparser.py\n+++ b/src/webargs/aiohttpparser.py\n@@ -175,9 +175,9 @@ class AIOHTTPParser(AsyncParser[web",
+   "judge_match": true
+  },
+  {
+   "id": "scoutapp__scout_apm_python-668",
+   "file_hit": false,
+   "gold_files": [
+    "CHANGELOG.md",
+    "src/scout_apm/core/backtrace.py"
+   ],
+   "pred_files": [],
+   "raw": "diff --git a/CHANGELOG.md b/CHANGELOG.md\nindex 1067677..317177e 100644\n--- a/CHANGELOG.md\n+++ b/CHANGELOG.md\n@@ -5,6 +5,7 @@\n ### Added\n \n ### Fixed\n+- Fixed capturing backtraces from PEP-420 namespace packages (#125)\n \n ## [2.21"
+  },
+  {
+   "id": "paramiko__paramiko.23f92003.combine_file__ajbzp8fh",
+   "file_hit": true,
+   "gold_files": [
+    "paramiko/ecdsakey.py"
+   ],
+   "pred_files": [
+    "a/paramiko/ecdsakey.py",
+    "b/paramiko/ecdsakey.py"
+   ],
+   "raw": "diff --git a/paramiko/ecdsakey.py b/paramiko/ecdsakey.py\nindex 6fd95fa..6777771 100644\n--- a/paramiko/ecdsakey.py\n+++ b/paramiko/ecdsakey.py\n@@ -49,16 +49,16 @@ class ECDSAKey(PKey):\n         self.nist_name = nist",
+   "judge_match": true
+  },
+  {
+   "id": "facebookresearch__hydra.0f03eb60.lm_rewrite__fd507nww",
+   "file_hit": true,
+   "gold_files": [
+    "hydra/_internal/grammar/grammar_functions.py"
+   ],
+   "pred_files": [
+    "a/hydra/_internal/grammar/grammar_functions.py",
+    "b/hydra/_internal/grammar/grammar_functions.py"
+   ],
+   "raw": "diff --git a/hydra/_internal/grammar/grammar_functions.py b/hydra/_internal/grammar/grammar_functions.py\nindex 879b06b..717176f 100644\n--- a/hydra/_internal/grammar/grammar_functions.py\n+++ b/hydra/_internal/grammar/grammar_functions.py\n@@ -250,35 +250,42"
+  },
+  {
+   "id": "django-money__django-money.835c1ab8.combine_module__0lhup9di",
+   "file_hit": true,
+   "gold_files": [
+    "djmoney/contrib/exchange/backends/base.py",
+    "djmoney/contrib/exchange/models.py"
+   ],
+   "pred_files": [
+    "a/djmoney/contrib/exchange/backends/base.py",
+    "b/djmoney/contrib/exchange/backends/base.py"
+   ],
+   "raw": "diff --git a/djmoney/contrib/exchange/backends/base.py b/djmoney/contrib/exchange/backends/base.py\nindex d6c8a7b..171777e 100644\n--- a/djmoney/contrib/exchange/backends/base.py\n+++ b/djmoney/contrib/exchange/backends/base.py\n@@ -47,12 +47,12 @@ class Base",
+   "judge_match": true
+  },
+  {
+   "id": "scanny__python-pptx.278b47b1.func_pm_ctrl_shuffle__w23xskz2",
+   "file_hit": true,
+   "gold_files": [
+    "src/pptx/text/text.py"
+   ],
+   "pred_files": [
+    "a/src/pptx/text/text.py",
+    "b/src/pptx/text/text.py"
+   ],
+   "raw": "diff --git a/src/pptx/text/text.py b/src/pptx/text/text.py\nindex e139410..171777e 100644\n--- a/src/pptx/text/text.py\n+++ b/src/pptx/text/text.py\n@@ -336,11 +336,11 @@ class Font(object):\n         The language id is a member of the :ref:`"
+  },
+  {
+   "id": "pygments__pygments.27649ebb.func_pm_op_break_chains__djyjb8xv",
+   "file_hit": true,
+   "gold_files": [
+    "pygments/formatters/html.py"
+   ],
+   "pred_files": [
+    "a/pygments/formatters/html.py",
+    "b/pygments/formatters/html.py"
+   ],
+   "raw": "diff --git a/pygments/formatters/html.py b/pygments/formatters/html.py\nindex 3330c1d..717777e 100644\n--- a/pygments/formatters/html.py\n+++ b/pygments/formatters/html.py\n@@ -661,7 +661,7 @@ class HtmlFormatter(Formatter):\n             dummyoutfile.write(line)\n \n         fl = self.linenostart",
+   "judge_match": true
+  },
+  {
+   "id": "encode__starlette.db5063c2.combine_file__pwz9m9qi",
+   "file_hit": true,
+   "gold_files": [
+    "starlette/convertors.py"
+   ],
+   "pred_files": [
+    "a/starlette/convertors.py",
+    "b/starlette/convertors.py"
+   ],
+   "raw": "diff --git a/starlette/convertors.py b/starlette/convertors.py\nindex 2d8ab53..111717f 100644\n--- a/starlette/convertors.py\n+++ b/starlette/convertors.py\n@@ -21,7 +21,7 @@ class PathConvertor(Convertor[str]):\n     regex = \"[^/]+\"\n \n     def convert(self, value:"
+  },
+  {
+   "id": "pytest-dev__iniconfig.16793ead.combine_module__qvvm0oht",
+   "file_hit": true,
+   "gold_files": [
+    "src/iniconfig/__init__.py",
+    "src/iniconfig/exceptions.py"
+   ],
+   "pred_files": [
+    "a/src/iniconfig/__init__.py",
+    "b/src/iniconfig/__init__.py"
+   ],
+   "raw": "diff --git a/src/iniconfig/__init__.py b/src/iniconfig/__init__.py\nindex 3c40bc9..117175f 100644\n--- a/src/iniconfig/__init__.py\n+++ b/src/iniconfig/__init__.py\n@@ -37,8 +37,8 @@ class SectionWrapper:\n     name: Final[str]\n \n     def __init__(",
+   "judge_match": true
+  },
+  {
+   "id": "pydata__patsy.a5d16484.lm_rewrite__zyzy14zr",
+   "file_hit": true,
+   "gold_files": [
+    "patsy/categorical.py"
+   ],
+   "pred_files": [
+    "a/patsy/categorical.py",
+    "b/patsy/categorical.py"
+   ],
+   "raw": "diff --git a/patsy/categorical.py b/patsy/categorical.py\nindex c88ecd5..1117171 100644\n--- a/patsy/categorical.py\n+++ b/patsy/categorical.py\n@@ -158,20 +158,19 @@ def _categorical_dtype_fix(data):\n \n \n def _categorical_shape_fix(data):\n-    # helper function"
+  },
+  {
+   "id": "life4__textdistance.c3aca916.func_basic__8i3sammb",
+   "file_hit": true,
+   "gold_files": [
+    "textdistance/algorithms/base.py"
+   ],
+   "pred_files": [
+    "a/textdistance/algorithms/base.py",
+    "b/textdistance/algorithms/base.py"
+   ],
+   "raw": "diff --git a/textdistance/algorithms/base.py b/textdistance/algorithms/base.py\nindex 5ce8cc7..171777f 100644\n--- a/textdistance/algorithms/base.py\n+++ b/textdistance/algorithms/base.py\n@@ -151,9 +151,9 @@ class Base:\n         return union\n \n     def _sum_counters(self, *sequences: Counter[T]) -> Counter[T",
+   "judge_match": true
+  },
+  {
+   "id": "burnash__gspread.a8be3b96.func_pm_remove_assign__eceew352",
+   "file_hit": true,
+   "gold_files": [
+    "gspread/worksheet.py"
+   ],
+   "pred_files": [
+    "a/gspread/worksheet.py",
+    "b/gspread/worksheet.py"
+   ],
+   "raw": "diff --git a/gspread/worksheet.py b/gspread/worksheet.py\nindex 883e3a2..677776d 100644\n--- a/gspread/worksheet.py\n+++ b/gspread/worksheet.py\n@@ -571,8 +571,6 @@ class Worksheet:\n         values = entire_sheet[head:]\n \n         if expected_headers is None:\n-            # all headers must"
+  },
+  {
+   "id": "enthought__traits-929",
+   "file_hit": true,
+   "gold_files": [
+    "traits-stubs/traits-stubs/trait_types.pyi",
+    "traits/trait_types.py",
+    "traits/traits_listener.py"
+   ],
+   "pred_files": [
+    "a/traits-stubs/traits-stubs/trait_types.py",
+    "b/traits-stubs/traits-stubs/trait_types.py"
+   ],
+   "raw": "diff --git a/traits-stubs/traits-stubs/trait_types.pyi b/traits-stubs/traits-stubs/trait_types.pyi\nindex 13e6634..317776f 100644\n--- a/traits-stubs/traits-stubs/trait_types.pyi\n+++ b/traits-stubs/traits-stubs/trait_types.pyi\n@@ -27,7 +",
+   "judge_match": true
+  },
+  {
+   "id": "jaraco__inflect.c079a96a.lm_rewrite__pgq3cr03",
+   "file_hit": true,
+   "gold_files": [
+    "inflect/__init__.py"
+   ],
+   "pred_files": [
+    "a/inflect/__init__.py",
+    "b/inflect/__init__.py"
+   ],
+   "raw": "diff --git a/inflect/__init__.py b/inflect/__init__.py\nindex 3eef486..171775f 100644\n--- a/inflect/__init__.py\n+++ b/inflect/__init__.py\n@@ -3739,20 +3739,20 @@ class engine:\n         hundreds = int(mo.group(1))\n        "
+  },
+  {
+   "id": "sqlfluff__sqlfluff.50a1c4b6.func_pm_op_swap__nxa8aaie",
+   "file_hit": true,
+   "gold_files": [
+    "src/sqlfluff/core/parser/segments/base.py"
+   ],
+   "pred_files": [
+    "a/src/sqlfluff/core/parser/segments/base.py",
+    "b/src/sqlfluff/core/parser/segments/base.py"
+   ],
+   "raw": "diff --git a/src/sqlfluff/core/parser/segments/base.py b/src/sqlfluff/core/parser/segments/base.py\nindex 533fca3..717177e 100644\n--- a/src/sqlfluff/core/parser/segments/base.py\n+++ b/src/sqlfluff/core/parser/segments/base.py\n@@ -790,14 +790,14 @@ class BaseSegment(m",
+   "judge_match": true
+  },
+  {
+   "id": "arp242__goatcounter.854b1dd2.func_pm_op_swap__0l2m2l2m",
+   "file_hit": true,
+   "gold_files": [
+    "pkg/geo/maxminddb/decoder.go"
+   ],
+   "pred_files": [
+    "a/pkg/geo/maxminddb/decoder.go",
+    "b/pkg/geo/maxminddb/decoder.go"
+   ],
+   "raw": "diff --git a/pkg/geo/maxminddb/decoder.go b/pkg/geo/maxminddb/decoder.go\nindex 61fd171..111175f 100644\n--- a/pkg/geo/maxminddb/decoder.go\n+++ b/pkg/geo/maxminddb/decoder.go\n@@ -279,7 +279,7 @@ func (d *decoder) decodeType(dtype dataType"
+  }
+ ],
+ "file_hit_rate": 0.95,
+ "judge_match_rate": 1.0
+}

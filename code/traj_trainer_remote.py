@@ -1,4 +1,4 @@
-"""traj_trainer_remote.py — SFT on verified gold-patch trajectories (3090).
+"""traj_trainer_remote.py - SFT on verified gold-patch trajectories (3090).
 
 Standard recipe from the research (SWE-ZERO / SWE-Gym / SWE-RL family):
   - prompt = issue + failing tests + code excerpts (EXACT exam template)
@@ -147,7 +147,7 @@ def main():
                 model.cuda().train()
                 print(f"resumed adapter from step {start_step}", flush=True)
         except Exception as e:
-            print(f"resume failed ({e}) — starting fresh", flush=True)
+            print(f"resume failed ({e}) - starting fresh", flush=True)
             start_step = 0
 
     opt = torch.optim.AdamW(

@@ -1,8 +1,8 @@
-"""Morning pull-and-exam — run when TRAINING DONE lands.
+"""Morning pull-and-exam - run when TRAINING DONE lands.
 
 1. scp adapter_final from the box (coords in session log / traj_launch_steps.md)
 2. verify it loads + row count
-3. kill the box (user rule: kill when not needed) — classifier may block; ask user
+3. kill the box (user rule: kill when not needed) - classifier may block; ask user
 4. open-book exam, base arm + traj arm (raw generations now archived in results)
 """
 import json

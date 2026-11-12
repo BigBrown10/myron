@@ -1,8 +1,8 @@
-"""build_traj_dataset.py — the evidence-backed dataset (post-research pivot).
+"""build_traj_dataset.py - the evidence-backed dataset (post-research pivot).
 
 Training data format: {"prompt": ..., "completion": ..., "id": ...}
   prompt     = the EXACT open-book exam template (issue + failing tests +
-               RELEVANT CODE excerpts) — train/exam format match by design
+               RELEVANT CODE excerpts) - train/exam format match by design
   completion = the real gold patch (unified diff) that passed tests
 
 Source: C:\\bugdata\\corpus_verified.jsonl (110,426 rows, all verified:
@@ -12,7 +12,7 @@ Evidence this is the right format (researched 9 Nov, see NIGHT doc):
   - SWE-RL: issue + code context + gold patch (diff-similarity RL) -> 41% Verified
   - SWE-ZERO: Qwen3-1.7B-Base SFT on real trajectories: 10K=7% 100K=9% 1M=11%
   - Anthropic/Agentless: standard inference is OPEN-BOOK (code shown)
-Prose lessons are NOT in this dataset — they move to context (harness).
+Prose lessons are NOT in this dataset - they move to context (harness).
 
 Rules honored:
   - exam ids NEVER enter training (exam_bugs.jsonl excluded)
@@ -36,7 +36,7 @@ OUT = Path(r"C:\bugdata\traj_sft_v2.jsonl")   # v2: loosened caps + multi-file u
 EXAM_IDS = HERE / "exam_bugs.jsonl"
 CONTEXT_EXAM_IDS = HERE / "exam_bugs_context.jsonl"
 
-MAX_PS = 3500        # v2: was 1500 — hard-exam showed the model under-names
+MAX_PS = 3500        # v2: was 1500 - hard-exam showed the model under-names
 MIN_PS = 100         # files; the 14k excluded rows ARE the multi-file lessons
 MAX_PATCH = 9000     # v2: was 4000
 MIN_PATCH = 100

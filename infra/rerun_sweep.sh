@@ -1,5 +1,5 @@
 #!/bin/bash
-# rerun_sweep.sh — finish the 4 missing arms (1h window).
+# rerun_sweep.sh - finish the 4 missing arms (1h window).
 # Judge disabled in exam_context_runner_gpu.py; adapter_v2 re-uploaded+verified.
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 export HF_HUB_OFFLINE=0

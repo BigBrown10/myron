@@ -1,12 +1,12 @@
-"""SLEEP — the nightly consolidation pass. The brain improves at sleep.
+"""SLEEP - the nightly consolidation pass. The brain improves at sleep.
 
 Runs unattended (Task Scheduler, after the exam baseline is banked):
   1. READ the day: every result file newer than the last sleep gets its
      verified outcomes (solved AND failed) turned into short strategy
-     cards — what route worked, what error killed us, in one line each.
+     cards - what route worked, what error killed us, in one line each.
   2. COMPRESS with the local model itself (CPU, free): it reads today's
      traces and writes the cards. No outside model, no API key.
-  3. MERGE into memory.json as 'active' tier lessons (decay applies —
+  3. MERGE into memory.json as 'active' tier lessons (decay applies -
      stale cards fade unless re-confirmed; retrieval strengthens them).
   4. The NEXT morning: exam_nightly.py candidate --local scores the model
      with these cards injected vs the banked baseline -> PROMOTE/REVERT.
@@ -86,7 +86,7 @@ Format: one card per line, exactly "CARD: [MATH] <rule>" etc. Nothing else."""
 
 def math_failures(outcomes, limit=12):
     """Failed MATH tasks with gold answers, so the writer can learn the
-    actual solving lessons (night #1's cards were route stats only — and
+    actual solving lessons (night #1's cards were route stats only - and
     they measurably HURT the math exam)."""
     m500 = {}
     p = HERE / "math500.jsonl"
@@ -134,7 +134,7 @@ def compress_with_local(outcomes):
 
 
 def store_cards(cards, mem):
-    """Cards go in as 'active' tier — decay applies, so each night must
+    """Cards go in as 'active' tier - decay applies, so each night must
     re-earn its keep. Retrieval later strengthens survivors."""
     for c in cards:
         mem = add_memory(mem, c[:240], "active", w=1.0)
@@ -164,7 +164,7 @@ def main():
     cards, summary = compress_with_local(outcomes)
     print(f"summary: {summary}")
     if not cards:
-        print("sleep: model wrote no cards — nothing to store")
+        print("sleep: model wrote no cards - nothing to store")
         return
     for c in cards:
         print("  CARD:", c)

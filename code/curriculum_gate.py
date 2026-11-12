@@ -1,4 +1,4 @@
-"""curriculum_gate.py — the cold/hot memory gate for the nightly curriculum.
+"""curriculum_gate.py - the cold/hot memory gate for the nightly curriculum.
 
 The 1.7B student has a small mental desk. Instead of growing the model,
 sharpen the books: only still-true, high-value lessons get trained tonight.
@@ -30,7 +30,7 @@ MAX_LESSON_CHARS = 1_800  # longer than this teaches noise to a small model
 
 def fingerprint(text: str) -> str:
     """Rough topic fingerprint: first 60 chars of the bug report line,
-    whitespace-collapsed — enough to catch same-lesson rewrites."""
+    whitespace-collapsed - enough to catch same-lesson rewrites."""
     m = re.search(r"Bug report[^\n]*\n(.{20,120})", text)
     head = m.group(1) if m else text[:80]
     return re.sub(r"\s+", " ", head).strip().lower()[:60]

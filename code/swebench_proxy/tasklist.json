@@ -1,0 +1,82 @@
+[
+ {
+  "instance_id": "django__django-12908",
+  "repo": "django/django",
+  "base_commit": "49ae7ce50a874f8a04cd910882fb9571ff3a0d7a",
+  "hints": "distinct() is not supported but doesn't raise an error yet. As \u200b\u200bper the documentation, \"only LIMIT, OFFSET, COUNT(*), ORDER BY, and specifying columns (i.e. slicing, count(), order_by(), and values()/values_list()) are allowed on the resulting QuerySet.\". Follow up to #27995.",
+  "patch_len": 496,
+  "test_patch_len": 441
+ },
+ {
+  "instance_id": "django__django-16046",
+  "repo": "django/django",
+  "base_commit": "ec13e801b820614ff374cb0046092caab8d67249",
+  "hints": "proposed fix patch\nPlease provide a pull request, including a test.",
+  "patch_len": 525,
+  "test_patch_len": 473
+ },
+ {
+  "instance_id": "django__django-15498",
+  "repo": "django/django",
+  "base_commit": "d90e34c61b27fba2527834806639eebbcfab9631",
+  "hints": "",
+  "patch_len": 770,
+  "test_patch_len": 488
+ },
+ {
+  "instance_id": "django__django-11049",
+  "repo": "django/django",
+  "base_commit": "17455e924e243e7a55e8a38f45966d8cbb27c273",
+  "hints": "",
+  "patch_len": 530,
+  "test_patch_len": 529
+ },
+ {
+  "instance_id": "django__django-15851",
+  "repo": "django/django",
+  "base_commit": "b4817d20b9e55df30be0b1b2ca8c8bb6d61aab07",
+  "hints": "",
+  "patch_len": 514,
+  "test_patch_len": 540
+ },
+ {
+  "instance_id": "django__django-11133",
+  "repo": "django/django",
+  "base_commit": "879cc3da6249e920b8d54518a0ae06de835d7373",
+  "hints": "I guess HttpResponseBase.make_bytes \u200bcould be adapted to deal with memoryview objects by casting them to bytes. In all cases simply wrapping the memoryview in bytes works as a workaround HttpResponse(bytes(model.binary_field)).\nThe fact make_bytes would still use force_bytes if da56e1bac6449daef9aeab8d076d2594d9fd5b44 didn't refactor it and that d680a3f4477056c69629b0421db4bb254b8c69d0 added memoryview support to force_bytes strengthen my assumption that make_bytes should be adjusted as well.\nI'",
+  "patch_len": 581,
+  "test_patch_len": 552
+ },
+ {
+  "instance_id": "django__django-11422",
+  "repo": "django/django",
+  "base_commit": "df46b329e0900e9e4dc1d60816c1dce6dfc1094e",
+  "hints": "Thanks for the report. I simplified scenario. Regression in c8720e7696ca41f3262d5369365cc1bd72a216ca. Reproduced at 8d010f39869f107820421631111417298d1c5bb9.\nArgh. I guess this is because manage.py isn't showing up in the sys.modules. I'm not sure I remember any specific manage.py handling in the old implementation, so I'm not sure how it used to work, but I should be able to fix this pretty easily.\nDone a touch of debugging: iter_modules_and_files is where it gets lost. Specifically, it ends up",
+  "patch_len": 1097,
+  "test_patch_len": 589
+ },
+ {
+  "instance_id": "django__django-10914",
+  "repo": "django/django",
+  "base_commit": "e7fd69d051eaa67cb17f172a39b57253e9cb831a",
+  "hints": "I think you're talking about ef70af77ec53160d5ffa060c1bdf5ed93322d84f (#28540). I guess the question is whether or not that documentation should be duplicated elsewhere.\nThank you Tim, this is precisely what I was looking for! I can only see one issue with the current docs (if you excuse me for bothering you with such minor details). \u200bThe documentation for the FILE_UPLOAD_PERMISSIONS setting reads: If this isn\u2019t given or is None, you\u2019ll get operating-system dependent behavior. On most platforms,",
+  "patch_len": 582,
+  "test_patch_len": 591
+ },
+ {
+  "instance_id": "django__django-11964",
+  "repo": "django/django",
+  "base_commit": "fc2b1cc926e34041953738e58fa6ad3053059b22",
+  "hints": "Hi NyanKiyoshi, what a lovely report. Thank you. Clearly :) the expected behaviour is that test_created_object_is_str should pass. It's interesting that the underlying __dict__ values differ, which explains all I guess: Created: {'_state': <django.db.models.base.ModelState object at 0x10730efd0>, 'id': 1, 'my_str_value': <MyChoice.FIRST_CHOICE: 'first'>} Retrieved: {'_state': <django.db.models.base.ModelState object at 0x1072b5eb8>, 'id': 1, 'my_str_value': 'first'} Good catch. Thanks again.\nSam",
+  "patch_len": 559,
+  "test_patch_len": 605
+ },
+ {
+  "instance_id": "django__django-15202",
+  "repo": "django/django",
+  "base_commit": "4fd3044ca0135da903a70dfb66992293f529ecf1",
+  "hints": "",
+  "patch_len": 2029,
+  "test_patch_len": 626
+ }
+]

@@ -1,13 +1,13 @@
-"""exam_context_runner.py — OPEN-BOOK bug exam (lever #1: exam matches training).
+"""exam_context_runner.py - OPEN-BOOK bug exam (lever #1: exam matches training).
 
 Same arms, same scoring, same generation settings as exam_bugs_runner.py,
 but the prompt now includes the RELEVANT CODE excerpts (grounded, exactly
 like the training curriculum). It tests "read the shown code, name the
-right file, fix the shown line" — the skill the nightly lessons teach.
+right file, fix the shown line" - the skill the nightly lessons teach.
 
 Scoring changes vs closed-book:
   - file_hit accepts basename matches (naming `datalabel.py` counts when
-    gold is `src/pptx/chart/datalabel.py`) — a full-path match still scores
+    gold is `src/pptx/chart/datalabel.py`) - a full-path match still scores
     the same, so this only loosens in the model's favor for both arms.
   - judge prompt demands the candidate name at least one concrete file,
     because the closed-book judge graded vague answers MATCH (sat at 100%).
@@ -90,7 +90,7 @@ def azure_judge(problem, gold, pred, n_retry=6):
                                                "connection"))
             if i == n_retry - 1 or not transient:
                 raise
-            print(f"  [judge retry {i+1}] {msg[:80]} — cooling off {delay}s",
+            print(f"  [judge retry {i+1}] {msg[:80]} - cooling off {delay}s",
                   flush=True)
             time.sleep(delay)
             delay = min(delay * 2, 300)

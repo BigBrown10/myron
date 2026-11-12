@@ -1,4 +1,4 @@
-"""build_hard_exam.py — HARD-40 exam from bugs the adapter never trained on.
+"""build_hard_exam.py - HARD-40 exam from bugs the adapter never trained on.
 
 Pool: python rows EXCLUDED from traj_sft by the size caps (bigger issues,
 bigger patches = harder fixes), minus every known exam id. Difficulty tiers:

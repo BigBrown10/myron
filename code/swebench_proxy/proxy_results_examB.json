@@ -1,0 +1,164 @@
+[
+ {
+  "instance_id": "django__django-12193",
+  "solved": false,
+  "calls": 16,
+  "minutes": 3.4,
+  "grade_tail": "FAILED (failures=1, skipped=518)\nDestroying test database for alias 'default'...\nDestroying test database for alias 'other'...\nTesting against Django installed in '/app/repo/django'\nSystem check identified no issues (0 silenced).\n",
+  "trace": [
+   "[6] $ python -c \"from django import forms; from django.contrib.postgres.forms import SplitArrayF",
+   "[7] $ python -c \"from django import forms; field = forms.BooleanField(); widget = field.widget(a",
+   "[8] $ python -c \"from django import forms; field = forms.BooleanField(); widget = field.widget; ",
+   "[9] $ python -c \"from django import forms; field = forms.BooleanField(); widget = field.widget; ",
+   "[10] $ python -c \"from django import forms; field = forms.BooleanField(); widget = field.widget; ",
+   "[11] $ python -c \"from django import forms; field = forms.BooleanField(); widget = field.widget; ",
+   "[12] $ python -c \"from django import forms; field = forms.BooleanField(); widget = field.widget; ",
+   "[13] $ python -c \"from django import forms; field = forms.BooleanField(); widget = field.widget; ",
+   "[14] $ python -c \"from django import forms; field = forms.BooleanField(); widget = field.widget; ",
+   "[15] $ python -c \"from django import forms; field = forms.BooleanField(); widget = field.widget; ",
+   "[16] $ python -c \"from django import forms; field = forms.BooleanField(); widget = field.widget; ",
+   "[max steps without submit]"
+  ]
+ },
+ {
+  "instance_id": "django__django-12209",
+  "solved": false,
+  "calls": 17,
+  "minutes": 2.5,
+  "grade_tail": "\nFAILED (errors=3, skipped=31)\nDestroying test database for alias 'default'...\nTesting against Django installed in '/app/repo/django'\nSystem check identified no issues (0 silenced).\n",
+  "trace": [
+   "[7] $ grep -n \"force_insert = True\" django/db/models/base.py -B 20 | head -n 50 | tail -n 20 | s",
+   "[8] $ grep -n \"force_insert = True\" django/db/models/base.py | cut -d: -f1 | xargs -I {} python ",
+   "[9] $ python -m pytest django/tests/models/tests/test_model_saving.py -x -q 2>&1 | tail -n 20",
+   "[10] $ find django -name \"*test_model_saving*\"",
+   "[11] $ find django -name \"*test*\" | head -n 20",
+   "[12] $ python -c \"from django.db import models; from uuid import uuid4; class Sample(models.Model",
+   "[13] $ python -c \"from django.db import models; from uuid import uuid4;\nclass Sample(models.Model",
+   "[14] $ cat <<EOF > reproduce_issue.py\nimport os\nimport django\nfrom django.conf import settings\nfr",
+   "[15] $ cat <<EOF > reproduce_issue.py\nimport os\nimport django\nfrom django.conf import settings\nfr",
+   "[16] $ cat <<EOF > reproduce_issue.py\nimport os\nimport django\nfrom django.conf import settings\nfr",
+   "[17] $ cat <<EOF > reproduce_issue.py\nimport os\nimport django\nfrom django.conf import settings\nfr",
+   "[max steps without submit]"
+  ]
+ },
+ {
+  "instance_id": "django__django-12273",
+  "solved": false,
+  "calls": 25,
+  "minutes": 3.7,
+  "grade_tail": "\nFAILED (errors=2, expected failures=1)\nDestroying test database for alias 'default'...\nTesting against Django installed in '/app/repo/django'\nSystem check identified no issues (0 silenced).\n",
+  "trace": [
+   "[15] $ cat <<EOF > reproduce_issue.py\nimport os\nimport django\nfrom django.conf import settings\nfr",
+   "[16] $ cat <<EOF > reproduce_issue.py\nimport os\nimport django\nfrom django.conf import settings\nfr",
+   "[17] $ cat <<EOF > reproduce_issue.py\nimport os\nimport django\nfrom django.conf import settings\nfr",
+   "[18] $ cat <<EOF > reproduce_issue.py\nimport os\nimport django\nfrom django.conf import settings\nfr",
+   "[19] $ cat <<EOF > reproduce_issue.py\nimport os\nimport django\nfrom django.conf import settings\nfr",
+   "[20] $ cat <<EOF > reproduce_issue.py\nimport os\nimport django\nfrom django.conf import settings\nfr",
+   "[21] $ cat <<EOF > reproduce_issue.py\nimport os\nimport django\nfrom django.conf import settings\nfr",
+   "[22] $ cat <<EOF > reproduce_issue.py\nimport os\nimport django\nfrom django.conf import settings\nfr",
+   "[23] $ cat <<EOF > reproduce_issue.py\nimport os\nimport django\nfrom django.conf import settings\nfr",
+   "[24] $ cat <<EOF > reproduce_issue.py\nimport os\nimport django\nfrom django.conf import settings\nfr",
+   "[25] $ cat <<EOF > reproduce_issue.py\nimport os\nimport django\nfrom django.conf import settings\nfr",
+   "[max steps without submit]"
+  ]
+ },
+ {
+  "instance_id": "django__django-12276",
+  "solved": false,
+  "calls": 13,
+  "minutes": 1.7,
+  "grade_tail": "Ran 428 tests in 6.679s\n\nFAILED (failures=2, errors=5, skipped=1)\nTesting against Django installed in '/app/repo/django'\nSystem check identified no issues (0 silenced).\n",
+  "trace": [
+   "[3] read django/forms/widgets.py 270-285",
+   "[4] read django/forms/widgets.py 450-465",
+   "[5] $ python -c \"from django.core.files.base import ContentFile; from django.forms import Form, ",
+   "[6] $ python -c \"from django.core.files.base import ContentFile; from django import forms; class",
+   "[7] $ python -c \"from django.core.files.base import ContentFile; from django import forms; class",
+   "[8] $ python -c \"from django.core.files.base import ContentFile; from django import forms; class",
+   "[9] $ python -c \"from django.core.files.base import ContentFile; from django import forms; class",
+   "[10] $ python -c \"from django.core.files.base import ContentFile; from django import forms; class",
+   "[11] $ printf \"from django.core.files.base import ContentFile\\nfrom django import forms\\nclass Fi",
+   "[12] $ printf \"from django.conf import settings\\nimport django\\nfrom django.core.files.base impor",
+   "[13] $ printf \"from django.conf import settings\\nimport django\\nfrom django.core.files.base impor",
+   "[max steps without submit]"
+  ]
+ },
+ {
+  "instance_id": "django__django-12308",
+  "solved": false,
+  "calls": 14,
+  "minutes": 2.5,
+  "grade_tail": "\nFAILED (failures=3)\nDestroying test database for alias 'default'...\nTesting against Django installed in '/app/repo/django'\nSystem check identified no issues (0 silenced).\n",
+  "trace": [
+   "[4] $ python -c \"from django.db import models; from django.contrib.admin.utils import display_fo",
+   "[5] $ python -c \"from django.db import models; from django.contrib.admin.utils import display_fo",
+   "[6] $ python -c \"from django.db import models; from django.contrib.admin.utils import display_fo",
+   "[7] $ python -c \"from django.db import models; from django.contrib.admin.utils import display_fo",
+   "[8] $ python -c \"import django.db.models as models; from django.contrib.admin.utils import displ",
+   "[9] $ python -c \"import django.db.models as models; from django.contrib.admin.utils import displ",
+   "[10] $ python -c \"\nimport django.db.models as models\nfrom django.contrib.admin.utils import displ",
+   "[11] $ python -c \"\nimport django.db.models as models\nfrom django.contrib.admin.utils import displ",
+   "[12] $ python -c \"\nimport django.db.models as models\nfrom django.contrib.admin.utils import displ",
+   "[13] $ python -c \"\nimport django.db.models as models\nfrom django.contrib.admin.utils import displ",
+   "[14] $ python -c \"\nimport django.db.models as models\nfrom django.contrib.admin.utils import displ",
+   "[max steps without submit]"
+  ]
+ },
+ {
+  "instance_id": "django__django-12419",
+  "solved": false,
+  "calls": 6,
+  "minutes": 1.7,
+  "grade_tail": "Ran 1 test in 0.448s\n\nFAILED (failures=1)\nTesting against Django installed in '/app/repo/django'\nSystem check identified no issues (0 silenced).\n",
+  "trace": [
+   "[1] $ grep -r \"SECURE_REFERRER_POLICY\" .`",
+   "[2] $ grep -r \"SECURE_REFERRER_POLICY\" . | head -n 20",
+   "[3] read django/conf/global_settings.py 1-20",
+   "[4] read django/conf/global_settings.py 1-100",
+   "[5] $ grep -n \"SECURE_REFERRER_POLICY\" django/conf/global_settings.py",
+   "[6] read django/conf/global_settings.py 630-650",
+   "[max steps without submit]"
+  ]
+ },
+ {
+  "instance_id": "django__django-12663",
+  "solved": false,
+  "calls": 25,
+  "minutes": 1.9,
+  "grade_tail": "\nFAILED (errors=1, skipped=2)\nDestroying test database for alias 'default'...\nTesting against Django installed in '/app/repo/django'\nSystem check identified no issues (0 silenced).\n",
+  "trace": [
+   "[15] $ cat <<EOF > reproduce_issue.py\nimport os\nimport django\nfrom django.conf import settings\nfr",
+   "[16] $ cat <<EOF > reproduce_issue.py\nimport os\nimport django\nfrom django.conf import settings\nfr",
+   "[17] $ cat <<EOF > reproduce_issue.py\nimport os\nimport django\nfrom django.conf import settings\nfr",
+   "[18] $ cat <<EOF > reproduce_issue.py\nimport os\nimport django\nfrom django.conf import settings\nfr",
+   "[19] $ cat <<EOF > reproduce_issue.py\nimport os\nimport django\nfrom django.conf import settings\nfr",
+   "[20] $ cat <<EOF > reproduce_issue.py\nimport os\nimport django\nfrom django.conf import settings\nfr",
+   "[21] $ cat <<EOF > reproduce_issue.py\nimport os\nimport django\nfrom django.conf import settings\nfr",
+   "[22] $ cat <<EOF > reproduce_issue.py\nimport os\nimport django\nfrom django.conf import settings\nfr",
+   "[23] $ cat <<EOF > reproduce_issue.py\nimport os\nimport django\nfrom django.conf import settings\nfr",
+   "[24] $ cat <<EOF > reproduce_issue.py\nimport os\nimport django\nfrom django.conf import settings\nfr",
+   "[25] $ cat <<EOF > reproduce_issue.py\nimport os\nimport django\nfrom django.conf import settings\nfr",
+   "[call budget hit before submit]"
+  ]
+ },
+ {
+  "instance_id": "django__django-12858",
+  "solved": false,
+  "calls": 10,
+  "minutes": 5.2,
+  "grade_tail": "FAILED (failures=1, skipped=4)\nDestroying test database for alias 'default'...\nDestroying test database for alias 'other'...\nTesting against Django installed in '/app/repo/django'\nSystem check identified no issues (0 silenced).\n",
+  "trace": [
+   "[1] $ python -m pytest -x -q --trace | head -20\n(Note: I'll start by trying to reproduce the err",
+   "[2] $ grep -r \"models.E015\" . | head -20",
+   "[3] $ python -c \"from django.db import models; from django.db.models import ForeignKey; class Pa",
+   "[4] $ python -c \"\nfrom django.db import models\nfrom django.db.models import ForeignKey\n\nclass Pa",
+   "[5] $ python -c \"\nfrom django.conf import settings\nif not settings.configured:\n    settings.conf",
+   "[6] $ python -c \"\nfrom django.conf import settings\nif not settings.configured:\n    settings.conf",
+   "[7] $ python -c \"\nfrom django.conf import settings\nif not settings.configured:\n    settings.conf",
+   "[8] $ python -c \"\nfrom django.conf import settings\nif not settings.configured:\n    settings.conf",
+   "[9] $ python -c \"\nfrom django.conf import settings\nif not settings.configured:\n    settings.conf",
+   "[10] $ python -c \"\nfrom django.conf import settings\nif not settings.configured:\n    settings.conf",
+   "[max steps without submit]"
+  ]
+ }
+]

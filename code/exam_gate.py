@@ -1,4 +1,4 @@
-"""Free continuous learning loop — stage 2: the exam gate.
+"""Free continuous learning loop - stage 2: the exam gate.
 
 Runs every cycle BEFORE promoting a new adapter. The exam set (50 frozen
 rows, written once by harvest_pairs.py, never trained on) is the pass/fail:
@@ -24,7 +24,7 @@ def load_exam():
 
 
 def gate(new_score, old_score, min_improvement=0.0):
-    """Promote only on strict improvement (ties revert — cheap and safe)."""
+    """Promote only on strict improvement (ties revert - cheap and safe)."""
     return new_score > old_score + min_improvement
 
 

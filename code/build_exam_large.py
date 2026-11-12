@@ -1,4 +1,4 @@
-"""build_exam_large.py — bigger FrogNano-style exam from never-trained bugs.
+"""build_exam_large.py - bigger FrogNano-style exam from never-trained bugs.
 
 Same recipe as build_hard_exam.py (identical caps + tiers + grounding via
 extract_excerpts), but 150 bugs: 60 medium / 45 hard / 45 brutal.
@@ -26,7 +26,7 @@ for name in ("exam_bugs_context.jsonl", "exam_bugs_hard.jsonl"):
     for l in open(HERE / name, encoding="utf-8"):
         if l.strip():
             used.add(json.loads(l)["id"])
-# exclude EVERY id seen in training (v1 + v2) — the large exam must be
+# exclude EVERY id seen in training (v1 + v2) - the large exam must be
 # never-trained or the adapter arms are memorization, not skill.
 n_train = 0
 for name in (r"C:\bugdata\traj_sft.jsonl", r"C:\bugdata\traj_sft_v2.jsonl"):

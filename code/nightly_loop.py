@@ -1,13 +1,13 @@
-"""nightly_loop.py — one evening-to-morning cycle of the living model.
+"""nightly_loop.py - one evening-to-morning cycle of the living model.
 
 Run this (or schedule it) each day. It does, in order:
-  1. EVENING: glm_loop cycle — GLM feeds fresh bugs to myron-4b, failures
+  1. EVENING: glm_loop cycle - GLM feeds fresh bugs to myron-4b, failures
      become "how" lessons in curriculum/glm_lessons.jsonl (~30-60 min,
      Azure cost ~10 short Kimi calls).
-  2. NIGHT: night_trainer — trains Qwen3-1.7B LoRA on ALL curriculum files
+  2. NIGHT: night_trainer - trains Qwen3-1.7B LoRA on ALL curriculum files
      (2,460 corpus lessons + the GLM lessons), XPU bf16, 8h budget with
      checkpoints; overfit guard stops after max_epochs.
-  3. MORNING: exam on CPU — base vs adapter on 40 held-out bugs; prints
+  3. MORNING: exam on CPU - base vs adapter on 40 held-out bugs; prints
      the promote/revert verdict.
 
 Usage:
@@ -44,7 +44,7 @@ def main():
     if step in ("night", "all"):
         # gate first: cold/hot curriculum selection into curriculum_night/
         # (hot = this cycle's GLM lessons x3, cold = scored corpus top-N,
-        # near-dupes decayed — see curriculum_gate.py)
+        # near-dupes decayed - see curriculum_gate.py)
         run("curriculum gate", [sys.executable, "curriculum_gate.py"],
             Path(rf"C:\bugdata\gate_{day}.log"))
         # each night trains a FRESH adapter on ALL curriculum/*.jsonl (the
@@ -53,7 +53,7 @@ def main():
         # night's adapter was already judged by the morning exam: PROMOTE'd
         # adapters were archived by the morning flow; a REVERT verdict moves
         # the dir aside here. Either way we clear resume.json so the trainer
-        # never resumes — resuming OOMs on the iGPU (known issue, NIGHT doc).
+        # never resumes - resuming OOMs on the iGPU (known issue, NIGHT doc).
         lora = HERE / "night_lora_bugs"
         verdict = HERE / "exam_verdict.txt"
         if (lora / "resume.json").exists():
@@ -76,7 +76,7 @@ def main():
                 json.dumps({"step": 0, "fresh_nightly": True,
                             "previous": resume_text.strip()}),
                 encoding="utf-8")
-            print("resume.json reset — tonight trains fresh", flush=True)
+            print("resume.json reset - tonight trains fresh", flush=True)
         run("night training",
             [sys.executable, "night_trainer.py", "--config", "night_config.json",
              "--device", "xpu"],
@@ -84,7 +84,7 @@ def main():
 
     if step in ("morning", "all"):
         # two exams: closed-book (trend continuity) + open-book context exam
-        # (lever #1 — tests what lessons teach). Same adapter for both.
+        # (lever #1 - tests what lessons teach). Same adapter for both.
         rc_a = run("exam arm A (base)", [sys.executable, "exam_bugs_runner.py",
                                          "base"],
                    Path(rf"C:\bugdata\exam_base_{day}.log"))

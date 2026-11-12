@@ -1,0 +1,69 @@
+[
+ {
+  "id": "pytest-dev__pytest-xdist-901",
+  "tier": "medium",
+  "file_hit": false,
+  "gold_files": [
+   "changelog/555.improvement.rst",
+   "src/xdist/dsession.py"
+  ],
+  "pred_files": [
+   "dsessions.py"
+  ],
+  "raw": "FIX: File(s) that must be changed:  dsessions.py",
+  "lenient_hit": true
+ },
+ {
+  "id": "pandas-dev__pandas-49212",
+  "tier": "medium",
+  "file_hit": false,
+  "gold_files": [
+   "doc/source/whatsnew/v1.5.3.rst",
+   "pandas/io/formats/style.py",
+   "pandas/io/formats/style_render.py"
+  ],
+  "pred_files": [],
+  "raw": "FIX: File(s) that must be changed:  file_style",
+  "lenient_hit": true
+ },
+ {
+  "id": "pytest-dev__pytest-xdist-901",
+  "tier": "medium",
+  "file_hit": false,
+  "gold_files": [
+   "changelog/555.improvement.rst",
+   "src/xdist/dsession.py"
+  ],
+  "pred_files": [
+   "dsessions.py"
+  ],
+  "raw": "FIX: File(s) that must be changed:  dsessions.py",
+  "lenient_hit": true
+ },
+ {
+  "id": "pandas-dev__pandas-49212",
+  "tier": "medium",
+  "file_hit": false,
+  "gold_files": [
+   "doc/source/whatsnew/v1.5.3.rst",
+   "pandas/io/formats/style.py",
+   "pandas/io/formats/style_render.py"
+  ],
+  "pred_files": [],
+  "raw": "FIX: File(s) that must be changed:  file_style",
+  "lenient_hit": true
+ },
+ {
+  "id": "qiskit__qiskit-11432",
+  "tier": "medium",
+  "file_hit": false,
+  "gold_files": [
+   "qiskit/circuit/quantumcircuit.py",
+   "releasenotes/notes/assign-by-name-305f2bbf89099174.yaml",
+   "releasenotes/notes/fix-circuit-compose-duplicate-59de6c1c51f58e54.yaml"
+  ],
+  "pred_files": [],
+  "raw": "FIX: File(s) that must be changed:  quantumcircuit",
+  "lenient_hit": true
+ }
+]

@@ -4,7 +4,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-# clone_repos.py — shallow-clone the swesmith repos for the hard exam.
+# clone_repos.py - shallow-clone the swesmith repos for the hard exam.
 # Each repo's HEAD is the bugged snapshot ("Initial commit"), so depth 1 is exact.
 exam, dest = sys.argv[1], sys.argv[2]
 Path(dest).mkdir(parents=True, exist_ok=True)

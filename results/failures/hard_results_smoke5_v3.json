@@ -1,0 +1,68 @@
+{
+ "arm": "base",
+ "rows": [
+  {
+   "id": "pytest-dev__pytest-xdist-901",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "changelog/555.improvement.rst",
+    "src/xdist/dsession.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX: Fix the following files.\n```\n\nPlease note that this solution assumes you're working within the context of the Pytest-XDist project and need to make changes specifically related to its internal workings. If there are other dependencies involved, please provide additional details so I can adjust my response accordingly."
+  },
+  {
+   "id": "pandas-dev__pandas-49212",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "doc/source/whatsnew/v1.5.3.rst",
+    "pandas/io/formats/style.py",
+    "pandas/io/formats/style_render.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed: ...\n```\n\n**Answer:**"
+  },
+  {
+   "id": "pytest-dev__pytest-xdist-901",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "changelog/555.improvement.rst",
+    "src/xdist/dsession.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX: Fix the following files.\n```\n\nPlease note that this solution assumes you're working within the context of the Pytest-XDist project and need to make changes specifically related to its internal workings. If there are other dependencies involved, please provide additional details so I can adjust my response accordingly."
+  },
+  {
+   "id": "pandas-dev__pandas-49212",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "doc/source/whatsnew/v1.5.3.rst",
+    "pandas/io/formats/style.py",
+    "pandas/io/formats/style_render.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed: ...\n```\n\n**Answer:**"
+  },
+  {
+   "id": "qiskit__qiskit-11432",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "qiskit/circuit/quantumcircuit.py",
+    "releasenotes/notes/assign-by-name-305f2bbf89099174.yaml",
+    "releasenotes/notes/fix-circuit-compose-duplicate-59de6c1c51f58e54.yaml"
+   ],
+   "pred_files": [
+    "cratedb/Cargo.tomo",
+    "cratestest/Cargo.TOML",
+    "cratetest/Cargo.test.toml"
+   ],
+   "raw": "FIX: File(s) that must be changed: \nCRATES_DIR\ncratedb/Cargo.tomo\ncratestest/Cargo.TOML\ncratetest/Cargo.test.toml"
+  }
+ ],
+ "file_hit_rate": 0.0
+}

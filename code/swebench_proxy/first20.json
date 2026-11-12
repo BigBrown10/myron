@@ -1,0 +1,102 @@
+[
+ {
+  "instance_id": "astropy__astropy-12907",
+  "repo": "astropy/astropy",
+  "patch_len": 470
+ },
+ {
+  "instance_id": "astropy__astropy-14182",
+  "repo": "astropy/astropy",
+  "patch_len": 2186
+ },
+ {
+  "instance_id": "astropy__astropy-14365",
+  "repo": "astropy/astropy",
+  "patch_len": 955
+ },
+ {
+  "instance_id": "astropy__astropy-14995",
+  "repo": "astropy/astropy",
+  "patch_len": 869
+ },
+ {
+  "instance_id": "astropy__astropy-6938",
+  "repo": "astropy/astropy",
+  "patch_len": 493
+ },
+ {
+  "instance_id": "astropy__astropy-7746",
+  "repo": "astropy/astropy",
+  "patch_len": 861
+ },
+ {
+  "instance_id": "django__django-10914",
+  "repo": "django/django",
+  "patch_len": 582
+ },
+ {
+  "instance_id": "django__django-10924",
+  "repo": "django/django",
+  "patch_len": 530
+ },
+ {
+  "instance_id": "django__django-11001",
+  "repo": "django/django",
+  "patch_len": 615
+ },
+ {
+  "instance_id": "django__django-11019",
+  "repo": "django/django",
+  "patch_len": 4929
+ },
+ {
+  "instance_id": "django__django-11039",
+  "repo": "django/django",
+  "patch_len": 793
+ },
+ {
+  "instance_id": "django__django-11049",
+  "repo": "django/django",
+  "patch_len": 530
+ },
+ {
+  "instance_id": "django__django-11099",
+  "repo": "django/django",
+  "patch_len": 808
+ },
+ {
+  "instance_id": "django__django-11133",
+  "repo": "django/django",
+  "patch_len": 581
+ },
+ {
+  "instance_id": "django__django-11179",
+  "repo": "django/django",
+  "patch_len": 579
+ },
+ {
+  "instance_id": "django__django-11283",
+  "repo": "django/django",
+  "patch_len": 2360
+ },
+ {
+  "instance_id": "django__django-11422",
+  "repo": "django/django",
+  "patch_len": 1097
+ },
+ {
+  "instance_id": "django__django-11564",
+  "repo": "django/django",
+  "patch_len": 1904
+ },
+ {
+  "instance_id": "django__django-11583",
+  "repo": "django/django",
+  "patch_len": 613
+ },
+ {
+  "instance_id": "django__django-11620",
+  "repo": "django/django",
+  "patch_len": 906
+ }
+]

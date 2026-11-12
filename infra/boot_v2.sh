@@ -1,5 +1,5 @@
 #!/bin/bash
-# boot_v2.sh — one-shot: install deps, then run the night. Idempotent.
+# boot_v2.sh - one-shot: install deps, then run the night. Idempotent.
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 export HF_HUB_OFFLINE=0
 PY=/venv/main/bin/python

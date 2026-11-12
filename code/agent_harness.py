@@ -1,4 +1,4 @@
-"""agent_harness.py — agentic harness v0: let the model READ the repo before fixing.
+"""agent_harness.py - agentic harness v0: let the model READ the repo before fixing.
 
 Protocol (parser-friendly for a 1.7B model):
   context  = issue + failing tests + repo file listing (paths, truncated)

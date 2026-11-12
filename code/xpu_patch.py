@@ -1,4 +1,4 @@
-"""xpu_patch.py — every Iris Xe workaround in one place.
+"""xpu_patch.py - every Iris Xe workaround in one place.
 
 Shared by igpu_probe.py and night_trainer.py. Order of use:
 
@@ -23,7 +23,7 @@ def apply_env() -> None:
     """Must run before the first torch.xpu call.
 
     SYCL_UR_USE_LEVEL_ZERO_V2 is THE critical one: the default Level Zero v1
-    adapter on driver 32.0.101.7092 is broken — ops pass then the device is
+    adapter on driver 32.0.101.7092 is broken - ops pass then the device is
     lost. Under the v2 adapter all ops work in fp16 and bf16 (measured
     8 Nov, xpu_ops_smoke2.py: 15/15 OK both dtypes, real gradients flow).
     """
@@ -44,14 +44,14 @@ def move_to_xpu_flat(model, model_name: str, device, dtype=None) -> None:
     CALL THIS ONLY AFTER peft wrap: get_peft_model must run while the model
     is still on CPU (peft creates LoRA params on the module's device, and
     dtype casts ON XPU die with UR error 45). This function then moves the
-    BASE weights only (requires_grad params are skipped — they are the tiny
+    BASE weights only (requires_grad params are skipped - they are the tiny
     fp32 LoRA tensors, which move individually afterwards with plain .to()).
 
-    Many small .to(xpu) allocs fragment the iGPU's shared-memory map — the
+    Many small .to(xpu) allocs fragment the iGPU's shared-memory map - the
     same 3.2GB that allocates fine as one tensor OOMs at ~2.2GB as 200
     weights. The flat buffer is allocated in 0.8GB CHUNKS so a partial GPU
     (another process holding memory) still fits as many chunks as possible.
-    Uses named_parameters (state_dict returns detached copies — rebinding
+    Uses named_parameters (state_dict returns detached copies - rebinding
     .data on those never reaches the model).
     """
     import glob
@@ -128,7 +128,7 @@ def move_to_xpu_flat(model, model_name: str, device, dtype=None) -> None:
                 off += n
     missed = [k for k, p in base_params.items() if id(p) not in moved_params]
     if missed:
-        # anything the files didn't carry (e.g. tied lm_head) — tiny, safe
+        # anything the files didn't carry (e.g. tied lm_head) - tiny, safe
         # to move one by one
         for k in missed:
             base_params[k].data = base_params[k].data.to(device)
@@ -138,7 +138,7 @@ def move_to_xpu_flat(model, model_name: str, device, dtype=None) -> None:
         print(f"[xpu] {(off * 2) / 2**30:.2f} GiB weights in flat chunks",
               flush=True)
 
-    # lm_head is tied to embed_tokens in Qwen3 — make sure the tie survived
+    # lm_head is tied to embed_tokens in Qwen3 - make sure the tie survived
     emb = model.get_input_embeddings().weight
     if model.lm_head.weight.data.device != emb.device:
         model.lm_head.weight = emb
@@ -203,7 +203,7 @@ def patch_qwen3_xpu(base_model, seq_cap: int) -> None:
 
     # --- Attention: upstream eager does softmax(dtype=fp32).to(q.dtype)
     # (UR 45). Register a cast-free attention and switch to it (patching
-    # eager_attention_forward itself does nothing — it's a default arg).
+    # eager_attention_forward itself does nothing - it's a default arg).
     from transformers.modeling_utils import ALL_ATTENTION_FUNCTIONS
     import torch.nn.functional as F
 
@@ -228,7 +228,7 @@ def patch_qwen3_xpu(base_model, seq_cap: int) -> None:
 
 
 def causal_mask(seq_len: int, dtype, device):
-    """4D float causal mask built on CPU — transformers returns a 4D mask
+    """4D float causal mask built on CPU - transformers returns a 4D mask
     as-is, which skips the eager torch.where(0.0, min) that dies on XPU
     (UR_RESULT_ERROR_UNKNOWN) and the packed-sequence cumsum (UR error 45)."""
     import torch

@@ -1,0 +1,191 @@
+[
+ {
+  "instance_id": "django__django-11019",
+  "solved": false,
+  "calls": 5,
+  "minutes": 15.1,
+  "grade_tail": "\nFAILED (failures=16, errors=11, skipped=21)\nDestroying test database for alias 'default'...\nTesting against Django installed in '/app/repo/django'\nSystem check identified no issues (0 silenced).\n",
+  "trace": [
+   "[1] $ grep -r \"MediaOrderConflictWarning\" django/forms/widgets.py`",
+   "[2] $ grep -r \"MediaOrderConflictWarning\" . | head -n 20",
+   "[3] $ find django -name \"*.py\" | xargs grep -l \"MediaOrderConflictWarning\" | head -n 5",
+   "[4] $ find django -name \"widgets.py\" | xargs grep -n \"MediaOrderConflictWarning\" | head -n 20",
+   "[5] $ ls -R django/forms/ | grep widgets.py || find django/forms -name \"widgets.py\"",
+   "[wall clock limit]"
+  ]
+ },
+ {
+  "instance_id": "django__django-16820",
+  "solved": false,
+  "calls": 11,
+  "minutes": 28.2,
+  "grade_tail": "[command timed out after 600s]\nRan 722 tests in 433.170s\n\nFAILED (failures=7, skipped=2)\nDestroying test database for alias 'default'...\nDestroying test database for alias 'other'...\n",
+  "trace": [
+   "[1] $ grep -r \"index_together\" . | grep \"deprecation\" | head -n 20 || echo \"No direct deprecatio",
+   "[2] $ grep -rn \"index_together\" django/db/models/options.py | head -n 20",
+   "[3] read django/db/models/options.py 180-240",
+   "[4] $ python -c \"from django.db.models import Model; from django.db.models.options import Option",
+   "[5] $ python -c \"from django.db.models import Model; import warnings; class MyModel(Model): clas",
+   "[6] $ python -c \"from django.db.models import Model; import warnings; class MyModel(Model): clas",
+   "[7] $ python - <<'EOF'\nfrom django.db.models import Model\nimport warnings\nfrom django.core.depre",
+   "[8] $ python - <<'EOF'\nfrom django.db.models import Model\nimport warnings\n\nclass MyModel(Model):",
+   "[9] $ python - <<'EOF'\nimport django\nfrom django.conf import settings\nimport warnings\n\nif not se",
+   "[10] $ python - <<'EOF'\nimport django\nfrom django.conf import settings\nimport warnings\nimport sys",
+   "[11] $ python - <<'EOF'\nimport django\nfrom django.conf import settings\nimport warnings\nimport sys",
+   "[wall clock limit]"
+  ]
+ },
+ {
+  "instance_id": "django__django-13220",
+  "solved": false,
+  "calls": 6,
+  "minutes": 14.9,
+  "grade_tail": "Ran 5 tests in 0.351s\n\nFAILED (failures=4)\nTesting against Django installed in '/app/repo/django'\nSystem check identified no issues (0 silenced).\n",
+  "trace": [
+   "[1] $ grep -r \"ValidationError\" . | head -n 20",
+   "[2] $ find django -name \"*exceptions*\" | grep ValidationError | head -n 20",
+   "[3] $ find django -name \"exceptions.py\" | grep core/exceptions.py || find django -name \"exceptio",
+   "[4] read django/core/exceptions.py 1-100",
+   "[5] read django/core/exceptions.py 100-200",
+   "[6] $ python -m pytest tests/test_exceptions/test_validation_error.py -x -q 2>&1 | tail -20",
+   "[wall clock limit]"
+  ]
+ },
+ {
+  "instance_id": "django__django-13265",
+  "solved": false,
+  "calls": 23,
+  "minutes": 18.9,
+  "grade_tail": "FAILED (failures=6, skipped=1)\nDestroying test database for alias 'default'...\nDestroying test database for alias 'other'...\nTesting against Django installed in '/app/repo/django'\nSystem check identified no issues (0 silenced).\n",
+  "trace": [
+   "[13] read django/db/migrations/autodetector.py 1500-1700",
+   "[14] read django/db/migrations/autodetector.py 1500-1700",
+   "[15] read django/db/migrations/autodetector.py 1500-1700",
+   "[16] read django/db/migrations/autodetector.py 1500-1700",
+   "[17] read django/db/migrations/autodetector.py 1500-1700",
+   "[18] read django/db/migrations/autodetector.py 1500-1700",
+   "[19] read django/db/migrations/autodetector.py 1500-1700",
+   "[20] read django/db/migrations/autodetector.py 1500-1700",
+   "[21] read django/db/migrations/autodetector.py 1500-1700",
+   "[22] read django/db/migrations/autodetector.py 1500-1700",
+   "[23] read django/db/migrations/autodetector.py 1500-1700",
+   "[max steps without submit]"
+  ]
+ },
+ {
+  "instance_id": "django__django-13448",
+  "solved": false,
+  "calls": 8,
+  "minutes": 14.2,
+  "grade_tail": "Ran 11 tests in 0.016s\n\nFAILED (errors=3)\nTesting against Django installed in '/app/repo/django'\nSystem check identified no issues (0 silenced).\n",
+  "trace": [
+   "[1] $ ls -R /app/repo/django/db/backends/base/creation.py | grep creation.py || echo \"not found\"",
+   "[2] read /app/repo/django/db/backends/base/creation.py 60-130",
+   "[3] $ python -m pytest -x -q --trace --tb=short -k \"MIGRATE\" 2>&1 | tail -n 50 || echo \"No test ",
+   "[4] $ python -c \"from django.conf import settings; from django.db import connections; print(sett",
+   "[5] $ cat <<EOF > reproduce_issue.py\nimport os\nimport django\nfrom django.conf import settings\nfr",
+   "[6] $ cat <<EOF > reproduce_issue.py\nimport os\nimport django\nfrom django.conf import settings\nfr",
+   "[7] $ python reproduce_issue.py",
+   "[8] $ python -c \"import django; from django.conf import settings; print(settings.TEST)\" 2>/dev/n",
+   "[wall clock limit]"
+  ]
+ },
+ {
+  "instance_id": "django__django-17051",
+  "solved": false,
+  "calls": 12,
+  "minutes": 12.6,
+  "grade_tail": "----------------------------------------------------------------------\nRan 52 tests in 1.626s\n\nFAILED (failures=5, skipped=7)\nDestroying test database for alias 'default'...\n",
+  "trace": [
+   "[2] read django/db/models/query.py 1830-1860",
+   "[3] read django/db/models/query.py 726-770",
+   "[4] read django/db/models/query.py 726-800",
+   "[5] $ python -m pytest django/tests/test_models.py -k \"bulk_create\" -x -q 2>&1 | tail -20",
+   "[6] $ find django -name \"*test_models*\"",
+   "[7] $ find . -name \"*test_models*\"",
+   "[8] $ find tests -name \"*test_models*\"",
+   "[9] $ python -m pytest tests/postgres_tests/test_models.py -x -q 2>&1 | tail -20",
+   "[10] $ find tests -maxdepth 2",
+   "[11] $ grep -r \"bulk_create\" tests | head -n 20",
+   "[12] $ python -m pytest tests/basic/tests.py -k \"bulk_create\" -x -q 2>&1 | tail -20",
+   "[max steps without submit]"
+  ]
+ },
+ {
+  "instance_id": "django__django-13551",
+  "solved": false,
+  "calls": 6,
+  "minutes": 17.2,
+  "grade_tail": "Ran 566 tests in 129.535s\n\nFAILED (failures=3, skipped=7)\nDestroying test database for alias 'default'...\nDestroying test database for alias 'other'...\n",
+  "trace": [
+   "[1] $ grep -r \"PasswordResetTokenGenerator\" . | head -20",
+   "[2] $ find . -name \"*tokens*\" | grep \"auth\" | head -20",
+   "[3] $ find . -name \"*tokens*\" | head -20",
+   "[4] $ find . -maxdepth 4 -name \"*tokens*\" | head -20",
+   "[5] read django/contrib/auth/tokens.py 1-100",
+   "[6] $ python -m pytest tests/auth_tests/test_tokens.py -x -q 2>&1 | tail -20",
+   "[wall clock limit]"
+  ]
+ },
+ {
+  "instance_id": "django__django-12915",
+  "solved": false,
+  "calls": 9,
+  "minutes": 21.8,
+  "grade_tail": "\nFAILED (errors=5)\nDestroying test database for alias 'default'...\nTesting against Django installed in '/app/repo/django'\nSystem check identified no issues (0 silenced).\n",
+  "trace": [
+   "[1] $ grep -r \"class ASGIStaticFilesHandler\" src/django/contrib/staticfiles/handlers.py",
+   "[2] $ find src -name \"*handlers.py\" | grep staticfiles",
+   "[3] $ find . -name \"*handlers.py\" | grep staticfiles",
+   "[4] $ find . -maxdepth 4 -name \"*.py\" | head -n 20",
+   "[5] $ find . -name \"handlers.py\" | grep staticfiles",
+   "[6] read ./django/contrib/staticfiles/handlers.py 1-100",
+   "[7] read ./django/contrib/staticfiles/handlers.py 80-115",
+   "[8] read ./django/core/handlers/asgi.py 140-170",
+   "[9] read ./django/core/handlers/base.py 130-160",
+   "[max steps without submit]"
+  ]
+ },
+ {
+  "instance_id": "django__django-14997",
+  "solved": false,
+  "calls": 25,
+  "minutes": 16.2,
+  "grade_tail": "Ran 870 tests in 258.160s\n\nFAILED (failures=1, errors=2, skipped=90)\nDestroying test database for alias 'default'...\nDestroying test database for alias 'other'...\n",
+  "trace": [
+   "[15] $ grep -r \"rename_table_references\" /app/repo/django/db/models/expressions.py 2>&1 | head -n",
+   "[16] $ grep -r \"rename_table_references\" /app/repo/django/db/models/expressions.py 2>&1 | head -n",
+   "[17] $ grep -r \"rename_table_references\" /app/repo/django/db/models/expressions.py 2>&1 | head -n",
+   "[18] $ grep -r \"rename_table_references\" /app/repo/django/db/models/expressions.py 2>&1 | head -n",
+   "[19] $ grep -r \"rename_table_references\" /app/repo/django/db/models/expressions.py 2>&1 | head -n",
+   "[20] $ grep -r \"rename_table_references\" /app/repo/django/db/models/expressions.py 2>&1 | head -n",
+   "[21] $ grep -r \"rename_table_references\" /app/repo/django/db/models/expressions.py 2>&1 | head -n",
+   "[22] $ grep -r \"rename_table_references\" /app/repo/django/db/models/expressions.py 2>&1 | head -n",
+   "[23] $ grep -r \"rename_table_references\" /app/repo/django/db/models/expressions.py 2>&1 | head -n",
+   "[24] $ grep -r \"rename_table_references\" /app/repo/django/db/models/expressions.py 2>&1 | head -n",
+   "[25] read /app/repo/django/db/backends/sqlite3/schema.py 280-330",
+   "[max steps without submit]"
+  ]
+ },
+ {
+  "instance_id": "django__django-15252",
+  "solved": false,
+  "calls": 25,
+  "minutes": 11.2,
+  "grade_tail": "Ran 698 tests in 137.118s\n\nFAILED (failures=1, errors=1, skipped=7)\nDestroying test database for alias 'default'...\nDestroying test database for alias 'other'...\n",
+  "trace": [
+   "[15] read django/db/migrations/executor.py 150-250",
+   "[16] read django/db/migrations/executor.py 250-350",
+   "[17] read django/db/migrations/executor.py 270-300",
+   "[18] read django/db/migrations/executor.py 275-285",
+   "[19] read django/db/migrations/executor.py 275-285",
+   "[20] read django/db/migrations/executor.py 275-295",
+   "[21] read django/db/migrations/executor.py 275-295",
+   "[22] read django/db/migrations/executor.py 275-300",
+   "[23] read django/db/migrations/executor.py 275-310",
+   "[24] read django/db/migrations/executor.py 275-350",
+   "[25] read django/db/migrations/executor.py 275-350",
+   "[max steps without submit]"
+  ]
+ }
+]

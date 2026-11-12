@@ -1,5 +1,5 @@
 #!/bin/bash
-# run_traj_night.sh — run ON the vast 3090 box.
+# run_traj_night.sh - run ON the vast 3090 box.
 # Installs deps, downloads Qwen3-1.7B-Base, trains LoRA on the trajectory
 # dataset, saves to /workspace/adapter_final. Survives ssh disconnects.
 set -e

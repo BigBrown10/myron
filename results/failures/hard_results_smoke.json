@@ -1,0 +1,31 @@
+{
+ "arm": "base",
+ "rows": [
+  {
+   "id": "pytest-dev__pytest-xdist-901",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "changelog/555.improvement.rst",
+    "src/xdist/dsession.py"
+   ],
+   "pred_files": [
+    "docs/conf.py"
+   ],
+   "raw": "FIX: docs/conf.py"
+  },
+  {
+   "id": "pandas-dev__pandas-49212",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "doc/source/whatsnew/v1.5.3.rst",
+    "pandas/io/formats/style.py",
+    "pandas/io/formats/style_render.py"
+   ],
+   "pred_files": [],
+   "raw": ".rst\r\n```\n</details>"
+  }
+ ],
+ "file_hit_rate": 0.0
+}

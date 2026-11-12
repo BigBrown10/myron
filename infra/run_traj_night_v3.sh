@@ -1,5 +1,5 @@
 #!/bin/bash
-# run_traj_night_v3.sh — v2 dataset night (loosened caps + multi-file upweight)
+# run_traj_night_v3.sh - v2 dataset night (loosened caps + multi-file upweight)
 # Box side: /workspace must contain traj_sft_v2.jsonl, traj_trainer_remote.py,
 # night_config_traj_v2.json. Exports: /workspace/adapter_final
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True

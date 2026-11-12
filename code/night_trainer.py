@@ -1,4 +1,4 @@
-"""night_trainer.py — the living-model loop (v2).
+"""night_trainer.py - the living-model loop (v2).
 
 The user's system: a model that gains knowledge locally, every night.
 
@@ -7,8 +7,8 @@ The user's system: a model that gains knowledge locally, every night.
   still true      the budget     checkpoint/resume         reverts the patch
 
 Works on both lanes:
-  CPU  — proven: Qwen3-1.7B r=4 q/v, seq 256, batch 1 ~ 9.6 s/step
-  XPU  — Iris Xe via torch XPU, needs xpu_patch workarounds (see module)
+  CPU  - proven: Qwen3-1.7B r=4 q/v, seq 256, batch 1 ~ 9.6 s/step
+  XPU  - Iris Xe via torch XPU, needs xpu_patch workarounds (see module)
 
 Usage:
   python night_trainer.py --config night_config.json
@@ -24,7 +24,7 @@ Design notes
   saved too, so resume continues the optimizer exactly.
 - The governor measures REAL s/step on THIS machine with a probe before
   every run: steps_budget = night_minutes*60 / s_step.
-- On XPU the model's weights live in ONE flat fp16 buffer (xpu_patch) —
+- On XPU the model's weights live in ONE flat fp16 buffer (xpu_patch) -
   small .to(xpu) allocs fragment the shared-memory map and OOM.
 """
 
@@ -111,7 +111,7 @@ def load_model(cfg: dict, device, dtype):
     adapter_path = lora_dir / "adapter"
     # Fresh-nightly strategy: resume.json {"step": 0} (written by the night
     # step of nightly_loop after a PROMOTE/REVERT) means start from the bare
-    # base model — do NOT load the old adapter weights.
+    # base model - do NOT load the old adapter weights.
     fresh_nightly = False
     if (lora_dir / "resume.json").exists():
         try:
@@ -123,7 +123,7 @@ def load_model(cfg: dict, device, dtype):
         # autocast_adapter_dtype=False on resume too: saved LoRA weights are
         # bf16, and peft's default load would upcast them to fp32 ON XPU
         # (UR 45). Casting on CPU-first is what autocast=False + a later
-        # explicit CPU-side cast achieves; simplest is to keep them bf16 —
+        # explicit CPU-side cast achieves; simplest is to keep them bf16 -
         # loss stayed finite with bf16 LoRA params in epoch 1.
         model = PeftModel.from_pretrained(model, adapter_path,
                                           is_trainable=True,
@@ -143,13 +143,13 @@ def load_model(cfg: dict, device, dtype):
     if device.type == "xpu":
         # PROVEN ORDER (matches igpu_probe.py, measured 8 Nov):
         # 1. peft wrap already happened above, ON CPU (LoRA params are born
-        #    fp32 on the module's device — wrapping after the move would
+        #    fp32 on the module's device - wrapping after the move would
         #    create them on XPU and any dtype cast ON XPU dies UR 45).
         # 2. move_to_xpu_flat skips requires_grad params (the tiny fp32 LoRA
         #    tensors), chunk-allocates the base weights, and moves the LoRA
-        #    params individually — all in one call now.
+        #    params individually - all in one call now.
         # 3. apply RoPE/RMSNorm/attention patches LAST (before first fwd).
-        # NOTE: never cast dtype ON XPU (p.data.to(dtype) here) — that is
+        # NOTE: never cast dtype ON XPU (p.data.to(dtype) here) - that is
         # UR 45; LoRA params must already be fp32 from the CPU-side wrap.
         xpu_patch.move_to_xpu_flat(model, cfg["model"], device, dtype=dtype)
         xpu_patch.patch_qwen3_xpu(model.get_base_model(),
@@ -232,7 +232,7 @@ def main() -> None:
         torch.set_num_threads(os.cpu_count() or 8)
         device = torch.device("cpu")
     # bf16 on XPU/CUDA: fp16 NaNs the loss (AdamW overflow, no loss scaling on
-    # Iris Xe) — bf16 has fp32's range and all 15 ops passed the bf16 smoke
+    # Iris Xe) - bf16 has fp32's range and all 15 ops passed the bf16 smoke
     # test. CPU stays fp32.
     dtype = torch.float32 if device.type == "cpu" else torch.bfloat16
     print(f"device: {device} dtype: {dtype}", flush=True)
@@ -305,7 +305,7 @@ def main() -> None:
         max_epochs = cfg.get("max_epochs", 15)
         if max_epochs and step >= len(ds.blocks) * max_epochs:
             print(f"epoch guard: {max_epochs} passes over "
-                  f"{len(ds.blocks)} blocks reached — stopping (overfit guard)",
+                  f"{len(ds.blocks)} blocks reached - stopping (overfit guard)",
                   flush=True)
             break
         ids = batch["input_ids"].to(device)

@@ -76,7 +76,7 @@ def azure_judge(problem: str, gold: str, pred: str, n_retry: int = 6):
                                                "connection"))
             if i == n_retry - 1 or not transient:
                 raise
-            print(f"  [judge retry {i+1}] {msg[:80]} — cooling off {delay}s",
+            print(f"  [judge retry {i+1}] {msg[:80]} - cooling off {delay}s",
                   flush=True)
             time.sleep(delay)
             delay = min(delay * 2, 300)  # cool off, back off, never fail fast
@@ -123,7 +123,7 @@ def main():
     n_judge_ok = 0
 
     # ---- batched generation: one padded batch for all 40 rows (CPU fp32 is
-    # ~50 min/row single-row at 220 tokens — measured 9 Nov; a padded batch
+    # ~50 min/row single-row at 220 tokens - measured 9 Nov; a padded batch
     # amortizes the prefill and cuts wall-clock to ~1-2h total).
     prompts = []
     for r in rows:

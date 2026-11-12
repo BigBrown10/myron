@@ -1,5 +1,5 @@
 #!/bin/bash
-# big_sweep.sh — full 6-arm x 150-bug experiment on the 3090.
+# big_sweep.sh - full 6-arm x 150-bug experiment on the 3090.
 # Arms: closed-book base/v1/v2 + agentic base/v1/v2.
 # Every run writes its results JSON as soon as it starts; per-row saves.
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True

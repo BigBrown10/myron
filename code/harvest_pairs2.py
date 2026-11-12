@@ -1,7 +1,7 @@
-"""Anti-bias quorum harvest — a win only counts when independent drafts AGREE.
+"""Anti-bias quorum harvest - a win only counts when independent drafts AGREE.
 
 Bias problem (the user asked): the model grading its own work drifts
-lenient — its own answer always "looks verified". Single-model judgement
+lenient - its own answer always "looks verified". Single-model judgement
 must never be the only evidence in the ledger.
 
 Rule (quorum-must-agree): a training pair is harvested ONLY when
@@ -9,7 +9,7 @@ Rule (quorum-must-agree): a training pair is harvested ONLY when
      are IDENTICAL after normalization, AND
   2. that shared answer matches the gold answer exactly.
 Self-reported "verified" alone counts for nothing. If the drafts disagree,
-the task is excluded (noisy — whatever route won it, it wasn't the model).
+the task is excluded (noisy - whatever route won it, it wasn't the model).
 
 This also upgrades the NIGHTLY instruments: everything exam_nightly2 grades
 already grades by gold-match, so the bias kit is: gold-only grading +
@@ -89,7 +89,7 @@ def main():
     print(f"quorum-agree pairs: {len(rows)}   "
           f"dropped (no independent agreement): {dropped}")
     # keep gaia/swe rows that were already objective (pytest exit codes,
-    # gold match) — those graders never involved the model
+    # gold match) - those graders never involved the model
     old_pairs = []
     gp = HERE / "training_pairs.jsonl"
     if gp.exists():
@@ -106,7 +106,7 @@ def main():
         for r in train:
             f.write(json.dumps(r) + "\n")
     print(f"rewritten: {len(train)} train pairs, {len(exam)} exam rows")
-    print(f"NOTE: anchor exam rewritten — old anchor must be re-banked "
+    print(f"NOTE: anchor exam rewritten - old anchor must be re-banked "
           f"baseline before the next candidate night")
 
 

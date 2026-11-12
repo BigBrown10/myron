@@ -35,7 +35,7 @@ def main() -> None:
 
     device = None
     if not args.cpu:
-        # NOTE: no torch_directml import here — importing it creates a second
+        # NOTE: no torch_directml import here - importing it creates a second
         # GPU context that silently eats ~2GB of the shared 6.94GB and makes
         # the 1.7B load OOM at 2.2GB. XPU only.
         if hasattr(torch, "xpu") and torch.xpu.is_available():
@@ -71,7 +71,7 @@ def main() -> None:
     if not args.no_grad_ckpt:
         model.gradient_checkpointing_enable()
     # XPU OOM workaround: many small .to(xpu) allocs fragment the iGPU's
-    # shared-memory map — a lone 3GB tensor allocates fine but the same bytes
+    # shared-memory map - a lone 3GB tensor allocates fine but the same bytes
     # as 200 weights OOM at ~2.2GB. So: allocate ONE flat fp16 buffer, copy
     # every weight into a slice of it, and hand the model views.
     # LoRA wrap FIRST, while everything is still on CPU: peft creates the
@@ -116,7 +116,7 @@ def main() -> None:
 
     # XPU workaround 4: dtype casts (.to(fp32)) die with UR error 45 on Iris
     # Xe (isolate-confirmed in xpu_ops_smoke.py). Qwen3RMSNorm upcasts to
-    # fp32 internally — patch it to compute in the model's own dtype.
+    # fp32 internally - patch it to compute in the model's own dtype.
     import types
     from transformers.models.qwen3.modeling_qwen3 import Qwen3RMSNorm
 
@@ -142,9 +142,9 @@ def main() -> None:
                                                 _base.model.norm)
 
     # XPU workaround 5: eager_attention does softmax(dtype=fp32).to(q.dtype)
-    # — another hidden fp32 cast that dies with UR error 45. Register a
+    # - another hidden fp32 cast that dies with UR error 45. Register a
     # cast-free attention under its own name and switch the model to it
-    # (patching the eager function itself does nothing — it's a default arg).
+    # (patching the eager function itself does nothing - it's a default arg).
     from transformers.modeling_utils import ALL_ATTENTION_FUNCTIONS
     import torch.nn.functional as _F
 
@@ -187,7 +187,7 @@ def main() -> None:
     # XPU workaround 3: eager-mask creation does torch.where(0.0/min on XPU)
     # which dies with UR_RESULT_ERROR_UNKNOWN on Iris Xe, and packed-sequence
     # detection dies with UR error 45. Build the 4D float causal mask on CPU
-    # and pass it directly — transformers returns a 4D mask as-is.
+    # and pass it directly - transformers returns a 4D mask as-is.
     seq_len = input_ids.shape[1]
     min_dtype = torch.finfo(dtype).min
     causal_2d = torch.triu(torch.full((seq_len, seq_len), min_dtype,
@@ -205,7 +205,7 @@ def main() -> None:
         #   intermediate (any .float() cast) loses all gradient through
         #   div/softmax backward on 0.2.5.dev240914 (measured 8 Nov: fp32
         #   softmax grad 0.0, pure-fp16 grad 0.005). So the whole loss must
-        #   stay in the model's dtype — NO .float() anywhere.
+        #   stay in the model's dtype - NO .float() anywhere.
         # - Chunked CE keeps graphs small enough to compile.
         out = model(input_ids=input_ids, attention_mask=attention_mask)
         shift_logits = out.logits[:, :-1, :]

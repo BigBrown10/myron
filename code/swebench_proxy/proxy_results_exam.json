@@ -1,0 +1,19 @@
+[
+ {
+  "instance_id": "django__django-13406",
+  "solved": false,
+  "calls": 7,
+  "minutes": 5.0,
+  "grade_tail": "\nFAILED (failures=4)\nDestroying test database for alias 'default'...\nTesting against Django installed in '/app/repo/django'\nSystem check identified no issues (0 silenced).\n",
+  "trace": [
+   "[1] grep $ \"values\" models.py`",
+   "[2] grep $ \"_iterable_class\" django/db/models/query.py`",
+   "[3] grep $ \"queryset.query\" django/db/models/query.py`",
+   "[4] grep $ \"values\" django/db/models/query.py`",
+   "[5] grep $ \"_iterable_class\" django/db/models/query.py`",
+   "[6] grep $ \"_iterable_class\" django/db/models/query.py`",
+   "[7] grep $ \"_iterable_class\" django/db/models/query.py`",
+   "[max steps without submit]"
+  ]
+ }
+]

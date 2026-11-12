@@ -1,0 +1,23 @@
+test patch rc: 0 
+pytest rc: 2
+
+==================================== ERRORS ====================================
+____________ ERROR collecting tests/queries/test_qs_combinators.py _____________
+queries/test_qs_combinators.py:5: in <module>
+    from .models import Number, ReservedName
+queries/models.py:10: in <module>
+    class DumbCategory(models.Model):
+/usr/local/lib/python3.11/site-packages/django/db/models/base.py:134: in __new__
+    raise RuntimeError(
+E   RuntimeError: Model class queries.models.DumbCategory doesn't declare an explicit app_label and isn't in an application in INSTALLED_APPS.
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.11/site-packages/django/conf/__init__.py:241
+  /usr/local/lib/python3.11/site-packages/django/conf/__init__.py:241: RemovedInDjango50Warning: The default value of USE_TZ will change from False to True in Django 5.0. Set USE_TZ to False in your project settings if you want to keep the current default behavior.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR queries/test_qs_combinators.py - RuntimeError: Model class queries.mode...
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 warning, 1 error in 6.79s
+

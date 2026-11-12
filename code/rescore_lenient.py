@@ -1,4 +1,4 @@
-"""rescore_lenient.py — same lenient file_hit grader for every arm.
+"""rescore_lenient.py - same lenient file_hit grader for every arm.
 
 Lenient rule: a row hits if any gold patch file's basename stem (lowercase,
 extension stripped) appears as a substring of the answer text. This forgives

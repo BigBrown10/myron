@@ -1,4 +1,4 @@
-"""wait_box.py — poll the vast instance until running, then verify ssh.
+"""wait_box.py - poll the vast instance until running, then verify ssh.
 
 No credentials printed; reads instance state via vastai CLI only.
 """

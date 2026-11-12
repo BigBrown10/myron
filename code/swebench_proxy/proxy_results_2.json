@@ -1,0 +1,44 @@
+[
+ {
+  "instance_id": "django__django-12908",
+  "solved": false,
+  "calls": 25,
+  "minutes": 1.4,
+  "grade_tail": "st.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nERROR tests/queries/test_qs_combinators.py - RuntimeError: Model class querie...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n2 warnings, 1 error in 10.58s\n",
+  "trace": [
+   "[15] $ python -c \"from django.db.models import Model, IntegerField; class Sample(Model): name = I",
+   "[16] $ python -c \"from django.db.models import Model, IntegerField; class Sample(Model): pass; pr",
+   "[17] $ python -c \"from django.db.models import Model; class Sample(Model): pass; print('test')\" 2",
+   "[18] $ python -c \"from django.db import models; class Sample(models.Model): pass; print('test')\" ",
+   "[19] $ python -c \"import django; print('ok')\" 2>&1 | head -n 20",
+   "[20] $ python -c \"import django; from django.db.models.query import QuerySet; qs = QuerySet(); pr",
+   "[21] $ grep -n \"def distinct\" django/db/models/query.py | head -n 5",
+   "[22] read django/db/models/query.py 1137-1150",
+   "[23] read django/db/models/query.py 990-1010",
+   "[24] read django/db/models/query.py 1137-1150",
+   "[25] $ python -c \"from django.db.models.query import QuerySet; class MockQuerySet(QuerySet): def ",
+   "[call budget hit before submit]"
+  ]
+ },
+ {
+  "instance_id": "django__django-16046",
+  "solved": false,
+  "calls": 25,
+  "minutes": 5.0,
+  "grade_tail": "        ^^^^^^^^^^^^^\nE       IndexError: string index out of range\n\ndjango/utils/numberformat.py:71: IndexError\n=========================== short test summary info ============================\nFAILED tests/utils_tests/test_numberformat.py::TestNumberFormat::test_empty\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 2 passed, 13 subtests passed in 34.91s\n",
+  "trace": [
+   "[15] $ python -c \"import django; from django.conf import settings; settings.configure(USE_L10N=Tr",
+   "[16] $ python -c \"import django; from django.conf import settings; settings.configure(USE_L10N=Tr",
+   "[17] $ python -c \"import django; from django.conf import settings; settings.configure(USE_L10N=Tr",
+   "[18] $ python -c \"import django; from django.conf import settings; settings.configure(USE_L10N=Tr",
+   "[19] $ python -c \"import django; from django.conf import settings; settings.configure(USE_L10N=Tr",
+   "[20] $ python -c \"import django; from django.conf import settings; settings.configure(USE_L10N=Tr",
+   "[21] read django/utils/numberformat.py 65-80",
+   "[22] $ python -c \"import django; from django.conf import settings; settings.configure(USE_L10N=Tr",
+   "[23] $ python -c \"print(f'\\\"{str(None)}\\\"')\" 2>&1 | tail -n 5",
+   "[24] $ python -c \"import django; from django.conf import settings; settings.configure(USE_L10N=Tr",
+   "[25] $ python -c \"import django; from django.conf import settings; settings.configure(USE_L10N=Tr",
+   "[max steps without submit]"
+  ]
+ }
+]
