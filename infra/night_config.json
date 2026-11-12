@@ -1,0 +1,14 @@
+{
+  "model": "Qwen/Qwen3-1.7B-Base",
+  "device": "xpu",
+  "lessons_dir": "curriculum_night",
+  "lora_dir": "night_lora_bugs",
+  "night_minutes": 480,
+  "seq": 256,
+  "lr": 0.0001,
+  "rank": 16,
+  "target_modules": ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
+  "checkpoint_every_steps": 200,
+  "seconds_per_step_override": null,
+  "max_epochs": 3
+}

@@ -1,0 +1,13 @@
+{
+  "model": "Qwen/Qwen3-1.7B-Base",
+  "device": "cuda",
+  "lessons_dir": "traj_sft_remote",
+  "lora_dir": "night_lora_traj",
+  "night_minutes": 480,
+  "seq": 1024,
+  "lr": 0.0001,
+  "rank": 16,
+  "checkpoint_every_steps": 500,
+  "seconds_per_step_override": null,
+  "max_epochs": 3
+}

@@ -1,0 +1,1132 @@
+{
+ "turns": 502,
+ "items": [
+  {
+   "text": "Use Vieta's formulas to relate the coefficients to the sum and product of the roots.\n\nFINAL: 14",
+   "tier": "active",
+   "w": 0.3651304138608573,
+   "t_written": 491,
+   "hits": 9
+  },
+  {
+   "text": "Use the binomial expansion formula $(x+y)^3 = x^3 + 3x^2y + 3xy^2 + y^3$.\n\nFINAL: 20",
+   "tier": "active",
+   "w": 0.30119421191220214,
+   "t_written": 494,
+   "hits": 0
+  },
+  {
+   "text": "To find the domain of a function involving nested logarithms and fractions, you must solve a system of inequalities ensuring that all logarithmic arguments are positive and all den",
+   "tier": "active",
+   "w": 0.6065306597126334,
+   "t_written": 496,
+   "hits": 54
+  },
+  {
+   "text": "To find the area of an equiangular octagon, embed it within a rectangle by extending its sides to form four right-angled triangles at the corners.",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 3
+  },
+  {
+   "text": "Decompose the task into discrete steps: retrieve the perigee distance from Wikipedia, determine Kipchoge's marathon pace, calculate the total travel time in hours, and then convert",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 16
+  },
+  {
+   "text": "Implement a multi-step retrieval process that explicitly searches for a chronological discography list before counting the entries within the specified date range.",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 19
+  },
+  {
+   "text": "Implement a multi-step reasoning process that first completes the truncated prompt to identify the missing context and then explicitly searches for the riddle's solution before pro",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 41
+  },
+  {
+   "text": "Implement a multi-step retrieval-augmented generation approach that specifically targets the paper's methodology section to extract numerical values associated with volume calculat",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 13
+  },
+  {
+   "text": "Implement a frame-by-frame object detection pipeline to count unique bird instances across the video timeline and identify the maximum concurrent count.",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 6
+  },
+  {
+   "text": "Deconstruct the task into a multi-step reasoning chain: first identify the authors of the target paper, then determine which author has the earliest publication date in their bibli",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 8
+  },
+  {
+   "text": "Implement a multi-step retrieval process that first identifies the specific script text via a targeted search before extracting the exact scene heading.",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 8
+  },
+  {
+   "text": "Incorporate a step to identify the missing link in the gift-giving chain by mapping each employee to their recipient.",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 3
+  },
+  {
+   "text": "Reverse the input string before processing the instruction to ensure the agent correctly interprets the reversed text.",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 0
+  },
+  {
+   "text": "Implement a graph-based traversal algorithm that identifies all green cells as nodes and checks for the existence of a Hamiltonian cycle within that specific subgraph.",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 35
+  },
+  {
+   "text": "Decompose the task into discrete steps: retrieve the perigee distance from Wikipedia, determine Kipchoge's marathon pace, calculate the total travel time in hours, and then convert",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 11
+  },
+  {
+   "text": "Decompose the task into discrete steps: retrieve the perigee distance from Wikipedia, determine Kipchoge's marathon pace, calculate the total travel time in hours, and then convert",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 10
+  },
+  {
+   "text": "Implement a multi-step retrieval process that explicitly searches for a chronological discography list before counting the entries within the specified date range.",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 13
+  },
+  {
+   "text": "Implement a multi-step reasoning process that first completes the truncated prompt to identify the missing context and then explicitly searches for the riddle's solution before pro",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 26
+  },
+  {
+   "text": "Implement a multi-step retrieval-augmented generation approach that specifically targets the paper's methodology section to extract numerical values associated with volume calculat",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 7
+  },
+  {
+   "text": "Implement a frame-by-frame object detection pipeline to count unique bird instances across the video timeline and identify the maximum concurrent count.",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 5
+  },
+  {
+   "text": "Deconstruct the task into a multi-step reasoning chain: first identify the authors of the target paper, then determine which author has the earliest publication date in their bibli",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 3
+  },
+  {
+   "text": "Implement a multi-step retrieval process that first identifies the specific script text via a targeted search before extracting the exact scene heading.",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 5
+  },
+  {
+   "text": "Incorporate a step to identify the missing link in the gift-giving chain by mapping each employee to their recipient.",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 2
+  },
+  {
+   "text": "Reverse the input string before processing the instruction to ensure the agent correctly interprets the reversed text.",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 0
+  },
+  {
+   "text": "Implement a graph-based traversal algorithm that identifies all green cells as nodes and checks for the existence of a Hamiltonian cycle within that specific subgraph.",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 25
+  },
+  {
+   "text": "Use a chain-of-thought approach to explicitly list and count each unique individual mentioned in the text.",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 10
+  },
+  {
+   "text": "Implement a multi-step reasoning chain that first identifies the journal name via the mythological clue, then retrieves the specific article, and finally performs a targeted keywor",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 18
+  },
+  {
+   "text": "Implement a multi-step reasoning chain that explicitly decomposes the query into discrete search parameters: DDC classification, database filtering, temporal constraints, and visua",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 0
+  },
+  {
+   "text": "Adopt a step-by-step chain-of-thought approach to explicitly map each grammatical component to its specific Tizin translation before constructing the final sentence.",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 2
+  },
+  {
+   "text": "Perform a systematic search of all 2012 Scientific Reports conference proceedings to identify the single article lacking \"plasmon\" keywords, then extract the specific compound stud",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 2
+  },
+  {
+   "text": "Incorporate a multi-step reasoning process that involves identifying all legal moves, evaluating the material and positional advantages, and simulating potential move sequences to ",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 9
+  },
+  {
+   "text": "Implement a multi-step reasoning chain that first identifies the specific Wikipedia policy violation, then retrieves the corresponding content type's core policies from 2022, and f",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 19
+  },
+  {
+   "text": "Use a multi-step search strategy that first identifies the specific dinosaur featured article promoted in November 2016 and then inspects its revision history or talk page to find ",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 14
+  },
+  {
+   "text": "Use a multi-step search strategy that first identifies the specific Word of the Day for that date and then specifically queries the Merriam-Webster entry for its associated literar",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 30
+  },
+  {
+   "text": "Systematically iterate through all unique pairs $(x, y)$ in the table to identify instances where $x * y \\neq y * x$ and collect the elements involved.",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 4
+  },
+  {
+   "text": "Implement a multi-step chain-of-thought process that first performs visual OCR to extract all text elements, then uses a regex-based parser to isolate fractions and equations, and ",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 0
+  },
+  {
+   "text": "Incorporate a multi-step reasoning chain that explicitly requires the agent to map the spatial coordinates of houses before calculating the optimal tower placement.",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 0
+  },
+  {
+   "text": "Implement a strict rule-based validation step to ensure the agent prioritizes negative constraints and specific output tokens over the content of the questions.",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 0
+  },
+  {
+   "text": "Implement a multi-step reasoning chain that first extracts all text from each slide and then performs a targeted keyword search for \"crustacean\" and its synonyms.",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 20
+  },
+  {
+   "text": "Implement a few-shot prompting technique with explicit examples of the expected numerical output format to prevent the agent from generating conversational text instead of the requ",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 5
+  },
+  {
+   "text": "Implement a multi-step reasoning chain that first extracts the precise timestamp of the question, then transcribes the immediate subsequent audio segment to ensure the response is ",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 2
+  },
+  {
+   "text": "Implement a Breadth-First Search (BFS) that treats each valid two-cell jump as a single edge in a graph to find the shortest path while strictly enforcing the movement and obstacle",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 10
+  },
+  {
+   "text": "Perform a targeted search for the specific \"1.E Exercises\" section within the LibreText Introductory Chemistry materials to locate the exact text containing the veterinarian's name",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 2
+  },
+  {
+   "text": "To improve accuracy, the agent should first extract all food items from the input and then perform a secondary verification step by cross-referencing each item against a botanical ",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 17
+  },
+  {
+   "text": "Implement a multi-step reasoning process that explicitly identifies missing information and prompts for the audio content before attempting to generate a list.",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 9
+  },
+  {
+   "text": "Use a search engine to locate the specific Scikit-Learn July 2017 changelog and scan the \"Bug Fixes\" section for entries categorized under \"Predictor base commands\" or similar term",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 7
+  },
+  {
+   "text": "Decompose the query into a multi-step search chain: identify the Polish actor for \"Ray,\" then search his filmography for \"Magda M.,\" and finally extract the specific character name",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 2
+  },
+  {
+   "text": "Implement a multi-step retrieval-augmented approach that first extracts the video transcript and then uses a targeted search for animal names within that text.",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 16
+  },
+  {
+   "text": "Implement a multi-step reasoning chain that requires the agent to execute the code line-by-line in a scratchpad before providing the final numeric result.",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 2
+  },
+  {
+   "text": "Implement a multi-step reasoning chain that explicitly identifies the layer counts for both architectures before performing the subtraction.",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 1
+  },
+  {
+   "text": "Incorporate a few-shot prompting technique with diverse reasoning chains to guide the agent through incomplete context and mathematical derivation.",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 0
+  },
+  {
+   "text": "Implement a sliding window scan that concatenates all characters into a single string before applying a regex pattern to identify valid English sentences.",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 0
+  },
+  {
+   "text": "Implement a multi-step reasoning chain that decomposes the query into discrete search and verification sub-tasks to ensure each constraint is satisfied sequentially.",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 0
+  },
+  {
+   "text": "Decompose the task into discrete steps: first, identify all U.S. presidents and their birth cities; second, filter for cities within the United States; third, determine the geograp",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 6
+  },
+  {
+   "text": "Implement a multi-step reasoning chain that explicitly searches for the specific data points and the timeline before performing the subtraction and calculation.",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 2
+  },
+  {
+   "text": "Deconstruct the query into a multi-step search chain: identify the TV show, locate the specific episode and restaurant, find the book containing the recommendations, and extract th",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 2
+  },
+  {
+   "text": "Implement a multi-step reasoning chain that first identifies the player with the most walks, then retrieves their specific at-bat count for that season, and finally verifies the re",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 18
+  },
+  {
+   "text": "Implement a multi-step reasoning chain that requires the agent to first retrieve the poem's text, then perform a visual or structural analysis of each stanza's formatting, and fina",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 2
+  },
+  {
+   "text": "Transcribe the audio recording first to extract the specific page numbers mentioned by the professor.",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 2
+  },
+  {
+   "text": "Use a multi-step retrieval approach that first extracts the specific paper title from the article, then locates the full PDF via a scholarly database, and finally performs a target",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 23
+  },
+  {
+   "text": "Implement a multi-step search strategy that first identifies the specific clinical trial via NIH/ClinicalTrials.gov using the keywords and date range, then extracts the enrollment ",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 2
+  },
+  {
+   "text": "Implement a multi-step reasoning chain that explicitly directs the agent to first locate the specific paper, then identify the specimens mentioned, and finally search the text or e",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 6
+  },
+  {
+   "text": "Implement a chain-of-thought reasoning process that explicitly maps spatial relationships and color distributions before attempting to predict the missing values.",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 1
+  },
+  {
+   "text": "Chain-of-thought reasoning with explicit verification of tie-breaking rules and data retrieval from a structured source.",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 0
+  },
+  {
+   "text": "Implement a multi-step reasoning chain that first identifies the target player's jersey number, then retrieves the full roster to find the adjacent numbers, and finally extracts th",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 6
+  },
+  {
+   "text": "Implement a multi-step reasoning chain that first identifies the category column, filters for non-drink items, and then performs a sum of the sales column.",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 6
+  },
+  {
+   "text": "Decompose the task into a sequential chain of sub-queries: first identify all Malko Competition winners after 1977, then filter for those whose recorded nationality corresponds to ",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 2
+  },
+  {
+   "text": "Decompose the task into discrete steps: retrieve the perigee distance from Wikipedia, determine Kipchoge's marathon pace, calculate the total travel time in hours, and then convert",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 1
+  },
+  {
+   "text": "Implement a multi-step verification process that requires the agent to explicitly list each album found along with its release year before performing the final count.",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 10
+  },
+  {
+   "text": "Implement a multi-step reasoning process that first completes the truncated prompt to identify the missing context and then explicitly searches for the riddle's solution before pro",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 2
+  },
+  {
+   "text": "Implement a multi-step retrieval process that explicitly extracts the specific numerical value associated with the \"fish bag volume\" from the paper's text rather than relying on a ",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 9
+  },
+  {
+   "text": "Implement a frame-by-frame object detection pipeline to count unique bird instances across the video timeline and identify the maximum concurrent count.",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 3
+  },
+  {
+   "text": "Deconstruct the task into a multi-step reasoning chain: first identify the authors of the target paper, then determine which author has the earliest publication date in their bibli",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 1
+  },
+  {
+   "text": "Implement a multi-step retrieval process that first identifies the specific script text via a targeted search before extracting the exact scene heading.",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 1
+  },
+  {
+   "text": "Incorporate a step to identify the missing link in the gift-giving chain by mapping each employee to their recipient.",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 1
+  },
+  {
+   "text": "Reverse the input string before processing the instruction to ensure the agent correctly interprets the reversed text.",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 0
+  },
+  {
+   "text": "Implement a graph-based traversal algorithm that identifies all green cells as nodes and checks for the existence of a Hamiltonian cycle within that specific subgraph.",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 3
+  },
+  {
+   "text": "Decompose each equivalence into its constituent logical identities to verify which one fails the truth-table test.",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 0
+  },
+  {
+   "text": "Use a chain-of-thought approach to explicitly list and count each unique individual mentioned in the text.",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 2
+  },
+  {
+   "text": "Implement a multi-step reasoning chain that first identifies the journal name via the mythological clue, then retrieves the specific article, and finally performs a targeted keywor",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 10
+  },
+  {
+   "text": "Implement a multi-step reasoning chain that explicitly decomposes the query into discrete search parameters: DDC classification, database filtering, temporal constraints, and visua",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 0
+  },
+  {
+   "text": "To improve performance, the agent should first extract the grammatical rules and vocabulary from the prompt to construct the sentence following the Verb-Object-Subject syntax.",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 3
+  },
+  {
+   "text": "Perform a systematic search of all 2012 Scientific Reports conference proceedings to identify the single article lacking \"plasmon\" keywords, then extract the specific compound stud",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 1
+  },
+  {
+   "text": "Incorporate a multi-step reasoning process that involves identifying all legal moves, evaluating the material and positional advantages, and simulating potential move sequences to ",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 0
+  },
+  {
+   "text": "Implement a multi-step reasoning chain that first identifies the specific Wikipedia policy violation, then retrieves the corresponding content type's core policies from 2022, and f",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 7
+  },
+  {
+   "text": "Use a multi-step search strategy that first identifies the specific Word of the Day for that date and then specifically queries the Merriam-Webster entry for its associated literar",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 5
+  },
+  {
+   "text": "Systematically iterate through all unique pairs $(x, y)$ in the table to identify instances where $x * y \\neq y * x$ and collect the elements involved.",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 1
+  },
+  {
+   "text": "Implement a multi-step chain-of-thought process that first performs visual OCR to extract all text elements, then uses a regex-based parser to isolate fractions and equations, and ",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 0
+  },
+  {
+   "text": "Incorporate a multi-step reasoning chain that explicitly requires the agent to map the spatial coordinates of houses before calculating the optimal tower placement.",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 0
+  },
+  {
+   "text": "Implement a strict rule-based validation step to ensure the agent prioritizes negative constraints and specific output tokens over the content of the questions.",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 0
+  },
+  {
+   "text": "Implement a multi-step reasoning chain that first extracts all text from each slide and then performs a targeted keyword search for \"crustacean\" and its synonyms.",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 2
+  },
+  {
+   "text": "Implement a few-shot prompting technique with explicit examples of the expected numerical output format to prevent the agent from generating conversational text instead of the requ",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 3
+  },
+  {
+   "text": "Implement a multi-step reasoning chain that first extracts the precise timestamp of the question, then transcribes the immediate subsequent audio segment to ensure the response is ",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 1
+  },
+  {
+   "text": "Implement a Breadth-First Search (BFS) that treats each valid two-cell jump as a single edge in a graph to find the shortest path while strictly enforcing the movement and obstacle",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 4
+  },
+  {
+   "text": "Perform a targeted search for the specific \"1.E Exercises\" section within the LibreText Introductory Chemistry materials to locate the exact text containing the veterinarian's name",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 1
+  },
+  {
+   "text": "To improve accuracy, the agent should first extract all food items from the input and then perform a secondary verification step by cross-referencing each item against a botanical ",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 4
+  },
+  {
+   "text": "Implement a multi-step reasoning process that explicitly identifies missing information and prompts for the audio content before attempting to generate a list.",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 3
+  },
+  {
+   "text": "Use a search engine to locate the specific Scikit-Learn July 2017 changelog and scan the \"Bug Fixes\" section for entries categorized under \"Predictor base commands\" or similar term",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 4
+  },
+  {
+   "text": "Decompose the query into a multi-step search chain: identify the Polish actor for \"Ray,\" then search his filmography for \"Magda M.,\" and finally extract the specific character name",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 1
+  },
+  {
+   "text": "Implement a multi-step retrieval-augmented approach that first extracts the video transcript and then uses a targeted search for animal names within that text.",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 4
+  },
+  {
+   "text": "Implement a multi-step reasoning chain that requires the agent to execute the code line-by-line in a scratchpad before providing the final numeric result.",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 1
+  },
+  {
+   "text": "Incorporate a few-shot prompting technique with diverse reasoning chains to guide the agent through incomplete context and mathematical derivation.",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 0
+  },
+  {
+   "text": "Implement a character-level scanning mechanism that prioritizes continuous letter sequences over word-boundary recognition to ensure exact string reconstruction.",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 0
+  },
+  {
+   "text": "Implement a multi-step reasoning chain that decomposes the query into discrete search and verification sub-tasks to ensure each constraint is satisfied sequentially.",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 0
+  },
+  {
+   "text": "Decompose the task into discrete steps: first, identify all U.S. presidents and their birth cities; second, filter for cities within the United States; third, determine the geograp",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 1
+  },
+  {
+   "text": "Implement a multi-step reasoning chain that explicitly searches for the specific data points and the timeline before performing the subtraction and calculation.",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 0
+  },
+  {
+   "text": "Deconstruct the query into a multi-step search chain that identifies the TV show, the specific restaurant and dish, the book authors, and finally the exact title to ensure precisio",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 1
+  },
+  {
+   "text": "Implement a multi-step reasoning chain that first identifies the player with the most walks, then retrieves their specific at-bat count for that season, and finally verifies the re",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 6
+  },
+  {
+   "text": "Implement a multi-step reasoning chain that requires the agent to first retrieve the poem's text, then perform a visual or structural analysis of each stanza's formatting, and fina",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 1
+  },
+  {
+   "text": "Transcribe the audio recording first to extract the specific page numbers mentioned by the professor.",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 1
+  },
+  {
+   "text": "Use a multi-step retrieval approach that first extracts the specific paper title from the article, then locates the full PDF via a scholarly database, and finally performs a target",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 6
+  },
+  {
+   "text": "Implement a multi-step search strategy that first identifies the specific clinical trial ID or title via keyword filtering before navigating directly to the NIH/ClinicalTrials.gov ",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 1
+  },
+  {
+   "text": "Implement a chain-of-thought reasoning process that explicitly maps spatial relationships and color distributions before attempting to predict the missing values.",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 0
+  },
+  {
+   "text": "Chain-of-thought reasoning with explicit verification of tie-breaking rules and data retrieval from a structured source.",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 0
+  },
+  {
+   "text": "Implement a multi-step verification process that explicitly retrieves the player's jersey number first, then queries the roster for the immediate numerical neighbors before extract",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 1
+  },
+  {
+   "text": "Implement a multi-step reasoning chain that first identifies the category column, filters for non-drink items, and then performs a sum of the sales column.",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 2
+  },
+  {
+   "text": "Decompose the task into a sequential chain of sub-queries: first identify all Malko Competition winners after 1977, then filter for those whose recorded nationality corresponds to ",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 1
+  },
+  {
+   "text": "Decompose the task into explicit sub-steps: retrieve the perigee distance, calculate Kipchoge's pace in km/h, divide the distance by the pace, and convert the final result into tho",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 0
+  },
+  {
+   "text": "Implement a multi-step verification process that cross-references Wikipedia's discography tables with a secondary search to validate specific release years for each entry.",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 0
+  },
+  {
+   "text": "Implement a multi-step reasoning process that first completes the truncated prompt to identify the missing context and then explicitly searches for the riddle's solution before pro",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 0
+  },
+  {
+   "text": "Implement a multi-step verification process that requires the agent to extract the specific numerical value and its associated unit from the source text before performing any arith",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 1
+  },
+  {
+   "text": "Implement a multi-step verification process that explicitly extracts the list of authors, identifies the one with the earliest publication date, and then performs a targeted search",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 2
+  },
+  {
+   "text": "Use a multi-step verification process that requires the agent to retrieve the raw script text before attempting to extract the specific scene heading.",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 0
+  },
+  {
+   "text": "Incorporate a multi-step reasoning process that explicitly maps each employee's profile to the gift descriptions to identify the single missing link in the exchange chain.",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 0
+  },
+  {
+   "text": "Analyze the spreadsheet to identify the connectivity of green cells and determine if they form a single Hamiltonian cycle that excludes all non-green cells.",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 1
+  },
+  {
+   "text": "Use a chain-of-thought approach to explicitly list and count each unique individual mentioned in the text.",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 0
+  },
+  {
+   "text": "Implement a multi-step reasoning chain that explicitly decomposes the query into discrete search parameters: DDC classification, database filtering, temporal constraints, and visua",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 0
+  },
+  {
+   "text": "Adopt a step-by-step chain-of-thought approach to explicitly map each grammatical component to its specific Tizin translation before constructing the final sentence.",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 0
+  },
+  {
+   "text": "Perform a systematic search of all 2012 Scientific Reports conference proceedings to identify the single article lacking \"plasmon\" keywords, then extract the specific compound stud",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 0
+  },
+  {
+   "text": "Implement a robust image-to-FEN conversion step to ensure the agent processes the board state before attempting move calculation.",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 0
+  },
+  {
+   "text": "Implement a multi-step reasoning chain that first identifies the specific Wikipedia policy violation, then retrieves the corresponding content type's core policies from 2022, and f",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 1
+  },
+  {
+   "text": "Implement a multi-step search strategy that first identifies the specific Merriam-Webster \"Word of the Day\" for that date before querying for its associated literary attribution.",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 1
+  },
+  {
+   "text": "Systematically check each pair $(x, y)$ where $x < y$ to identify all elements involved in any instance where $x * y \\neq y * x$.",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 0
+  },
+  {
+   "text": "Implement a multi-step pipeline that first performs high-resolution OCR to extract all text elements, then uses a regex-based parser to isolate fractions and mathematical expressio",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 0
+  },
+  {
+   "text": "Incorporate a step-by-step spatial reasoning process to map the coordinates of houses before calculating the optimal tower placement.",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 0
+  },
+  {
+   "text": "Implement a strict rule-based validation step to ensure the agent prioritizes negative constraints and specific output tokens over the content of the questions.",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 0
+  },
+  {
+   "text": "Implement a multi-step reasoning chain that first extracts all text from each slide and then performs a targeted keyword search for biological terms.",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 0
+  },
+  {
+   "text": "Implement a breadth-first search algorithm that treats each valid two-cell jump as a single edge in a directed graph to find the shortest path while strictly adhering to the moveme",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 0
+  },
+  {
+   "text": "Implement a multi-step retrieval process that explicitly extracts and verifies the specific license attribution and document versioning before searching for the named entity.",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 0
+  },
+  {
+   "text": "Incorporate a verification step that cross-references the agent's output against the complete set of provided items to ensure no elements are omitted.",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 1
+  },
+  {
+   "text": "Implement a multi-step reasoning process that first identifies the missing information source and then attempts to access or simulate the retrieval of the specific audio content be",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 0
+  },
+  {
+   "text": "Instead of searching for the specific command name, use a keyword search for \"bug fix\" and \"predictor\" within the changelog to identify all modified base classes.",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 1
+  },
+  {
+   "text": "Implement a multi-step reasoning process that first extracts the code, then executes it in a sandboxed environment to capture the actual output rather than attempting to simulate t",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 0
+  },
+  {
+   "text": "Incorporate a few-shot prompting technique with diverse reasoning chains to guide the agent through incomplete context and mathematical derivation.",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 0
+  },
+  {
+   "text": "Implement a character-level scanning mechanism that prioritizes continuous letter sequences over word-boundary recognition to ensure exact string reconstruction.",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 0
+  },
+  {
+   "text": "Implement a multi-step reasoning chain that decomposes the query into discrete search and verification sub-tasks to ensure each constraint is satisfied sequentially.",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 0
+  },
+  {
+   "text": "Decompose the task into explicit sub-steps: first, list all U.S. presidents and their birthplaces; second, filter for cities within the U.S.; third, identify the westernmost and ea",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 0
+  },
+  {
+   "text": "Deconstruct the query into its nested dependencies\u2014identifying the show, the person, the food, the restaurant, the authors, and finally the book\u2014to ensure each link in the chain is",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 0
+  },
+  {
+   "text": "Implement a multi-step reasoning chain that requires the agent to first retrieve the poem's text, then perform a visual or structural analysis of each stanza's formatting, and fina",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 0
+  },
+  {
+   "text": "Implement a multi-step reasoning chain that first transcribes the audio, then extracts specific numerical values, and finally validates them against the user's request.",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 0
+  },
+  {
+   "text": "Use a multi-step verification loop that explicitly cross-references the specific researcher's name within the retrieved PDF's acknowledgments section to ensure the award number mat",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 0
+  },
+  {
+   "text": "Implement a chain-of-thought reasoning process that explicitly maps spatial relationships and color distributions before attempting to predict the missing values.",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 0
+  },
+  {
+   "text": "Use a multi-step verification process that explicitly extracts a list of all participating countries and their athlete counts before applying the tie-breaking alphabetical rule.",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 1
+  },
+  {
+   "text": "Implement a multi-step reasoning chain that first identifies the target player's jersey number, then retrieves the full roster to find the adjacent numbers, and finally extracts th",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 0
+  },
+  {
+   "text": "Implement a robust file-handling verification step to ensure the data source is successfully loaded and accessible before attempting to execute analytical queries.",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 0
+  },
+  {
+   "text": "Decompose the query into a multi-step search process: first identify all Malko Competition winners from 1978 onwards, then filter for those whose recorded nationality corresponds t",
+   "tier": "active",
+   "w": 0.7408182206817178,
+   "t_written": 498,
+   "hits": 0
+  },
+  {
+   "text": "[LOOP] Always verify that intermediate algebraic manipulations preserve equality before substituting values or simplifying complex expressions like $2\\cdot 3 \\cdot 4\\cdot 5+1$.",
+   "tier": "active",
+   "w": 0.9048374180359595,
+   "t_written": 500,
+   "hits": 0
+  },
+  {
+   "text": "[MATH] When given a polynomial's values at specific integer points, construct the unique interpolating polynomial using Lagrange basis functions to avoid assuming degree constraints that don't match the data.",
+   "tier": "active",
+   "w": 0.9048374180359595,
+   "t_written": 500,
+   "hits": 0
+  },
+  {
+   "text": "[MATH] For inverse function problems involving multiple compositions like $f^{-1}(f^{-1}(y))$, compute inner inverses step-by-step from known $(x,y)$ pairs rather than guessing functional forms.",
+   "tier": "active",
+   "w": 0.9048374180359595,
+   "t_written": 500,
+   "hits": 0
+  },
+  {
+   "text": "[MATH] In geometry optimization or minimization problems with square roots representing distances, visualize the expression as a path length in 3D space to find straight-line equivalents (e.g., unfolding surfaces).",
+   "tier": "active",
+   "w": 0.9048374180359595,
+   "t_written": 500,
+   "hits": 0
+  },
+  {
+   "text": "[MATH] When solving equations of the form $(x-a)^n + (x-b)^n = (c(x-d))^n$, test integer candidates near $a,b,c,d$ first, as roots often align with differences in base constants.",
+   "tier": "active",
+   "w": 0.9048374180359595,
+   "t_written": 500,
+   "hits": 0
+  }
+ ]
+}

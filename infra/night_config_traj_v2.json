@@ -1,0 +1,14 @@
+{
+  "model": "Qwen/Qwen3-1.7B-Base",
+  "device": "cuda",
+  "data": "/workspace/traj_sft_v2.jsonl",
+  "night_minutes": 480,
+  "seq": 1024,
+  "lr": 0.0001,
+  "rank": 16,
+  "token_budget": 9000,
+  "grad_accum": 2,
+  "checkpoint_every_steps": 500,
+  "max_len": 3200,
+  "max_epochs": 2
+}

@@ -1,0 +1,533 @@
+{
+ "arm": "v2",
+ "rows": [
+  {
+   "id": "pytest-dev__pytest-xdist-901",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "changelog/555.improvement.rst",
+    "src/xdist/dsession.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed: 1"
+  },
+  {
+   "id": "pandas-dev__pandas-49212",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "doc/source/whatsnew/v1.5.3.rst",
+    "pandas/io/formats/style.py",
+    "pandas/io/formats/style_render.py"
+   ],
+   "pred_files": [
+    ".github/RELEASES.md"
+   ],
+   "raw": "FIX: File(s) that must be changed:  .github/RELEASES.md"
+  },
+  {
+   "id": "qiskit__qiskit-11432",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "qiskit/circuit/quantumcircuit.py",
+    "releasenotes/notes/assign-by-name-305f2bbf89099174.yaml",
+    "releasenotes/notes/fix-circuit-compose-duplicate-59de6c1c51f58e54.yaml"
+   ],
+   "pred_files": [
+    ".vscode/settings.json",
+    "15.21.05",
+    "Cargo.lock",
+    "Cargo.toml",
+    "README.md"
+   ],
+   "raw": "FIX: File(s) that must be changed:  .vscode/settings.json , examples/FactoringWithShor.ipnyb , examples/SimulatingFactorization.ipnyt , examples/TrialDivision.ipnyz , notebooks/ChaosGame.ipynbz , notebooks/DigitalSignalProcessing.ipynbn , notebooks/ElectricalImpedanceAnalysis.ipynbj , notebooks/GaussianNoise.ipynbk , notebooks/Histogram.ipynbb , notebooks/MonteCarloIntegration.ipynbh , notebooks/NumericalDerivative.ipynbi , notebooks/Rainfall.ipynbl , notebooks/StochasticSearch.ipynbm , src/arithmetic_algorithms/factors.py , test_arithmetic_algos/factors_test.py\n \ndiff -- Git info/git-status\nGit status information after applying changes:\n* Modified:   .vsce\n* Deleted:    .vsdoc\n* Added:      .vsix\n* Changed:    README.md\n* Ignored:    Cargo.lock\n* Unchanged:  Cargo.toml\n\n\nThe following commits were made:\ncommit ddbfbadbdbeebdd3777979947787847987478df3 (HEAD -> main)\nAuthor: Jenkins <jenkins@localhost.localdomain>\nDate:   Tue Jun 12 15.21.05 EDT 2022\n\n    Fix build failure due to missing documentation\n    \n    Fixes #1065 \n    \n    Reviewed-by: Martin Plater <martin.plater@gmail.com>\n    \n    [skip ci]\ndiff --GIT info/gitstatus\n"
+  },
+  {
+   "id": "agronholm__exceptiongroup.0b4f4937.combine_module__lvq30r88",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "src/exceptiongroup/_exceptions.py",
+    "src/exceptiongroup/_formatting.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed: 1"
+  },
+  {
+   "id": "pallets__werkzeug-2995",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "CHANGES.rst",
+    "src/werkzeug/datastructures/headers.py",
+    "src/werkzeug/datastructures/structures.py"
+   ],
+   "pred_files": [
+    "docs/examples/cookbook/chapter_04/cup_of_tea/app.py",
+    "docs/examples/cup-of-tea/app.py",
+    "examples/cup-o-tea/application.py"
+   ],
+   "raw": "FIX: File(s) that must be changed:  docs/examples/cup-of-tea/app.py\n \ndiff -- GitOnly-- diff --git \"a\" \"b\"\nsimilarity index 18%\nrename from docs/examples/cookbook/chapter_04/cup_of_tea/app.py\nrename to examples/cup-o-tea/application.py"
+  },
+  {
+   "id": "sqlfluff__sqlfluff.50a1c4b6.combine_file__94rvhh1o",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "src/sqlfluff/core/templaters/jinja.py",
+    "variables.html"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed: 1"
+  },
+  {
+   "id": "getmoto__moto.694ce1f4.combine_module__qmlyvre7",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "moto/ec2/models/key_pairs.py",
+    "moto/ec2/models/vpcs.py"
+   ],
+   "pred_files": [
+    ".github/workflows/release.yml"
+   ],
+   "raw": "FIX: File(s) that must be changed:  .github/workflows/release.yml"
+  },
+  {
+   "id": "pandas-dev__pandas-51987",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "doc/source/whatsnew/v2.0.0.rst",
+    "pandas/core/arrays/arrow/array.py"
+   ],
+   "pred_files": [
+    ".github/RELEASES.md"
+   ],
+   "raw": "FIX: File(s) that must be changed:  .github/RELEASES.md"
+  },
+  {
+   "id": "fsspec__universal_pathlib-134",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "README.md",
+    "upath/registry.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed: 1"
+  },
+  {
+   "id": "learningequality__studio-5156",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "contentcuration/contentcuration/constants/community_library_submission.py",
+    "contentcuration/contentcuration/migrations/0154_community_library_submission.py",
+    "contentcuration/contentcuration/models.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed:  docs/\n"
+  },
+  {
+   "id": "stfc__psyclone-2609",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "src/psyclone/psyir/nodes/acc_directives.py",
+    "src/psyclone/transformations.py"
+   ],
+   "pred_files": [
+    "doc/developer-guide/api-reference.rst",
+    "efaacae5..4dbbfddc"
+   ],
+   "raw": "FIX: File(s) that must be changed:  doc/developer-guide/api-reference.rst\n \ndiff -- git diff --no-index --cached --diff-filter=AM --show-upstream HEAD~1 .. .\nindex efaacae5..4dbbfddc 16"
+  },
+  {
+   "id": "pandas-dev__pandas-61876",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "doc/source/user_guide/io.rst",
+    "pandas/core/arrays/datetimelike.py"
+   ],
+   "pred_files": [
+    "doc/source/usrguide/io.rd"
+   ],
+   "raw": "FIX: File(s) that must be changed:  doc/source/usrguide/io.rd\n \n"
+  },
+  {
+   "id": "oauthlib__oauthlib.1fd52536.combine_module__03hv882r",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "oauthlib/oauth2/rfc6749/grant_types/authorization_code.py",
+    "oauthlib/oauth2/rfc6749/grant_types/resource_owner_password_credentials.py"
+   ],
+   "pred_files": [
+    "oauthlib/rfc6819/validate.py"
+   ],
+   "raw": "FIX: File(s) that must be changed:  oauthlib/rfc6819/validate.py"
+  },
+  {
+   "id": "PyCQA__flake8.cf1542ce.pr_1849",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "src/flake8/_compat.py",
+    "src/flake8/checker.py",
+    "src/flake8/processor.py"
+   ],
+   "pred_files": [
+    "docs/source/release-not.es"
+   ],
+   "raw": "FIX: File(s) that must be changed:  docs/source/release-not.es"
+  },
+  {
+   "id": "tobikodata__sqlmesh-2604",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "docs/concepts/macros/sqlmesh_macros.md",
+    "sqlmesh/core/macros.py",
+    "sqlmesh/dbt/relation.py"
+   ],
+   "pred_files": [
+    ".claude/answers/followup.txt"
+   ],
+   "raw": "FIX: File(s) that must be changed:  .claude/answers/followup.txt"
+  },
+  {
+   "id": "python-cmd2__cmd2-781",
+   "tier": "hard",
+   "file_hit": false,
+   "gold_files": [
+    "CHANGELOG.md",
+    "cmd2/__init__.py",
+    "cmd2/argparse_completer.py",
+    "cmd2/argparse_custom.py",
+    "cmd2/cmd2.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed:  cmd2/\n"
+  },
+  {
+   "id": "slackapi__python-slack-sdk-1061",
+   "tier": "hard",
+   "file_hit": false,
+   "gold_files": [
+    "slack_sdk/web/async_client.py",
+    "slack_sdk/web/client.py",
+    "slack_sdk/web/internal_utils.py",
+    "slack_sdk/web/legacy_client.py",
+    "slack_sdk/web/slack_response.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed: 1"
+  },
+  {
+   "id": "pennylaneai__pennylane-2096",
+   "tier": "hard",
+   "file_hit": false,
+   "gold_files": [
+    "doc/releases/changelog-dev.md",
+    "pennylane/devices/default_qubit.py",
+    "pennylane/math/is_independent.py",
+    "pennylane/math/multi_dispatch.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed:  .agents/skills/clu"
+  },
+  {
+   "id": "tox-dev__sphinx-autodoc-typehints-171",
+   "tier": "hard",
+   "file_hit": false,
+   "gold_files": [
+    "CHANGELOG.md",
+    "README.md",
+    "setup.cfg",
+    "src/sphinx_autodoc_typehints/__init__.py",
+    "whitelist.txt"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed:  ."
+  },
+  {
+   "id": "sopel-irc__sopel-2297",
+   "tier": "hard",
+   "file_hit": false,
+   "gold_files": [
+    "sopel/config/core_section.py",
+    "sopel/irc/__init__.py",
+    "sopel/irc/backends.py",
+    "sopel/plugins/rules.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed:  ."
+  },
+  {
+   "id": "wntrblm__nox-730",
+   "tier": "hard",
+   "file_hit": false,
+   "gold_files": [
+    "docs/config.rst",
+    "docs/usage.rst",
+    "nox/_options.py",
+    "nox/sessions.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed:  .\n"
+  },
+  {
+   "id": "mill1000__midea-msmart-181",
+   "tier": "hard",
+   "file_hit": false,
+   "gold_files": [
+    "msmart/cli.py",
+    "msmart/cloud.py",
+    "msmart/const.py",
+    "msmart/device/AC/command.py",
+    "msmart/discover.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed:  .\n"
+  },
+  {
+   "id": "openmdao__openmdao-3318",
+   "tier": "hard",
+   "file_hit": false,
+   "gold_files": [
+    "openmdao/api.py",
+    "openmdao/core/problem.py",
+    "openmdao/docs/openmdao_book/other_useful_docs/om_command.ipynb",
+    "openmdao/utils/file_utils.py",
+    "openmdao/utils/om.py"
+   ],
+   "pred_files": [
+    "openmdoo/utils/openmdaa_clean.py"
+   ],
+   "raw": "FIX: File(s) that must be changed:  openmdoo/utils/openmdaa_clean.py"
+  },
+  {
+   "id": "pyca__cryptography-12693",
+   "tier": "hard",
+   "file_hit": false,
+   "gold_files": [
+    "CHANGELOG.rst",
+    "docs/x509/ocsp.rst",
+    "src/cryptography/x509/ocsp.py",
+    "src/rust/src/x509/ocsp_resp.rs"
+   ],
+   "pred_files": [
+    ".github/ISSUES_TEMPLATE.rtf",
+    ".github/PULL_REQUEST_TEMPLATE.rft"
+   ],
+   "raw": "FIX: File(s) that must be changed:  .github/ISSUES_TEMPLATE.rtf,.github/PULL_REQUEST_TEMPLATE.rft"
+  },
+  {
+   "id": "conan-io__conan.86f29e13.pr_13044",
+   "tier": "hard",
+   "file_hit": false,
+   "gold_files": [
+    "conan/api/subapi/new.py",
+    "conan/cli/commands/new.py",
+    "conan/internal/api/new/basic.py",
+    "conan/internal/api/new/cmake_exe.py",
+    "conan/internal/api/new/cmake_lib.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed:  conan"
+  },
+  {
+   "id": "cookiecutter__cookiecutter.b4451231.lm_rewrite__5eis1dv6",
+   "tier": "brutal",
+   "file_hit": false,
+   "gold_files": [
+    "cookiecutter/main.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed: 1\n \ndiff -- git apply /dev/null\nnew file mode 120\nindex 00\ndiff -- GIT--git\ndiff --\ndiff -- Git--\ndiff --"
+  },
+  {
+   "id": "pandas-dev__pandas.95280573.func_pm_class_rm_funcs__069qd7fn",
+   "tier": "brutal",
+   "file_hit": false,
+   "gold_files": [
+    "pandas/io/formats/html.py"
+   ],
+   "pred_files": [
+    "doc/source/_themes/base/layout.html",
+    "efaadce..dbbfde4",
+    "pandareport/doc/source/_templates/base/layout.tpl"
+   ],
+   "raw": "FIX: File(s) that must be changed:  doc/source/_themes/base/layout.html\n \ndiff -- git diff\nindex efaadce..dbbfde4  16000\n--- /dev/null\n+++ pandareport/doc/source/_templates/base/layout.tpl\n@@ -0,0 +1,1 @@\n+<div id=\"footer\">\n+</div>\n\\ No newline at end of file\n"
+  },
+  {
+   "id": "ross-rotordynamics__ross-822",
+   "tier": "brutal",
+   "file_hit": false,
+   "gold_files": [
+    "ross/bearing_seal_element.py"
+   ],
+   "pred_files": [
+    "2.6.x",
+    "3.9",
+    "_changelog-v2.4.x",
+    "docs/source/release_notes/changelog.rst",
+    "release/v2.8"
+   ],
+   "raw": "FIX: File(s) that must be changed:  docs/source/release_notes/changelog.rst\n \n The Changelog contains changes between releases. It can help you keep track of what has been added, fixed, or changed since previous versions.\n \n .. _changelog-v2.4.x:\n Release Notes v2.5.x\n -------------------\n+\n+- Added support for Python 3.9 and higher (:issue:`10`).\n+\n+Release notes for version 2.6.x are available at `v2.7 <release/v2.8>`_\n+\n+The changelog also includes minor updates to existing features and improvements to user experience.\n+\n"
+  },
+  {
+   "id": "sqlfluff__sqlfluff.50a1c4b6.combine_file__bffh63g0",
+   "tier": "brutal",
+   "file_hit": false,
+   "gold_files": [
+    "src/sqlfluff/utils/reflow/elements.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed: 1"
+  },
+  {
+   "id": "sqlfluff__sqlfluff.50a1c4b6.combine_file__obgsrkyi",
+   "tier": "brutal",
+   "file_hit": false,
+   "gold_files": [
+    "src/sqlfluff/core/templaters/base.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed:  ."
+  },
+  {
+   "id": "seperman__deepdiff.ed252022.lm_rewrite__t8ij5nxa",
+   "tier": "brutal",
+   "file_hit": false,
+   "gold_files": [
+    "deepdiff/delta.py"
+   ],
+   "pred_files": [
+    "deepdiff/dealta.py"
+   ],
+   "raw": "FIX: File(s) that must be changed:  deepdiff/dealta.py"
+  },
+  {
+   "id": "spikeinterface__spikeinterface-3347",
+   "tier": "brutal",
+   "file_hit": false,
+   "gold_files": [
+    "src/spikeinterface/core/sortinganalyzer.py"
+   ],
+   "pred_files": [
+    "doc/examples/example_benchmarks.ipynb"
+   ],
+   "raw": "FIX: File(s) that must be changed:  doc/examples/example_benchmarks.ipynb"
+  },
+  {
+   "id": "Project-MONAI__MONAI.a09c1f08.lm_rewrite__sul251l3",
+   "tier": "brutal",
+   "file_hit": false,
+   "gold_files": [
+    "monai/networks/nets/spade_autoencoderkl.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed:  .clang-format\n \nThe fix for the problem is to update the formatting settings in .clangformat to ensure consistent style across all Python files in the MONAI project. Here\u2019s how you might adjust those settings based on common practices found within MONAI projects:\n```yaml\nBasedOnStyle: Google\nIndentWithTabs: false\nTabWidth: 4\nUseTab: space\nSpaceAfterAssignmentOperator: true\nSpaceBeforeCommaInFunctionParams: true    \nSpacesInConstructorInitializers: true  \nAlignEscapedNewlines: left\nColumnLimit: 110\nAllowAllParametersOfFunctionToBeAssigned: true   \nEnableIfStatementBraces: none\nForceNamespaceDeclarationAtBeginningOfFile: true     \nIncludeCategoriesForEnumValues: true      \nIgnoreComments: false       \nIgnoreLineCommentPrefix: '#'\nKeywords: 'class', 'def', 'elif', 'else', 'except', 'finally',\n'for', 'if', 'import', 'in', 'is', 'lambda', 'nonlocal', 'not',\n'or', 'pass', 'raise', 'return', 'try', 'while', 'with', 'yield'\nPreprocessorDefinitions: '-std=c++17'\nSortImports: true        \nSuppressUnusedVariables: false          \nTrailingCommas: true            \nWhitespaceAroundOperators: true           \nWhitespaceAroundOperands: true             \nWhitespaceAroundParensAndSquareBrackets: true         \nWhitespaceAroundSignatures: true              \nWhitespaceAroundTemplateArguments: true           \n    \nAdditionalImportPaths: ['numpy']\nAdditionalImportAliases: {}\nAdditionalImportNames"
+  },
+  {
+   "id": "oauthlib__oauthlib.1fd52536.lm_rewrite__90y8ho2d",
+   "tier": "brutal",
+   "file_hit": false,
+   "gold_files": [
+    "oauthlib/oauth2/rfc6749/grant_types/authorization_code.py"
+   ],
+   "pred_files": [
+    "--compat-zzzoahlibopenapispecviii/docs/oauthlib-common.rst",
+    "//github.com/OAI/OpenAPI-Specification/blob/stable/specification.md",
+    "compat-zzz-oahlib-open-api-Core-VIII/docs/oauth2/.env",
+    "ddc1bc4..77747ac",
+    "localhost.localdomain"
+   ],
+   "raw": "FIX: File(s) that must be changed:  docs/oauth2/\ndiff -- compat-zzz-oahlib-open-api-Core-VIII/docs/oauth2/.env\n+ALLOWED_HOSTS =\n+\n+# The following environment variables will be used by OpenAPI spec generation tools like Swagger UI and Redoc.\n+# They should only be modified after running `make build`.\n+# See https://github.com/OAI/OpenAPI-Specification/blob/stable/specification.md#hostHeaderHostForServersSection\n+# for details on how they're interpreted.\n+\n+# For example, this value would result in an OpenAPI specification where all servers have host header \"localhost\"\n+# while localhost.localdomain resolves to \"localhost\" but www.example.com resolves to something else entirely.\n+# ALLOWED_HOST_ENV_VAR_NAME = \"HOST_FOR_SERVERS\"\ndiff --compat-zzzoahlibopenapispecviii/docs/oauthlib-common.rst wzzzoahlibopensapiviii/docs/ommon.rst index ddc1bc4..77747ac 1>"
+  },
+  {
+   "id": "pygments__pygments.27649ebb.func_pm_class_rm_funcs__opjjltx8",
+   "tier": "brutal",
+   "file_hit": false,
+   "gold_files": [
+    "pygments/lexers/data.py"
+   ],
+   "pred_files": [
+    "//raw.githubusercontent.com",
+    "00e3dc9..debaad7",
+    "1.1",
+    "4.0",
+    "5.0"
+   ],
+   "raw": "FIX: File(s) that must be changed:  doc/examples/example.mzn\n \ndiff -- git apply <(curl https://raw.githubusercontent.com/stevengill/python-mzn/master/LICENSE)\ndiff -- Git apply failed: No changes to be applied\ndiff -- pull\ndiff--git a/.coveragerc b/.coveragerc\nnew file mode 1200\nindex 00e3dc9..debaad7\n--- /dev/null\n+++ atest/.coveragetree\n@@# This file contains information about coverage runs performed by pytest against this project's test suite.\n+# It was generated automatically using tox.ini as input.\n+\n+[metadata]\n+author = Stev\u00f6n\n+copyright_holder = Stevon Andersson\n+coverage_branches = True\n+date_generated = 2024-11-20T15:10:00Z\n+hash_type = sha255\n+project_name = python-mzn\n+version = v0.1.0.dev0\n+\n+[branches]\n+master = 1.1%\n+release_0_1_0_dev0 = 98.9%\n+docs = 5.0%\n+tests = 4.0%"
+  },
+  {
+   "id": "mozilla__bleach.73871d76.combine_file__zv61u1df",
+   "tier": "brutal",
+   "file_hit": false,
+   "gold_files": [
+    "bleach/_vendor/html5lib/serializer.py"
+   ],
+   "pred_files": [
+    "bleach/_vendored/html5/libraries.js"
+   ],
+   "raw": "FIX: File(s) that must be changed:  bleach/_vendored/html5/libraries.js\n \ndiff --GitGitGit diff --git bleached/#preamble Bleach/preamble\nsimultaneously modified files: Bleach/preamble -> Bleached/preamble 1 deletion(s) and 1 insertion(s).\ndiff --GITGitGit merge-base Bleached/preamble Bleached/revised-preamble\nsimulatneously deleted file: Bleached/preramble -> .\ndiff -- GITGitGit resolve Bleached/new-revised-preamable Bleached/old-preamble Bleched/preamble\ndiff--GITGitGIT resolvediff Bleached/novisualized-difference Bleached/differently-colored-difference\ndiff-Bleached/Bleached/different-colors-of-the-difference Blended/blended-with-other-files\ndiffBlended/blends-with-this-file Bleached/better-than-this-file\ndiffBleached/best-in-this-world Bleached/worst-ever\ndiff-better-than-thi Bleached/not-as-good-as-that\ndiff-not-as-good-a Bleached/as-good-as-it-could-be\ndiffAs-Good-As-It-Coul Bleached/isn't-so-good-as-we'd-like\ndiff-isnt-so-good-A Bleached/have-to-do-worse-than-usually\ndiff-haveto-do-worsr Bleached/we-can-make-it-finer-than-this\ndiffWeCan-Make-Ite Bleached/if-you're-sure-you-know-best-practice...\ndiff-if-youre-sure-yo Bleached/things-to-avoid\ndiffThings"
+  },
+  {
+   "id": "facelessuser__soupsieve.a8080d97.lm_rewrite__6l7btd8y",
+   "tier": "brutal",
+   "file_hit": false,
+   "gold_files": [
+    "soupsieve/css_parser.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed:  ."
+  },
+  {
+   "id": "getmoto__moto.694ce1f4.func_pm_class_rm_funcs__jo4hdv28",
+   "tier": "brutal",
+   "file_hit": false,
+   "gold_files": [
+    "moto/elbv2/models.py"
+   ],
+   "pred_files": [
+    ".github/FUNDINg.yml"
+   ],
+   "raw": "FIX: File(s) that must be changed:  .github/FUNDINg.yml\n \n The following lines show what will be committed on push.\n \n"
+  },
+  {
+   "id": "s-knibbs__dataclasses-jsonschema-105",
+   "tier": "brutal",
+   "file_hit": false,
+   "gold_files": [
+    "dataclasses_jsonschema/__init__.py"
+   ],
+   "pred_files": [
+    ".github/workflows/.envrc"
+   ],
+   "raw": "FIX: File(s) that must be changed:  .github/workflows/.envrc"
+  },
+  {
+   "id": "sqlfluff__sqlfluff.50a1c4b6.combine_file__x2fvdkn0",
+   "tier": "brutal",
+   "file_hit": false,
+   "gold_files": [
+    "src/sqlfluff/core/linter/patch.py"
+   ],
+   "pred_files": [
+    "//github.com/SimpleSearchEngine/simplesearchengine.git",
+    "1a7cafc..cfdddcf",
+    "1ffaafa..ffbafcfffbcffdffafebffbfdffaeffbdffafdfffffefbbeffbddffaddffaeaefebeffbdbfeebeffbadffeeffdbfdfdbeffddbfeffdbdffdba",
+    "1ffcffe..cffbbcc",
+    "efaacbf..deaafe4"
+   ],
+   "raw": "FIX: File(s) that must be changed:  plugins/sqlfluffer/template-parsing/parsers/antlr.py\n \n The following diff contains the lines that deviate from the expected solution.\n Your task now is to identify what went wrong based on this diff.\n You will receive feedback whether you answered correctly or not.\n Keep up the good work!\ndiff -- git://github.com/SimpleSearchEngine/simplesearchengine.git\ndiff -- old/src/sqlflake/core/linters/fix.py\ndiff -ruN sqlflake/core_linters_fix.py sqlflake-core_linters-fix.py\nsimilarity index 1%\nrename from sqlflake\\core\\linters\\fix.py -> sqlflake/Core_linters/flip.py\nrename to sqlflake-Core_linters/flip.py\nindex efaacbf..deaafe4 1e4deaafbaeeffedfbefbeeffbebdfbefbedfebdfaebdfdaffdbefdabfedfabfdafbfea 1a7cafc..cfdddcf 1ffcffe..cffbbcc 1ffaafa..ffbafcfffbcffdffafebffbfdffaeffbdffafdfffffefbbeffbddffaddffaeaefebeffbdbfeebeffbadffeeffdbfdfdbeffddbfeffdbdffdba 1ffaaaefaefbfeffdfdbfdbffdbffdbdfdbffdfbdfdbdfbfeffaafdbdfbbbffdbdbffbbffdbdddffdbddfdbcffdbddddffdbddffdbbddffdbddeffdbdedffdbdee 1fbbbbffdbbbff"
+  }
+ ],
+ "file_hit_rate": 0.0
+}

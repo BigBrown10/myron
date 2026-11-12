@@ -1,0 +1,515 @@
+[
+ {
+  "id": "pytest-dev__pytest-xdist-901",
+  "file_hit": false,
+  "gold_files": [
+   "changelog/555.improvement.rst",
+   "src/xdist/dsession.py"
+  ],
+  "pred_files": [],
+  "raw": ":         if self._isatty:\n404:             self.tr.write_line(line)\n405:             if newline:\n406:                 self.tr.write_line(\"\")\n407: \n408:     def write(self, line):\n409:         if self._isatty:\n410:             self.tr.write_line(line)\n411: \n412:     def write_line(self, line):\n413:",
+  "judge_match": true,
+  "lenient_hit": false
+ },
+ {
+  "id": "pandas-dev__pandas-49212",
+  "file_hit": true,
+  "gold_files": [
+   "doc/source/whatsnew/v1.5.3.rst",
+   "pandas/io/formats/style.py",
+   "pandas/io/formats/style_render.py"
+  ],
+  "pred_files": [
+   "pandas/io/formats/style.py",
+   "self.c"
+  ],
+  "raw": "=== pandas/io/formats/style.py (excerpt) ===\n367:                 \"number of index levels must be same in `other` \"\n368:                 \"as in `Styler`. See documentation for suggestions.\"\n369:             )\n370:         self.concatenated = other\n371:         return self\n372: \n373:     def _repr_html_(self) -> str | None:\n",
+  "lenient_hit": true
+ },
+ {
+  "id": "qiskit__qiskit-11432",
+  "file_hit": false,
+  "gold_files": [
+   "qiskit/circuit/quantumcircuit.py",
+   "releasenotes/notes/assign-by-name-305f2bbf89099174.yaml",
+   "releasenotes/notes/fix-circuit-compose-duplicate-59de6c1c51f58e54.yaml"
+  ],
+  "pred_files": [],
+  "raw": " If ``values`` is passed, it must be a list of\n3080:         values of the same length as ``parameters``.\n3081: \n3082:         Parameters\n3083:         ----------\n3084:         parameters : dict, optional\n3085:             A dictionary of parameter names to :class:`.Parameter` instances.\n3086:             If not provided, the parameters will",
+  "judge_match": true,
+  "lenient_hit": false
+ },
+ {
+  "id": "agronholm__exceptiongroup.0b4f4937.combine_module__lvq30r88",
+  "file_hit": false,
+  "gold_files": [
+   "src/exceptiongroup/_exceptions.py",
+   "src/exceptiongroup/_formatting.py"
+  ],
+  "pred_files": [],
+  "raw": "                 yield from _ctx.emit(f\"Exception group: {exc.format_exception_only()}\\n\")\n259:                 yield from _ctx.emit(f\"  Message: {exc.message}\\n\")\n260:                 yield from _ctx.emit(f\"  Sub-exceptions: {exc.exceptions}\\n\")\n261:                 yield from _ctx.emit(f\"  Stack: {exc.stack.format()}\\n\")\n262:                 yield from _ctx",
+  "lenient_hit": false
+ },
+ {
+  "id": "pallets__werkzeug-2995",
+  "file_hit": false,
+  "gold_files": [
+   "CHANGES.rst",
+   "src/werkzeug/datastructures/headers.py",
+   "src/werkzeug/datastructures/structures.py"
+  ],
+  "pred_files": [],
+  "raw": " other, cabc.Mapping\n554:         ):\n555:             return NotImplemented\n556:         for key, value in other:\n557:             if isinstance(value, cabc.Collection) and not isinstance(value, str):\n558:                 self.setlist(key, value)\n559:             else:\n560:                 self.set(key, value)\n561:         return self\n=== src/werkzeug/data",
+  "judge_match": true,
+  "lenient_hit": false
+ },
+ {
+  "id": "sqlfluff__sqlfluff.50a1c4b6.combine_file__94rvhh1o",
+  "file_hit": false,
+  "gold_files": [
+   "src/sqlfluff/core/templaters/jinja.py"
+  ],
+  "pred_files": [],
+  "raw": "6:         return self._process(\n707:             in_str=in_str,\n708:             fname=fname,\n709:             config=config,\n710:             formatter=formatter,\n711:         )\n712: \n713:     def _process(\n714:         self,\n715:         in_str: str,\n716:         fname: str,\n717:         config",
+  "lenient_hit": false
+ },
+ {
+  "id": "getmoto__moto.694ce1f4.combine_module__qmlyvre7",
+  "file_hit": true,
+  "gold_files": [
+   "moto/ec2/models/key_pairs.py",
+   "moto/ec2/models/vpcs.py"
+  ],
+  "pred_files": [
+   "moto/ec2/models/key_pairs.py"
+  ],
+  "raw": "file(s): moto/ec2/models/key_pairs.py\nchange: 101: def import_key_pair(\n102:         self, key_name: str, public_key_material: str, tags: Dict[str, str]\n103:     ) -> KeyPair:\n104:         if key_name in self.keypairs:\n105:             raise InvalidKeyPairDuplicateError(key_name)\n106: \n107:         try",
+  "judge_match": true,
+  "lenient_hit": true
+ },
+ {
+  "id": "pandas-dev__pandas-51987",
+  "file_hit": false,
+  "gold_files": [
+   "doc/source/whatsnew/v2.0.0.rst",
+   "pandas/core/arrays/arrow/array.py"
+  ],
+  "pred_files": [],
+  "raw": "         if isinstance(other, ArrowExtensionArray):\n464:             result = pc_func(self._data, other._data)\n465:             return BooleanArray(result, mask)\n466:         else:\n467:             raise NotImplementedError(\n468:                 f\"{op.__name__} not implemented for {type(other)}\"\n469:             )\n470: \n471:         if result.null_count > 0:\n",
+  "lenient_hit": true
+ },
+ {
+  "id": "fsspec__universal_pathlib-134",
+  "file_hit": true,
+  "gold_files": [
+   "README.md",
+   "upath/registry.py"
+  ],
+  "pred_files": [
+   "upath/registry.py"
+  ],
+  "raw": "file: upath/registry.py\nchange: add a top-level registration function\n```",
+  "judge_match": true,
+  "lenient_hit": true
+ },
+ {
+  "id": "learningequality__studio-5156",
+  "file_hit": true,
+  "gold_files": [
+   "contentcuration/contentcuration/constants/community_library_submission.py",
+   "contentcuration/contentcuration/migrations/0154_community_library_submission.py",
+   "contentcuration/contentcuration/models.py"
+  ],
+  "pred_files": [
+   "contentcuration/models.py"
+  ],
+  "raw": "file: contentcuration/models.py\nchange: add new model for CommunityLibrarySubmission",
+  "lenient_hit": true
+ },
+ {
+  "id": "stfc__psyclone-2609",
+  "file_hit": true,
+  "gold_files": [
+   "changelog",
+   "src/psyclone/psyir/nodes/acc_directives.py",
+   "src/psyclone/transformations.py"
+  ],
+  "pred_files": [
+   "src/psyclone/psyir/nodes/acc_directives.py"
+  ],
+  "raw": "file(s): src/psyclone/psyir/nodes/acc_directives.py\nchange: add a new method to the ACCRoutineDirective class to handle the parallelism clause\n```python\n# src/psyclone/psyir/nodes/acc_directives.py\n\nclass ACCRoutineDirective(ACCStandaloneDirective):\n    ''' Class representing a \"!$ACC routine\" OpenACC directive in PSyIR. '''\n\n    def gen_code(self, parent):\n       ",
+  "judge_match": true,
+  "lenient_hit": true
+ },
+ {
+  "id": "pandas-dev__pandas-61876",
+  "file_hit": false,
+  "gold_files": [
+   "doc/source/user_guide/io.rst",
+   "pandas/core/arrays/datetimelike.py"
+  ],
+  "pred_files": [],
+  "raw": "5282: \n5283:     import pandas as pd\n5284:     import numpy as np\n5285: \n5286:     df = pd.DataFrame({'a': [1, 2, 3], 'b': [4, 5, 6]})\n5287:     df.to_parquet('test.parquet')\n5288: \n5289:     df",
+  "lenient_hit": false
+ },
+ {
+  "id": "oauthlib__oauthlib.1fd52536.combine_module__03hv882r",
+  "file_hit": false,
+  "gold_files": [
+   "oauthlib/oauth2/rfc6749/grant_types/authorization_code.py",
+   "oauthlib/oauth2/rfc6749/grant_types/resource_owner_password_credentials.py"
+  ],
+  "pred_files": [],
+  "raw": ":         # If the request fails due to a missing, invalid, or mismatching\n111:         # redirection URI, or if the client identifier is missing or invalid,\n112:         # the authorization server SHOULD inform the resource owner of the\n113:         # error and MUST NOT automatically redirect the user-agent to the\n114:         # invalid redirection URI.\n115: \n116:         # First check duplicate",
+  "judge_match": true,
+  "lenient_hit": false
+ },
+ {
+  "id": "PyCQA__flake8.cf1542ce.pr_1849",
+  "file_hit": true,
+  "gold_files": [
+   "src/flake8/_compat.py",
+   "src/flake8/checker.py",
+   "src/flake8/processor.py"
+  ],
+  "pred_files": [
+   "src/flake8/_compat.py",
+   "src/flake8/checker.py"
+  ],
+  "raw": "1. src/flake8/_compat.py\n2. src/flake8/checker.py",
+  "lenient_hit": true
+ },
+ {
+  "id": "tobikodata__sqlmesh-2604",
+  "file_hit": false,
+  "gold_files": [
+   "docs/concepts/macros/sqlmesh_macros.md",
+   "sqlmesh/core/macros.py",
+   "sqlmesh/dbt/relation.py"
+  ],
+  "pred_files": [],
+  "raw": "._get_varargs(value))\n203:                 elif arg == spec.varkw:\n204:                     new_args.extend(self._get_varkw(value))\n205:                 elif arg == spec.defaults:\n206:                     new_args.extend(self._get_defaults(value))\n207:                 elif arg == spec.kwonlyargs:\n208:                     new_args.extend(self._get_kwonlyargs(value))\n209:                 elif arg",
+  "judge_match": true,
+  "lenient_hit": false
+ },
+ {
+  "id": "python-cmd2__cmd2-781",
+  "file_hit": true,
+  "gold_files": [
+   "CHANGELOG.md",
+   "cmd2/__init__.py",
+   "cmd2/argparse_completer.py",
+   "cmd2/argparse_custom.py",
+   "cmd2/cmd2.py"
+  ],
+  "pred_files": [
+   "cmd2/__init__.py"
+  ],
+  "raw": "file: cmd2/__init__.py\nchange: add a new function called `raise_completion_error` that raises a `CompletionError` exception with a message that includes the error message and the command line argument that caused the error.",
+  "lenient_hit": true
+ },
+ {
+  "id": "slackapi__python-slack-sdk-1061",
+  "file_hit": true,
+  "gold_files": [
+   ".gitignore",
+   "slack_sdk/web/async_client.py",
+   "slack_sdk/web/client.py",
+   "slack_sdk/web/internal_utils.py",
+   "slack_sdk/web/legacy_client.py",
+   "slack_sdk/web/slack_response.py"
+  ],
+  "pred_files": [
+   "slack_sdk/web/async_client.py"
+  ],
+  "raw": "kwargs\n=== slack_sdk/web/async_client.py (excerpt) ===\n919: \n920:     async def admin_users_removeAll(self, **kwargs) -> AsyncSlackResponse:\n921:         \"\"\"Remove all users from a team.\"\"\"\n922:         return await self.api_call(\"admin.users.removeAll\", json=kwargs)\n923: \n924:     async def admin_users_removeFromTeam(\n925:",
+  "judge_match": true,
+  "lenient_hit": true
+ },
+ {
+  "id": "pennylaneai__pennylane-2096",
+  "file_hit": true,
+  "gold_files": [
+   "doc/releases/changelog-dev.md",
+   "pennylane/devices/default_qubit.py",
+   "pennylane/math/is_independent.py",
+   "pennylane/math/multi_dispatch.py"
+  ],
+  "pred_files": [
+   "default_qubit.py"
+  ],
+  "raw": "file(s): default_qubit.py\nchange: 602:             density_matrix = self._tensordot(state, self._conj(state), 0)\n603:             density_matrix = self._reshape(density_matrix, (2 ** len(wires), 2 ** len(wires)))\n604:             return density_matrix\n605: \n606:         # Return the full density matrix by using numpy tensor product\n6",
+  "lenient_hit": true
+ },
+ {
+  "id": "tox-dev__sphinx-autodoc-typehints-171",
+  "file_hit": false,
+  "gold_files": [
+   "CHANGELOG.md",
+   "README.md",
+   "setup.cfg",
+   "src/sphinx_autodoc_typehints/__init__.py",
+   "whitelist.txt"
+  ],
+  "pred_files": [],
+  "raw": "file(s): \nchange: \n```python\nclass CustomFormatter(sat.AnnotationFormatter):\n    def format(self, annotation) -> str:\n        if isinstance(annotation, MyClass):\n            return ...\n        return super().format(annotation)\n\ntypehints_format_cls = CustomFormatter\n```",
+  "judge_match": true,
+  "lenient_hit": false
+ },
+ {
+  "id": "sopel-irc__sopel-2297",
+  "file_hit": false,
+  "gold_files": [
+   "sopel/config/core_section.py",
+   "sopel/irc/__init__.py",
+   "sopel/irc/backends.py",
+   "sopel/plugins/rules.py"
+  ],
+  "pred_files": [],
+  "raw": "CDHE-ECDSA-CHACHA20-POLY1305\n1226:                 ECDHE-RSA-CHACHA20-POLY1305\n1227:                 DHE-RSA-AES128-GCM-SHA256\n1228:                 DHE-RSA-AES256-GCM-SHA384``\n1229:    ",
+  "lenient_hit": false
+ },
+ {
+  "id": "wntrblm__nox-730",
+  "file_hit": false,
+  "gold_files": [
+   "docs/config.rst",
+   "docs/usage.rst",
+   "nox/_options.py",
+   "nox/sessions.py"
+  ],
+  "pred_files": [],
+  "raw": "99: \n200:     nox -R\n201:     nox --reuse-existing-virtualenvs --no-install\n202: \n203: \n204: If the Noxfile sets ``nox.options.reuse_existing_virtualenvs``, you can override the Noxfile setting from the command line by using ``--no-reuse-existing-virtualenvs``.\n205: \n206",
+  "judge_match": true,
+  "lenient_hit": false
+ },
+ {
+  "id": "mill1000__midea-msmart-181",
+  "file_hit": false,
+  "gold_files": [
+   "msmart/cli.py",
+   "msmart/cloud.py",
+   "msmart/const.py",
+   "msmart/device/AC/command.py",
+   "msmart/discover.py"
+  ],
+  "pred_files": [],
+  "raw": " logging.\", action=\"store_true\")\n406:     parser.add_argument(\n407:         \"--account\",\n408:         help=\"MSmartHome or \u7f8e\u7684\u7f8e\u5c45 username for discovery and automatic authentication\",\n409:         default=OPEN_MIDEA_APP_ACCOUNT)\n410:     parser.add_argument(\n411:         \"--password\",\n412:         help=\"MSmartHome or \u7f8e\u7684\u7f8e\u5c45",
+  "lenient_hit": true
+ },
+ {
+  "id": "openmdao__openmdao-3318",
+  "file_hit": true,
+  "gold_files": [
+   "openmdao/api.py",
+   "openmdao/core/problem.py",
+   "openmdao/docs/openmdao_book/other_useful_docs/om_command.ipynb",
+   "openmdao/utils/file_utils.py",
+   "openmdao/utils/om.py"
+  ],
+  "pred_files": [
+   "openmdao/core/problem.py",
+   "self.c"
+  ],
+  "raw": "1. openmdao/core/problem.py\n2. Add the following code to the end of the file:\n    ```\n    def clean_outputs(self, path=None):\n        \"\"\"\n        Clean output directories from within python scripts.\n        \"\"\"\n        if path is None:\n            path = self.get_reports_dir(force=False)\n        if self.comm.rank == 0:\n            if os.path.isdir(path):\n                try:\n                    shutil.rmtree(path)\n                except OSError as e:\n                    print(f\"",
+  "judge_match": true,
+  "lenient_hit": true
+ },
+ {
+  "id": "pyca__cryptography-12693",
+  "file_hit": false,
+  "gold_files": [
+   "CHANGELOG.rst",
+   "docs/x509/ocsp.rst",
+   "src/cryptography/x509/ocsp.py",
+   "src/rust/src/x509/ocsp_resp.rs"
+  ],
+  "pred_files": [
+   "docs/x509/ocsp.rs"
+  ],
+  "raw": "1. **Change File:** `docs/x509/ocsp.rst`\n2. **Code Change:**\n   - Replace the `add_response` method with a simplified version that only requires the certificate's serial number, issuer's name hash, issuer's key hash, and hash algorithm.\n   - Remove the `issuer` and `cert` parameters from the `add_response` method.\n\n**Updated Code:**\n```rst\n249:     .. method",
+  "lenient_hit": true
+ },
+ {
+  "id": "conan-io__conan.86f29e13.pr_13044",
+  "file_hit": false,
+  "gold_files": [
+   "conan/api/subapi/new.py",
+   "conan/cli/commands/new.py",
+   "conan/internal/api/new/basic.py",
+   "conan/internal/api/new/cmake_exe.py",
+   "conan/internal/api/new/cmake_lib.py"
+  ],
+  "pred_files": [],
+  "raw": "1. **Template Error Handling**: Ensure that the command clearly indicates when a template does not exist, providing a user-friendly error message.\n2. **Argument Handling**: Modify the command to allow multiple values for the same argument, ensuring that the error message is clear and concise.\n3. **Name Case Sensitivity**: Change the command to accept package names in uppercase, with a clear error message if the name is not in lowercase.\n\n### Example Fix:\n\n#### File: `conan",
+  "judge_match": true,
+  "lenient_hit": false
+ },
+ {
+  "id": "cookiecutter__cookiecutter.b4451231.lm_rewrite__5eis1dv6",
+  "file_hit": true,
+  "gold_files": [
+   "cookiecutter/main.py"
+  ],
+  "pred_files": [
+   "cookiecutter/main.py"
+  ],
+  "raw": "=== cookiecutter/main.py (excerpt) ===\n69:     :param keep_project_on_failure: If `True` keep generated project directory even when\n70:         generation fails\n71:     \"\"\"\n72:     if replay and ((no_input is not False) or (extra_context is not None)):\n73:         err_msg = (\n74:             \"You can not use both replay and no_input or extra_context \"\n75:",
+  "lenient_hit": true
+ },
+ {
+  "id": "pandas-dev__pandas.95280573.func_pm_class_rm_funcs__069qd7fn",
+  "file_hit": false,
+  "gold_files": [
+   "pandas/io/formats/html.py"
+  ],
+  "pred_files": [],
+  "raw": ":                     if ins_col is not None:\n297:                         records = [ins_col] + records\n298:                     else:\n299:                         records = [0] + records\n300:                 else:\n301:                     # modify the header lines\n302:                     ins_col = self.fmt.tr_col_num\n303:                     if ins_col is not None:\n304:                         records = [",
+  "judge_match": true,
+  "lenient_hit": false
+ },
+ {
+  "id": "ross-rotordynamics__ross-822",
+  "file_hit": false,
+  "gold_files": [
+   "ross/bearing_seal_element.py"
+  ],
+  "pred_files": [],
+  "raw": " args\n389:         return data\n390: \n391:     @classmethod\n392:     def load(cls, data, tag=None):\n393:         \"\"\"Load a bearing seal element from a TOML file.\"\"\"\n394:         if tag is None:\n395:             tag = data.keys()[0]\n396:         args = data[tag]\n397:         n = args[\"n",
+  "lenient_hit": false
+ },
+ {
+  "id": "sqlfluff__sqlfluff.50a1c4b6.combine_file__bffh63g0",
+  "file_hit": true,
+  "gold_files": [
+   "src/sqlfluff/utils/reflow/elements.py"
+  ],
+  "pred_files": [
+   "src/sqlfluff/utils/reflow/elements.py"
+  ],
+  "raw": "file: src/sqlfluff/utils/reflow/elements.py\nchange: 265: return cls(\n266:             first.impulse + second.impulse,\n267:             min(first.trough, first.impulse + second.trough),\n268:             second.implicit_indents,\n269:         )",
+  "judge_match": true,
+  "lenient_hit": true
+ },
+ {
+  "id": "sqlfluff__sqlfluff.50a1c4b6.combine_file__obgsrkyi",
+  "file_hit": false,
+  "gold_files": [
+   "src/sqlfluff/core/templaters/base.py"
+  ],
+  "pred_files": [],
+  "raw": "ts_start_subsliced_file}\"\n389:                     )\n390:             # It's within a segment.\n391:             else:\n392:                 if (\n393:                     ts_start_subsliced_file\n394:                     # TODO: This is a bit of a hack, but it's the only way to\n395:                     #       get the correct position for a single length slice\n396:                     #",
+  "lenient_hit": false
+ },
+ {
+  "id": "seperman__deepdiff.ed252022.lm_rewrite__t8ij5nxa",
+  "file_hit": true,
+  "gold_files": [
+   "deepdiff/delta.py"
+  ],
+  "pred_files": [
+   "deepdiff/delta.py"
+  ],
+  "raw": "```python\n# File deepdiff/delta.py, line 71, in __init__\n#     self.diff = diff\n#     self.delta_path = delta_path\n#     self.delta_file = delta_file\n#     self.delta_diff = delta_diff\n#     self.flat_dict_list = flat_dict_list\n#     self.flat_rows_list = flat_rows_list\n#     self.deserializer = deserializer\n#     self.log_errors = log_errors\n#    ",
+  "judge_match": true,
+  "lenient_hit": true
+ },
+ {
+  "id": "spikeinterface__spikeinterface-3347",
+  "file_hit": false,
+  "gold_files": [
+   "src/spikeinterface/core/sortinganalyzer.py"
+  ],
+  "pred_files": [],
+  "raw": "_data)\n1920:                 else:\n1921:                     ext_data = ext_data_file.read_bytes()\n1922:                 self.data[ext_data_name] = ext_data\n1923: \n1924:     def _get_binary_extension_folder(self):\n1925:         return self._get_extension_folder(self.extension_name)\n1926: \n1927:     def _get_extension_folder(self",
+  "lenient_hit": false
+ },
+ {
+  "id": "Project-MONAI__MONAI.a09c1f08.lm_rewrite__sul251l3",
+  "file_hit": true,
+  "gold_files": [
+   "monai/networks/nets/spade_autoencoderkl.py"
+  ],
+  "pred_files": [
+   "monai/networks/nets/spade_autoencoderkl.py"
+  ],
+  "raw": "file(s): monai/networks/nets/spade_autoencoderkl.py\nchange: add a new line of code to the file(s) to fix the issue.",
+  "judge_match": true,
+  "lenient_hit": true
+ },
+ {
+  "id": "oauthlib__oauthlib.1fd52536.lm_rewrite__90y8ho2d",
+  "file_hit": false,
+  "gold_files": [
+   "oauthlib/oauth2/rfc6749/grant_types/authorization_code.py"
+  ],
+  "pred_files": [],
+  "raw": "```",
+  "lenient_hit": false
+ },
+ {
+  "id": "pygments__pygments.27649ebb.func_pm_class_rm_funcs__opjjltx8",
+  "file_hit": true,
+  "gold_files": [
+   "pygments/lexers/data.py"
+  ],
+  "pred_files": [
+   "pygments/lexers/data.py"
+  ],
+  "raw": "file: pygments/lexers/data.py\nchange: add get_tokens_unprocessed method to JsonLexer class",
+  "judge_match": true,
+  "lenient_hit": true
+ },
+ {
+  "id": "mozilla__bleach.73871d76.combine_file__zv61u1df",
+  "file_hit": false,
+  "gold_files": [
+   "bleach/_vendor/html5lib/serializer.py"
+  ],
+  "pred_files": [],
+  "raw": " </ in CDATA\")\n301:                 if token[\"attributes\"]:\n302:                     yield self.encodeAttributes(token[\"attributes\"])\n303:                 yield self.encodeStrict(\">\")\n304: \n305:             elif type == \"EndTag\":\n306:                 name = token[\"name\"]\n307:                 yield self.encodeStrict(\"</%s>\" % name)\n308:                 if name in rcdataElements and not",
+  "lenient_hit": false
+ },
+ {
+  "id": "facelessuser__soupsieve.a8080d97.lm_rewrite__6l7btd8y",
+  "file_hit": false,
+  "gold_files": [
+   "soupsieve/css_parser.py"
+  ],
+  "pred_files": [],
+  "raw": "(1, False, 0, True, True, ct.SelectorList()))\n629:             elif pseudo == ':only-child':\n630:                 sel.nth.append(ct.SelectorNth(1, False, 0, True, True, ct.SelectorList()))\n631:             elif pseudo == ':only-of-type':\n632:                 sel.nth.append(ct.SelectorNth(1, False, 0, True",
+  "judge_match": true,
+  "lenient_hit": false
+ },
+ {
+  "id": "getmoto__moto.694ce1f4.func_pm_class_rm_funcs__jo4hdv28",
+  "file_hit": false,
+  "gold_files": [
+   "moto/elbv2/models.py"
+  ],
+  "pred_files": [],
+  "raw": "         # should raise ListenerNotFoundError according to the AWS API doc\n1778:         # however, boto3 does't raise error even if listener is not found\n1779: \n1780:     def delete_target(self, target_arn: str) -> Optional[FakeTarget]:  # type: ignore[return]\n1781:         if target_arn not in self.targets:\n1782:             raise TargetNotFoundError",
+  "lenient_hit": false
+ },
+ {
+  "id": "s-knibbs__dataclasses-jsonschema-105",
+  "file_hit": false,
+  "gold_files": [
+   "dataclasses_jsonschema/__init__.py"
+  ],
+  "pred_files": [],
+  "raw": " target_field in self._get_fields():\n444:             value = data.get(target_field)\n445:             if value is not None:\n446:                 setattr(self, field.name, self._decode_field(field.type, value))\n447: \n448:         if self.__discriminator_name is not None:\n449:             discriminator = data.get(self.__discriminator_name)\n450:             if discriminator is not None",
+  "judge_match": true,
+  "lenient_hit": false
+ },
+ {
+  "id": "sqlfluff__sqlfluff.50a1c4b6.combine_file__x2fvdkn0",
+  "file_hit": false,
+  "gold_files": [
+   "src/sqlfluff/core/linter/patch.py"
+  ],
+  "pred_files": [],
+  "raw": " TODO: This is a hack, we should be able to do this in a more\n118:         #       general way.\n119:         if segment.pos_marker.is_eof() or segment.pos_marker.is_indent():\n120:             return\n121: \n122:         # If we're here, we have a segment that is not literal, but has\n123:         # changed. We need to recurse.\n1",
+  "lenient_hit": false
+ }
+]

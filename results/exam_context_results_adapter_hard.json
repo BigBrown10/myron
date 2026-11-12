@@ -1,0 +1,501 @@
+{
+ "arm": "adapter",
+ "tag": "hard",
+ "exam": "context_open_book",
+ "rows": [
+  {
+   "id": "pytest-dev__pytest-xdist-901",
+   "file_hit": false,
+   "gold_files": [
+    "changelog/555.improvement.rst",
+    "src/xdist/dsession.py"
+   ],
+   "pred_files": [
+    "a/src/xdist/remote.py",
+    "b/src/xdist/remote.py",
+    "line.rs"
+   ],
+   "raw": ":         if newline:\n404:             self.tr.write(line)\n405:         else:\n406:             self.tr.write(line.rstrip(\"\\n\") + \"\\n\")\n47\ndiff --git a/src/xdist/remote.py b/src/xdist/remote.py\nindex 1009450..317175f 100644\n--- a/src/xdist/remote.py",
+   "judge_match": true
+  },
+  {
+   "id": "pandas-dev__pandas-49212",
+   "file_hit": false,
+   "gold_files": [
+    "doc/source/whatsnew/v1.5.3.rst",
+    "pandas/io/formats/style.py",
+    "pandas/io/formats/style_render.py"
+   ],
+   "pred_files": [
+    "a/doc/source/whatsnew/v1.5.3.rs",
+    "b/doc/source/whatsnew/v1.5.3.rs"
+   ],
+   "raw": "diff --git a/doc/source/whatsnew/v1.5.3.rst b/doc/source/whatsnew/v1.5.3.rst\nindex 10116f1111111..1717777777777 100644\n--- a/doc/source/whatsnew/v1.5.3.rst\n+++ b/doc/source/whatsnew"
+  },
+  {
+   "id": "qiskit__qiskit-11432",
+   "file_hit": false,
+   "gold_files": [
+    "qiskit/circuit/quantumcircuit.py",
+    "releasenotes/notes/assign-by-name-305f2bbf89099174.yaml",
+    "releasenotes/notes/fix-circuit-compose-duplicate-59de6c1c51f58e54.yaml"
+   ],
+   "pred_files": [],
+   "raw": " If ``parameters`` is passed as a list of\n3078:         :class:`.Parameter` instances, the values must be a list of values of the same length.\n3079:\n3080:         Args:\n3081:             parameters: A dictionary or list of parameters to assign values to.\n3082:             values: A dictionary or list of values to assign to the parameters.\n3083:            ",
+   "judge_match": true
+  },
+  {
+   "id": "agronholm__exceptiongroup.0b4f4937.combine_module__lvq30r88",
+   "file_hit": false,
+   "gold_files": [
+    "src/exceptiongroup/_exceptions.py",
+    "src/exceptiongroup/_formatting.py"
+   ],
+   "pred_files": [],
+   "raw": "                 yield from _ctx.emit(f\"{'  ' if is_toplevel else ''}{'  ' * _ctx.exception_group_depth}{'  ' if is_toplevel else ''}{exc.format_exception_only()}\\n\")\n259:                 yield from _ctx.emit(f\"{'  ' if is_toplevel else ''}{'  ' * _ctx.exception_group_depth}{'  ' if is_toplevel else ''}{exc.exceptions[0].format_exception_only"
+  },
+  {
+   "id": "pallets__werkzeug-2995",
+   "file_hit": false,
+   "gold_files": [
+    "CHANGES.rst",
+    "src/werkzeug/datastructures/headers.py",
+    "src/werkzeug/datastructures/structures.py"
+   ],
+   "pred_files": [],
+   "raw": " other, cabc.Mapping\n554:         ):\n555:             return NotImplemented\n556:         for key, value in other:\n557:             if isinstance(value, cabc.Collection) and not isinstance(value, str):\n558:                 self.setlist(key, value)\n559:             else:\n600:                 self.set(key, value)\n601:         return self\n602: \n6",
+   "judge_match": true
+  },
+  {
+   "id": "sqlfluff__sqlfluff.50a1c4b6.combine_file__94rvhh1o",
+   "file_hit": false,
+   "gold_files": [
+    "src/sqlfluff/core/templaters/jinja.py"
+   ],
+   "pred_files": [],
+   "raw": "6             return TemplatedFile(out_str, fname, None, None)\n707 \n708         # NOTE: This set is modified by the `UndefinedRecorder` when run.\n709         undefined_variables: Set[str] = set()\n710 \n711         for val in potentially_undefined_variables:\n712             if val not in live_context:\n713             if ignore_templating:\n714                 live_context[val"
+  },
+  {
+   "id": "getmoto__moto.694ce1f4.combine_module__qmlyvre7",
+   "file_hit": true,
+   "gold_files": [
+    "moto/ec2/models/key_pairs.py",
+    "moto/ec2/models/vpcs.py"
+   ],
+   "pred_files": [
+    "a/moto/ec2/models/key_pairs.py",
+    "b/moto/ec2/models/key_pairs.py"
+   ],
+   "raw": "diff --git a/moto/ec2/models/key_pairs.py b/moto/ec2/models/key_pairs.py\nindex 3e629e8..717775d 100644\n--- a/moto/ec2/models/key_pairs.py\n+++ b/moto/ec2/models/key_pairs.py\n@@ -97,26 +97,26 @@ class KeyPair(TaggedEC2Resource):\n         else:\n            ",
+   "judge_match": true
+  },
+  {
+   "id": "pandas-dev__pandas-51987",
+   "file_hit": false,
+   "gold_files": [
+    "doc/source/whatsnew/v2.0.0.rst",
+    "pandas/core/arrays/arrow/array.py"
+   ],
+   "pred_files": [],
+   "raw": "         \"\"\"\n43\n44\n43\n43\n43\n43\n43\n43\n43\n43\n43\n43\n43\n43\n43\n43\n43\n43\n43\n43\n43\n43\n43\n43\n43\n43\n43\n43\n43\n43\n43\n4"
+  },
+  {
+   "id": "fsspec__universal_pathlib-134",
+   "file_hit": false,
+   "gold_files": [
+    "README.md",
+    "upath/registry.py"
+   ],
+   "pred_files": [],
+   "raw": "diff --git a/README.md b/README.md\nindex 9177773..1117777 100644\n--- a/README.md\n+++ b/README.md\n@@ -147,6 +147,10 @@ The following protocols are supported:\n     data = f.read()\n ```\n \n+## Custom implementations\n+\n+You can register custom implementations by importing and appending to `",
+   "judge_match": true
+  },
+  {
+   "id": "learningequality__studio-5156",
+   "file_hit": true,
+   "gold_files": [
+    "contentcuration/contentcuration/constants/community_library_submission.py",
+    "contentcuration/contentcuration/migrations/0154_community_library_submission.py",
+    "contentcuration/contentcuration/models.py"
+   ],
+   "pred_files": [
+    "a/contentcuration/contentcuration/models.py",
+    "b/contentcuration/contentcuration/models.py"
+   ],
+   "raw": "diff --git a/contentcuration/contentcuration/models.py b/contentcuration/contentcuration/models.py\nindex 3176750..671775e 100644\n--- a/contentcuration/contentcuration/models.py\n+++ b/contentcuration/contentcuration/models.py\n@@ -66,6 +66,7 @@ from rest_framework import serializers\n from rest_framework.utils.encoders import JSONEncoder"
+  },
+  {
+   "id": "stfc__psyclone-2609",
+   "file_hit": false,
+   "gold_files": [
+    "changelog",
+    "src/psyclone/psyir/nodes/acc_directives.py",
+    "src/psyclone/transformations.py"
+   ],
+   "pred_files": [],
+   "raw": "diff --git a/changelog b/changelog\nindex 96666011..17177763 100644\n--- a/changelog\n+++ b/changelog\n@@ -131,6 +131,8 @@\n \t47) PR #2625 for #2619. Adds a create function for OMPParallelDoDirective\n \t48) PR",
+   "judge_match": true
+  },
+  {
+   "id": "pandas-dev__pandas-61876",
+   "file_hit": false,
+   "gold_files": [
+    "doc/source/user_guide/io.rst",
+    "pandas/core/arrays/datetimelike.py"
+   ],
+   "pred_files": [],
+   "raw": "5282: \n5283:    # read\n5284:    df = pd.read_parquet('parquet/df.parquet')\n5285: \n5286:    # write\n5287:    df.to_parquet('parquet/df.parquet')\n5288: \n5289: .. _io-reading-writing-loci:\n5290: \n5"
+  },
+  {
+   "id": "oauthlib__oauthlib.1fd52536.combine_module__03hv882r",
+   "file_hit": false,
+   "gold_files": [
+    "oauthlib/oauth2/rfc6749/grant_types/authorization_code.py",
+    "oauthlib/oauth2/rfc6749/grant_types/resource_owner_password_credentials.py"
+   ],
+   "pred_files": [
+    "request.c",
+    "token_handler.c"
+   ],
+   "raw": "         if not self.request_validator.validate_client_id(request.client_id, request):\n111             log.debug('Client authentication failed, %r.', request)\n112             raise errors.InvalidClientError(request=request)\n113 \n114         log.debug('Validating access token request, %r.', request)\n115         self.validate_token_request(request)\n116 \n117         token = token_handler.create_token(request, self.refresh_token)\n1",
+   "judge_match": true
+  },
+  {
+   "id": "PyCQA__flake8.cf1542ce.pr_1849",
+   "file_hit": true,
+   "gold_files": [
+    "src/flake8/_compat.py",
+    "src/flake8/checker.py",
+    "src/flake8/processor.py"
+   ],
+   "pred_files": [
+    "a/src/flake8/_compat.py",
+    "b/src/flake8/_compat.py"
+   ],
+   "raw": "diff --git a/src/flake8/_compat.py b/src/flake8/_compat.py\nindex 46a984a..111775f 100644\n--- a/src/flake8/_compat.py\n+++ b/src/flake8/_compat.py\n@@ -1,11 +1,11 @@\n from __future__ import annotations\n-\n+import sys\n+import tokenize\n import sys\n"
+  },
+  {
+   "id": "tobikodata__sqlmesh-2604",
+   "file_hit": false,
+   "gold_files": [
+    "docs/concepts/macros/sqlmesh_macros.md",
+    "sqlmesh/core/macros.py",
+    "sqlmesh/dbt/relation.py"
+   ],
+   "pred_files": [],
+   "raw": "._get_args(value))\n203:                 elif typ is t.Union[t.Any, t.List[t.Any]]:\n204:                     new_args.extend(self._get_args(value))\n205:                 elif typ is t.List[t.Any]:\n206:                     new_args.extend(self._get_args(value))\n207:                 elif typ is t.Dict[t.Any, t.Any]:\n208:                     new_args.extend(self._get_args(value))\n2",
+   "judge_match": true
+  },
+  {
+   "id": "python-cmd2__cmd2-781",
+   "file_hit": false,
+   "gold_files": [
+    "CHANGELOG.md",
+    "cmd2/__init__.py",
+    "cmd2/argparse_completer.py",
+    "cmd2/argparse_custom.py",
+    "cmd2/cmd2.py"
+   ],
+   "pred_files": [],
+   "raw": "diff --git a/CHANGELOG.md b/CHANGELOG.md\nindex 0670770..3171752 100644\n--- a/CHANGELOG.md\n+++ b/CHANGELOG.md\n@@ -9,6 +9,7 @@ All notable changes in cmd2 are documented below.\n     argparse argument. This is helpful when one argument determines what is tab completed for another argument.\n     If these functions"
+  },
+  {
+   "id": "slackapi__python-slack-sdk-1061",
+   "file_hit": true,
+   "gold_files": [
+    ".gitignore",
+    "slack_sdk/web/async_client.py",
+    "slack_sdk/web/client.py",
+    "slack_sdk/web/internal_utils.py",
+    "slack_sdk/web/legacy_client.py",
+    "slack_sdk/web/slack_response.py"
+   ],
+   "pred_files": [
+    "slack_sdk/web/async_client.py"
+   ],
+   "raw": "kwargs\n=== slack_sdk/web/async_client.py (excerpt) ===\n923: \n924:     async def admin_users_list(self, **kwargs) -> AsyncSlackResponse:\n925:         \"\"\"List all users in a workspace.\"\"\"\n926:         return await self.api_call(\"admin.users.list\", json=kwargs)\n927: \n928:     async def admin_users_remove(\n929:         self,",
+   "judge_match": true
+  },
+  {
+   "id": "pennylaneai__pennylane-2096",
+   "file_hit": false,
+   "gold_files": [
+    "doc/releases/changelog-dev.md",
+    "pennylane/devices/default_qubit.py",
+    "pennylane/math/is_independent.py",
+    "pennylane/math/multi_dispatch.py"
+   ],
+   "pred_files": [
+    "//github.c"
+   ],
+   "raw": "diff --git a/doc/releases/changelog-dev.md b/doc/releases/changelog-dev.md\nindex 96e660300..17177775d 100644\n--- a/doc/releases/changelog-dev.md\n+++ b/doc/releases/changelog-dev.md\n@@ -327,10 +327,10 @@\n   [(#2063)](https://github.com/Penny"
+  },
+  {
+   "id": "tox-dev__sphinx-autodoc-typehints-171",
+   "file_hit": false,
+   "gold_files": [
+    "CHANGELOG.md",
+    "README.md",
+    "setup.cfg",
+    "src/sphinx_autodoc_typehints/__init__.py",
+    "whitelist.txt"
+   ],
+   "pred_files": [],
+   "raw": "diff --git a/CHANGELOG.md b/CHANGELOG.md\nindex 9666601..317177e 100644\n--- a/CHANGELOG.md\n+++ b/CHANGELOG.md\n@@ -2,7 +2,7 @@\n \n ## dev\n \n-- Fix crash when the `inspect` module returns an invalid python syntax source\n+- Fix crash when the `inspect` module returns an invalid python",
+   "judge_match": true
+  },
+  {
+   "id": "sopel-irc__sopel-2297",
+   "file_hit": false,
+   "gold_files": [
+    "sopel/config/core_section.py",
+    "sopel/irc/__init__.py",
+    "sopel/irc/backends.py",
+    "sopel/plugins/rules.py"
+   ],
+   "pred_files": [],
+   "raw": "CDHE-ECDSA-CHACHA20-POLY1305\n1226:                 ECDHE-RSA-CHACHA20-POLY1305\n1227:                 DHE-RSA-AES128-GCM-SHA256\n1228:                 DHE-RSA-AES256-GCM-SHA384``\n1229:    "
+  },
+  {
+   "id": "wntrblm__nox-730",
+   "file_hit": false,
+   "gold_files": [
+    "docs/config.rst",
+    "docs/usage.rst",
+    "nox/_options.py",
+    "nox/sessions.py"
+   ],
+   "pred_files": [],
+   "raw": "99: \n199:     nox -R\n200:     nox --reuse-existing-virtualenvs --no-install\n201: \n202: .. _opt-force-venv-backend:\n203: \n204: Forcing a virtualenv backend\n205: ------------------------------\n206: \n207: You can force Nox to use a specific virtualenv backend by using ``",
+   "judge_match": true
+  },
+  {
+   "id": "mill1000__midea-msmart-181",
+   "file_hit": false,
+   "gold_files": [
+    "msmart/cli.py",
+    "msmart/cloud.py",
+    "msmart/const.py",
+    "msmart/device/AC/command.py",
+    "msmart/discover.py"
+   ],
+   "pred_files": [],
+   "raw": " logging.\", action=\"store_true\")\n406:     parser.add_argument(\"--account\",\n407:                         help=\"MSmartHome or \u7f8e\u7684\u7f8e\u5c45 username for discovery and automatic authentication\",\n408:                         default=OPEN_MIDEA_APP_ACCOUNT)\n409:     parser.add_argument(\"--password\",\n409:                         help=\"MSmartHome or \u7f8e\u7684\u7f8e\u5c45 password for discovery and automatic authentication.\",\n409:                        "
+  },
+  {
+   "id": "openmdao__openmdao-3318",
+   "file_hit": true,
+   "gold_files": [
+    "openmdao/api.py",
+    "openmdao/core/problem.py",
+    "openmdao/docs/openmdao_book/other_useful_docs/om_command.ipynb",
+    "openmdao/utils/file_utils.py",
+    "openmdao/utils/om.py"
+   ],
+   "pred_files": [
+    "a/openmdao/api.py",
+    "b/openmdao/api.py",
+    "openmdao.utils.c"
+   ],
+   "raw": "diff --git a/openmdao/api.py b/openmdao/api.py\nindex 156668f8..6777775f 100644\n--- a/openmdao/api.py\n+++ b/openmdao/api.py\n@@ -62,6 +62,7 @@ from openmdao.utils.decorators import decorates_function\n \n from openmdao.utils.coloring import display_coloring\n from open",
+   "judge_match": true
+  },
+  {
+   "id": "pyca__cryptography-12693",
+   "file_hit": false,
+   "gold_files": [
+    "CHANGELOG.rst",
+    "docs/x509/ocsp.rst",
+    "src/cryptography/x509/ocsp.py",
+    "src/rust/src/x509/ocsp_resp.rs"
+   ],
+   "pred_files": [
+    "a/CHANGELOG.rs",
+    "b/CHANGELOG.rs"
+   ],
+   "raw": "diff --git a/CHANGELOG.rst b/CHANGELOG.rst\nindex 1116670..3171771 100644\n--- a/CHANGELOG.rst\n+++ b/CHANGELOG.rst\n@@ -24,6 +24,8 @@ Changes\n * Added :class:`~cryptography.hazmat.primitives.hashes.XOFHash` to support\n   repeated :meth"
+  },
+  {
+   "id": "conan-io__conan.86f29e13.pr_13044",
+   "file_hit": true,
+   "gold_files": [
+    "conan/api/subapi/new.py",
+    "conan/cli/commands/new.py",
+    "conan/internal/api/new/basic.py",
+    "conan/internal/api/new/cmake_exe.py",
+    "conan/internal/api/new/cmake_lib.py"
+   ],
+   "pred_files": [
+    "a/conan/api/subapi/new.py",
+    "b/conan/api/subapi/new.py"
+   ],
+   "raw": "diff --git a/conan/api/subapi/new.py b/conan/api/subapi/new.py\nindex 5170776..111777f 100644\n--- a/conan/api/subapi/new.py\n+++ b/conan/api/subapi/new.py\n@@ -120,6 +120,7 @@ class New:\n             return ref\n \n         definitions[\"package_name\"] = as_package_name",
+   "judge_match": true
+  },
+  {
+   "id": "cookiecutter__cookiecutter.b4451231.lm_rewrite__5eis1dv6",
+   "file_hit": true,
+   "gold_files": [
+    "cookiecutter/main.py"
+   ],
+   "pred_files": [
+    "a/cookiecutter/main.py",
+    "b/cookiecutter/main.py"
+   ],
+   "raw": "diff --git a/cookiecutter/main.py b/cookiecutter/main.py\nindex 1416141..111777e 100644\n--- a/cookiecutter/main.py\n+++ b/cookiecutter/main.py\n@@ -26,22 +26,22 @@ from cookiecutter.exceptions import CookiecutterException\n logger = logging.getLogger(__name__)\n \n \n-def cookie"
+  },
+  {
+   "id": "pandas-dev__pandas.95280573.func_pm_class_rm_funcs__069qd7fn",
+   "file_hit": true,
+   "gold_files": [
+    "pandas/io/formats/html.py"
+   ],
+   "pred_files": [
+    "a/pandas/io/formats/html.py",
+    "b/pandas/io/formats/html.py"
+   ],
+   "raw": "\n297\ndiff --git a/pandas/io/formats/html.py b/pandas/io/formats/html.py\nindex c4884ef..111775f 100644\n--- a/pandas/io/formats/html.py\n+++ b/pandas/io/formats/html.py\n@@ -180,41 +180,6 @@ class HTMLFormatter:\n     def write_td(self, s: Any",
+   "judge_match": true
+  },
+  {
+   "id": "ross-rotordynamics__ross-822",
+   "file_hit": false,
+   "gold_files": [
+    "ross/bearing_seal_element.py"
+   ],
+   "pred_files": [],
+   "raw": " args\n389:         return data\n"
+  },
+  {
+   "id": "sqlfluff__sqlfluff.50a1c4b6.combine_file__bffh63g0",
+   "file_hit": true,
+   "gold_files": [
+    "src/sqlfluff/utils/reflow/elements.py"
+   ],
+   "pred_files": [
+    "a/src/sqlfluff/utils/reflow/elements.py",
+    "b/src/sqlfluff/utils/reflow/elements.py"
+   ],
+   "raw": "diff --git a/src/sqlfluff/utils/reflow/elements.py b/src/sqlfluff/utils/reflow/elements.py\nindex 6c972e7..717776d 100644\n--- a/src/sqlfluff/utils/reflow/elements.py\n+++ b/src/sqlfluff/utils/reflow/elements.py\n@@ -258,14 +258,14 @@ class Reflow",
+   "judge_match": true
+  },
+  {
+   "id": "sqlfluff__sqlfluff.50a1c4b6.combine_file__obgsrkyi",
+   "file_hit": false,
+   "gold_files": [
+    "src/sqlfluff/core/templaters/base.py"
+   ],
+   "pred_files": [],
+   "raw": "self.sliced_file}.\"\n389:                     )\n390:             else:\n391:                 raise ValueError(  # pragma: no cover\n386:                     \"Attempting a single length slice within a templated section! \"\n387:                     f\"{template_slice} within {self.sliced_file}.\"\n388:                 )\n390:             return zero_slice(insertion_point)\n392:         else:\n3"
+  },
+  {
+   "id": "seperman__deepdiff.ed252022.lm_rewrite__t8ij5nxa",
+   "file_hit": true,
+   "gold_files": [
+    "deepdiff/delta.py"
+   ],
+   "pred_files": [
+    "a/deepdiff/delta.py",
+    "b/deepdiff/delta.py"
+   ],
+   "raw": "diff --git a/deepdiff/delta.py b/deepdiff/delta.py\nindex 8bafc9a..171775f 100644\n--- a/deepdiff/delta.py\n+++ b/deepdiff/delta.py\n@@ -67,84 +67,10 @@ class Delta:\n \n     __doc__ = doc\n \n-    def __init__(\n-        self,\n-       ",
+   "judge_match": true
+  },
+  {
+   "id": "spikeinterface__spikeinterface-3347",
+   "file_hit": false,
+   "gold_files": [
+    "src/spikeinterface/core/sortinganalyzer.py"
+   ],
+   "pred_files": [],
+   "raw": "_data)\n1893:                 else:\n1894:                     ext_data = ext_data_file.read_bytes()\n1895:                 self.data[ext_data_name] = ext_data\n1896: \n1897:     def _get_binary_extension_folder(self):\n1898:         \"\"\"Get the binary extension folder\"\"\"\n1899:         return self._sorting_analyzer.extensions_folder / self.extension_name\n19"
+  },
+  {
+   "id": "Project-MONAI__MONAI.a09c1f08.lm_rewrite__sul251l3",
+   "file_hit": true,
+   "gold_files": [
+    "monai/networks/nets/spade_autoencoderkl.py"
+   ],
+   "pred_files": [
+    "a/monai/networks/nets/spade_autoencoderkl.py",
+    "b/monai/networks/nets/spade_autoencoderkl.py"
+   ],
+   "raw": "diff --git a/monai/networks/nets/spade_autoencoderkl.py b/monai/networks/nets/spade_autoencoderkl.py\nindex 833663e..717175e 100644\n--- a/monai/networks/nets/spade_autoencoderkl.py\n+++ b/monai/networks/nets/spade_autoencoderkl.py\n@@ -143,4",
+   "judge_match": true
+  },
+  {
+   "id": "oauthlib__oauthlib.1fd52536.lm_rewrite__90y8ho2d",
+   "file_hit": true,
+   "gold_files": [
+    "oauthlib/oauth2/rfc6749/grant_types/authorization_code.py"
+   ],
+   "pred_files": [
+    "a/oauthlib/oauth2/rfc6749/grant_types/authorization_code.py",
+    "b/oauthlib/oauth2/rfc6749/grant_types/authorization_code.py"
+   ],
+   "raw": "diff --git a/oauthlib/oauth2/rfc6749/grant_types/authorization_code.py b/oauthlib/oauth2/rfc6749/grant_types/authorization_code.py\nindex 09dc619..171775f 100644\n--- a/oauthlib/oauth2/rfc6749/grant_types/authorization_code.py\n+++ b/oauthlib/oauth2/rfc6749/grant_types/"
+  },
+  {
+   "id": "pygments__pygments.27649ebb.func_pm_class_rm_funcs__opjjltx8",
+   "file_hit": true,
+   "gold_files": [
+    "pygments/lexers/data.py"
+   ],
+   "pred_files": [
+    "a/pygments/lexers/data.py",
+    "b/pygments/lexers/data.py"
+   ],
+   "raw": "diff --git a/pygments/lexers/data.py b/pygments/lexers/data.py\nindex 8f384bc..717776d 100644\n--- a/pygments/lexers/data.py\n+++ b/pygments/lexers/data.py\n@@ -466,49 +466,6 @@ class JsonLexer(RegexLexer):\n     punctuations = set('{}[],')\n     whites",
+   "judge_match": true
+  },
+  {
+   "id": "mozilla__bleach.73871d76.combine_file__zv61u1df",
+   "file_hit": false,
+   "gold_files": [
+    "bleach/_vendor/html5lib/serializer.py"
+   ],
+   "pred_files": [],
+   "raw": " %s\" % name)\n301:                 if token[\"attributes\"]:\n299,300c 300,301\n< 300,301c 300,301\n>                 if token[\"attributes\"]:\n>                     yield self.encodeStrict(self.encodeAttributes(token[\"attributes\"]))\n                 if name in rcdataElements and not self.escape_rcdata:\n                     in_cdata = True\n                 elif in"
+  },
+  {
+   "id": "facelessuser__soupsieve.a8080d97.lm_rewrite__6l7btd8y",
+   "file_hit": false,
+   "gold_files": [
+    "soupsieve/css_parser.py"
+   ],
+   "pred_files": [],
+   "raw": "(1, False, 0, True, True, ct.SelectorList()))\n629:             elif pseudo == ':only-child':\n629:                 sel.nth.append(ct.SelectorNth(1, False, 0, True, False, ct.SelectorList()))\n630:             elif pseudo == ':only-of-type':\n630:                 sel.nth.append(ct.SelectorNth(1, False, 0, True",
+   "judge_match": true
+  },
+  {
+   "id": "getmoto__moto.694ce1f4.func_pm_class_rm_funcs__jo4hdv28",
+   "file_hit": false,
+   "gold_files": [
+    "moto/elbv2/models.py"
+   ],
+   "pred_files": [],
+   "raw": "         return self._get_target_group_arns_from(action_data)\n1778         if \"ForwardConfig\" in action_data:\n1779             return [\n1780         elif \"TargetGroupArn\" in action_data:\n1781             return [action_data[\"TargetGroupArn\"]]\n1782         elif \"TargetGroupArn\" in action_data[\"ForwardConfig\"]:\n1783             return [action_data[\"ForwardConfig\"][\"Target"
+  },
+  {
+   "id": "s-knibbs__dataclasses-jsonschema-105",
+   "file_hit": false,
+   "gold_files": [
+    "dataclasses_jsonschema/__init__.py"
+   ],
+   "pred_files": [],
+   "raw": " target_field in self._get_fields():\n444:             value = self._decode_field(field.type, data.get(target_field, NULL), omit_none)\n445:             setattr(self, field.name, value)\n446: \n447:         if self.__discriminator_name is not None:\n448:             self.__class__.__name__ = self._decode_field(str, data.get(self.__discriminator_name), omit_none)\n44",
+   "judge_match": true
+  },
+  {
+   "id": "sqlfluff__sqlfluff.50a1c4b6.combine_file__x2fvdkn0",
+   "file_hit": false,
+   "gold_files": [
+    "src/sqlfluff/core/linter/patch.py"
+   ],
+   "pred_files": [],
+   "raw": " This is because we're going to yield a patch for the segment, and\n118:         # the patch will be applied to the source file, so we don't want to\n119:         # yield a patch for the end of file segment.\n         # yield from _iter_source_fix_patches(segment, templated_file)\n         # yield FixPatch(\n         #     source_slice=segment.pos_marker.source_slice,\n         #     templated_slice=segment"
+  }
+ ],
+ "file_hit_rate": 0.325,
+ "judge_match_rate": 1.0
+}

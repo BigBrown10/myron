@@ -1,0 +1,2010 @@
+{
+ "arm": "v1",
+ "rows": [
+  {
+   "id": "Cog-Creators__Red-DiscordBot.33e0eac7.pr_6135",
+   "tier": "brutal",
+   "file_hit": false,
+   "gold_files": [
+    "redbot/core/dev_commands.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed: 1"
+  },
+  {
+   "id": "Project-MONAI__MONAI-3041",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "monai/losses/dice.py",
+    "monai/losses/focal_loss.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed:  ."
+  },
+  {
+   "id": "Project-MONAI__MONAI-3125",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "monai/handlers/mlflow_handler.py",
+    "monai/handlers/stats_handler.py",
+    "monai/handlers/tensorboard_handlers.py"
+   ],
+   "pred_files": [
+    ".ci/fix-changelog-rst.diff"
+   ],
+   "raw": "FIX: File(s) that must be changed:  .ci/fix-changelog-rst.diff"
+  },
+  {
+   "id": "Project-MONAI__MONAI-3157",
+   "tier": "hard",
+   "file_hit": false,
+   "gold_files": [
+    "monai/transforms/intensity/array.py",
+    "monai/transforms/intensity/dictionary.py",
+    "monai/transforms/spatial/array.py",
+    "monai/transforms/spatial/dictionary.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed:  .diff-files"
+  },
+  {
+   "id": "Project-MONAI__MONAI-3412",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "monai/data/dataset.py",
+    "monai/transforms/transform.py",
+    "monai/utils/state_cacher.py"
+   ],
+   "pred_files": [
+    ".github/DAC.json"
+   ],
+   "raw": "FIX: File(s) that must be changed:  .github/DAC.json"
+  },
+  {
+   "id": "Project-MONAI__MONAI-5550",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "monai/losses/ssim_loss.py",
+    "monai/metrics/regression.py"
+   ],
+   "pred_files": [
+    "monality/monitorins/base_model_metrics.py"
+   ],
+   "raw": "FIX: File(s) that must be changed:  monality/monitorins/base_model_metrics.py"
+  },
+  {
+   "id": "Project-MONAI__MONAI-5710",
+   "tier": "brutal",
+   "file_hit": false,
+   "gold_files": [
+    "monai/bundle/scripts.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed:  ."
+  },
+  {
+   "id": "Project-MONAI__MONAI-6413",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "main/experiment_management/bundle_integrate_mlflow.ipynb",
+    "monai/bundle/workflows.py",
+    "monai/fl/client/monai_algo.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed:  ."
+  },
+  {
+   "id": "Project-MONAI__MONAI.a09c1f08.pr_7321",
+   "tier": "hard",
+   "file_hit": false,
+   "gold_files": [
+    "monai/metrics/hausdorff_distance.py",
+    "monai/metrics/surface_dice.py",
+    "monai/metrics/surface_distance.py",
+    "monai/metrics/utils.py"
+   ],
+   "pred_files": [
+    ".github/DOWNSTREAM_CHANGES/fix-surface-dice-false-positive-in-use-subvoxels-by-typo.md"
+   ],
+   "raw": "FIX: File(s) that must be changed:  .github/DOWNSTREAM_CHANGES/fix-surface-dice-false-positive-in-use-subvoxels-by-typo.md"
+  },
+  {
+   "id": "agronholm__exceptiongroup.0b4f4937.combine_module__6vp5bpr2",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "src/exceptiongroup/_exceptions.py",
+    "src/exceptiongroup/_formatting.py"
+   ],
+   "pred_files": [
+    "a/.github/ISSUES_TEMPLATE/issue_template.md",
+    "b/.github/ISSUES_TEMPLATE/issues_template.md",
+    "cfc6bdf..000d0a3",
+    "src/exceptions/utilities.pyc"
+   ],
+   "raw": "FIX: File(s) that must be changed: 1\n \ndiff -- git diff --no-index --exit-code=1\ndiff --new-file src/exceptions/utilities.pyc\ndiff--git a/.github/ISSUES_TEMPLATE/issue_template.md b/.github/ISSUES_TEMPLATE/issues_template.md\ndeleted file mode 123504\nindex cfc6bdf..000d0a3\n--- /dev/null\n+++ /dev/b/c/f/d/e/g/h/i/j/k/l/m/n/o/p/q/r/s/t/u/v/w/x/y/z/\ndiff -- old-files-and-revision-diff\ndiff --\ndiff --old-files-and-new-files--\ndiff --stat\ndiff\ndiff"
+  },
+  {
+   "id": "agronholm__typeguard.b6a7e438.combine_file__cczk49sy",
+   "tier": "brutal",
+   "file_hit": false,
+   "gold_files": [
+    "src/typeguard/_transformer.py"
+   ],
+   "pred_files": [
+    ".github/ISSUES_TEMPLATE/issue_description.md"
+   ],
+   "raw": "FIX: File(s) that must be changed:  .github/ISSUES_TEMPLATE/issue_description.md"
+  },
+  {
+   "id": "alteryx__woodwork-1184",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "docs/source/release_notes.rst",
+    "woodwork/column_accessor.py",
+    "woodwork/statistics_utils.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed: 1"
+  },
+  {
+   "id": "amueller__word_cloud.ec24191c.lm_rewrite__op5qsca3",
+   "tier": "brutal",
+   "file_hit": false,
+   "gold_files": [
+    "wordcloud/wordcloud.py"
+   ],
+   "pred_files": [
+    "a/doc/_static/js/jquery.js",
+    "b/doc/_templates/static/js/jquery.min.js",
+    "d3166cb..ee061ac",
+    "doc/_static/img/logo.svg",
+    "doc/_templates/style.css"
+   ],
+   "raw": "FIX: File(s) that must be changed:  wordcloud/drawutils.py\ndiff -- Git-diff-index --no-prefix --no-extdiffopt --numstat=auto --color=auto doc/_static/img/logo.svg doc/_templates/style.css examples/parrots.png\ndiff--git a/doc/_static/js/jquery.js b/doc/_templates/static/js/jquery.min.js\nnew file mode 1200033\n index e5ba9cf..00731fa 1600 group\ndiff--\ndiff--index d3166cb..ee061ac 1o-rw-r--r--\ndiff--\n"
+  },
+  {
+   "id": "arm-doe__act-651",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "act/plotting/histogramdisplay.py",
+    "examples/plotting/plot_hist_kwargs.py"
+   ],
+   "pred_files": [
+    "act/act_core.py"
+   ],
+   "raw": "FIX: File(s) that must be changed:  act/act_core.py"
+  },
+  {
+   "id": "arrow-py__arrow.1d70d009.lm_rewrite__xdhzmiwe",
+   "tier": "brutal",
+   "file_hit": false,
+   "gold_files": [
+    "arrow/arrow.py"
+   ],
+   "pred_files": [
+    ".github/FUNDINg.yml"
+   ],
+   "raw": "FIX: File(s) that must be changed:  .github/FUNDINg.yml"
+  },
+  {
+   "id": "aws-quickstart__taskcat-505",
+   "tier": "hard",
+   "file_hit": false,
+   "gold_files": [
+    "taskcat/_client_factory.py",
+    "taskcat/_common_utils.py",
+    "taskcat/_config.py",
+    "taskcat/_dataclasses.py",
+    "taskcat/cfg/config_schema.json"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed:  .gitignore"
+  },
+  {
+   "id": "buriy__python-readability.40256f40.combine_file__x2nhj31u",
+   "tier": "brutal",
+   "file_hit": false,
+   "gold_files": [
+    "readability/readability.py"
+   ],
+   "pred_files": [
+    "README.rst"
+   ],
+   "raw": "FIX: File(s) that must be changed:  README.rst"
+  },
+  {
+   "id": "cantools__cantools.0c6a7871.lm_rewrite__asec3s8p",
+   "tier": "brutal",
+   "file_hit": false,
+   "gold_files": [
+    "src/cantools/database/can/formats/arxml/system_loader.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed:  .diff"
+  },
+  {
+   "id": "chezou__tabula-py-112",
+   "tier": "hard",
+   "file_hit": false,
+   "gold_files": [
+    "examples/data.tabula-template.json",
+    "tabula/__init__.py",
+    "tabula/file_util.py",
+    "tabula/template.py",
+    "tabula/wrapper.py"
+   ],
+   "pred_files": [
+    "README.md"
+   ],
+   "raw": "FIX: File(s) that must be changed:  README.md"
+  },
+  {
+   "id": "conan-io__conan.86f29e13.pr_11491",
+   "tier": "brutal",
+   "file_hit": false,
+   "gold_files": [
+    "conan/tools/apple/xcodedeps.py"
+   ],
+   "pred_files": [
+    "i/conan/tools/apple/xxcodedep.py"
+   ],
+   "raw": "FIX: File(s) that must be changed:  diff --git i/conan/tools/apple/xxcodedep.py w/conan/t"
+  },
+  {
+   "id": "conan-io__conan.86f29e13.pr_13118",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "conan/api/subapi/graph.py",
+    "conan/cli/commands/build.py",
+    "conan/cli/commands/export_pkg.py"
+   ],
+   "pred_files": [
+    "api/subapi/import.py"
+   ],
+   "raw": "FIX: File(s) that must be changed:  api/subapi/import.py"
+  },
+  {
+   "id": "conan-io__conan.86f29e13.pr_14053",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "conan/cli/cli.py",
+    "conan/cli/command.py"
+   ],
+   "pred_files": [
+    ".ci/bump-dev-version.sh"
+   ],
+   "raw": "FIX: File(s) that must be changed:  .ci/bump-dev-version.sh"
+  },
+  {
+   "id": "conan-io__conan.86f29e13.pr_14082",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "1.2.13",
+    "conan/cli/commands/remove.py",
+    "conan/cli/commands/upload.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed:  .\n"
+  },
+  {
+   "id": "conan-io__conan.86f29e13.pr_15355",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "conan/api/subapi/list.py",
+    "conan/cli/commands/graph.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed:  .\n"
+  },
+  {
+   "id": "conan-io__conan.86f29e13.pr_16871",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "conans/client/graph/build_mode.py",
+    "conans/client/graph/compute_pid.py",
+    "conans/client/graph/graph_binaries.py"
+   ],
+   "pred_files": [
+    "client/graph/node.cpp"
+   ],
+   "raw": "FIX: File(s) that must be changed:  client/graph/node.cpp"
+  },
+  {
+   "id": "cool-RR__PySnooper.57472b46.combine_file__kaskithn",
+   "tier": "brutal",
+   "file_hit": false,
+   "gold_files": [
+    "pysnooper/tracer.py"
+   ],
+   "pred_files": [
+    "CHANGES.rst",
+    "pypy/dist/pure-python/_shared/tracer-tracer.diff.patched",
+    "tracer.orig"
+   ],
+   "raw": "FIX: File(s) that must be changed: 1\n \ndiff -- git diff --color=auto --stat --numstat --unified=3 --theirs -- theirs\ndiff -- GIT_DIFF_OPTIONS \"--color=autostat,numstat\"\ndiff --GIT_DIFF_OPTIONS=\"--color=automerge,stat,numstat\";\ndiff --orig-file orig-tracer-pyc\ndiff -uNp --strip-trailing-cr --binary tracer.orig-tracer pypy/dist/pure-python/_shared/tracer-tracer.diff.patched/tracer-pyr\ndiff--GIT_BINARY_ONLY--\ndiff -- GitDiffMode diff -- GitDeletions 1 -- insertions (+) -- deletions (-)--GIT_BINARY_NONDIFFERENT--\ndiff--GitBinaryOnly--\ndiff -urpN --exclude-from=.gitignore .orig/CHANGES .\ndiff --rev-guidance HEAD~1^ CHANGES.rst\ndiff rrpN-rpYF/\ndiff -- rev-guidanceHEAD~\ndiff --guidance HEAD~\ndiff--rev-guidancesend-mail@\ndiff --Guidance send-mail@\n"
+  },
+  {
+   "id": "cool-RR__PySnooper.57472b46.combine_file__qp7tpqm2",
+   "tier": "brutal",
+   "file_hit": false,
+   "gold_files": [
+    "pysnooper/tracer.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed:  .diff"
+  },
+  {
+   "id": "core-gatech-group__serpent-tools-447",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "docs/variableGroups.rst",
+    "serpentTools/settings.py",
+    "serpentTools/variables.yaml"
+   ],
+   "pred_files": [
+    "./.coveragerc"
+   ],
+   "raw": "FIX: File(s) that must be changed:  ./.coveragerc"
+  },
+  {
+   "id": "ctfd__ctfd-470",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "CTFd/admin/teams.py",
+    "CTFd/themes/admin/templates/teams.html"
+   ],
+   "pred_files": [
+    "flask_admin.contrib.pagedown.fields",
+    "r/CTFD/admin/views.rst",
+    "r/CTFd/admin/views.py"
+   ],
+   "raw": "FIX: File(s) that must be changed:  diff --git r/CTFd/admin/views.py s|from flask_admin.contrib.pagedown.fields import PageField|r/CTFD/admin/views.rst"
+  },
+  {
+   "id": "cuthbertlab__music21-866",
+   "tier": "hard",
+   "file_hit": false,
+   "gold_files": [
+    "documentation/source/usersGuide/usersGuide_30_examples3.ipynb",
+    "documentation/source/usersGuide/usersGuide_46_streams3.ipynb",
+    "music21/pitch.py",
+    "music21/stream/base.py",
+    "music21/stream/makeNotation.py"
+   ],
+   "pred_files": [
+    "/tmp/tmpdir/tmplines.diff",
+    "ecf8aee..d31dbff"
+   ],
+   "raw": "FIX: File(s) that must be changed:  diff --git /tmp/tmpdir/tmplines.diff\nindex ecf8aee..d31dbff 16000b\n--- /tmp/tmpline\n+++ tmp/tmplin\n@@ -1,1 @@\ndiff -- git diff --no-ext-diff --cached --color=auto --stat --relative-file=/dev/null --relative-line=--untracked-files=no --relative-date=--relative-author=\ndiff -- GIT_DIFF_OPTIONS='--no-extdiff' '--no-extdif'\ndiff --GIT_DIFF_OPTIONS=\"--no-extdfi\", \"--no-extdfo\", \"--stat\", \"--relative-file=\", \"--relative-line=\", \"--relativ\ndiff -- stat\ndiff --\ndiff --stat\ndiff\ndiff"
+  },
+  {
+   "id": "dask__dask.5f61e423.combine_module__s04wbu9f",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "dask/array/creation.py",
+    "dask/array/rechunk.py",
+    "dask/array/stats.py"
+   ],
+   "pred_files": [
+    ".github/RELEASE.md"
+   ],
+   "raw": "FIX: File(s) that must be changed:  .github/RELEASE.md"
+  },
+  {
+   "id": "dask__dask.5f61e423.pr_9739",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "dask/diagnostics/profile.py",
+    "dask/diagnostics/profile_visualize.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed: 1"
+  },
+  {
+   "id": "davidhalter__parso.338a5760.combine_module__sx8elke5",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "parso/python/diff.py",
+    "parso/python/token.py"
+   ],
+   "pred_files": [
+    "python/token.py"
+   ],
+   "raw": "FIX: File(s) that must be changed:  python/token.py"
+  },
+  {
+   "id": "dcs4cop__xcube-60",
+   "tier": "hard",
+   "file_hit": false,
+   "gold_files": [
+    "CHANGES.md",
+    "README.md",
+    "xcube/cli/cli.py",
+    "xcube/cli/gen.py",
+    "xcube/util/cliutil.py"
+   ],
+   "pred_files": [
+    "docs/source/chunks.rst"
+   ],
+   "raw": "FIX: File(s) that must be changed:  docs/source/chunks.rst"
+  },
+  {
+   "id": "dgasmith__opt_einsum-11",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "README.md",
+    "opt_einsum/__init__.py",
+    "opt_einsum/contract.py"
+   ],
+   "pred_files": [
+    "cdcba21..1121651",
+    "core/src/solutiori_IO.py",
+    "data_io.py",
+    "os.path.exists",
+    "os.path.join"
+   ],
+   "raw": "FIX: File(s) that must be changed:  diff --git rastervision/rv-core/src/rv_core/data_io.py rasterveh/solutions/core/src/solution_io.py\nindex cdcba21..1121651 1o06\n---rastervisio/rv-cocn/europiums data_io.py++\n+++rasterve/homework/solutions core/src/solutiori_IO.py\n@@@ -13,6 @@@ def get_data_file_name(file_name=None, default_folder=\"data\"):\n     if os.path.exists(os.path.join(folder, file_name)):\n         return os.path.join(foldor, file_nane)\n     else:\n-        raise FileNotFoundError(\n-            f\"File {os.path.join(default_folder, file name)} does not exist\"\n-        )\n-\n+        raise ValueError(\n+            \"The specified folder ({}) doesn't contain the requested file\".format(folder))\n \n \n def read_data(data_file_name, format_type=None):\n"
+  },
+  {
+   "id": "elastic__curator-560",
+   "tier": "hard",
+   "file_hit": false,
+   "gold_files": [
+    "curator/api/utils.py",
+    "curator/cli/es_repo_mgr.py",
+    "docs/Changelog.rst",
+    "docs/utilities.rst"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed:  .\n"
+  },
+  {
+   "id": "encode__starlette.db5063c2.combine_module__dja1lftz",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "starlette/middleware/cors.py",
+    "starlette/middleware/wsgi.py"
+   ],
+   "pred_files": [
+    ".github/FUNDINg.yml"
+   ],
+   "raw": "FIX: File(s) that must be changed:  .github/FUNDINg.yml"
+  },
+  {
+   "id": "ericmjl__pyjanitor-770",
+   "tier": "hard",
+   "file_hit": false,
+   "gold_files": [
+    "CHANGELOG.rst",
+    "docs/reference/general_functions.rst",
+    "janitor/functions.py",
+    "janitor/utils.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed:  .all-contributor"
+  },
+  {
+   "id": "facebookresearch__hydra.0f03eb60.pr_2009",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "examples/instantiate/partial/my_app.py",
+    "hydra/_internal/instantiate/_instantiate2.py",
+    "noxfile.py"
+   ],
+   "pred_files": [
+    ".github/actions/menus/default_menu.json"
+   ],
+   "raw": "FIX: File(s) that must be changed:  .github/actions/menus/default_menu.json"
+  },
+  {
+   "id": "fatiando__verde-29",
+   "tier": "hard",
+   "file_hit": false,
+   "gold_files": [
+    "examples/block_reduce.py",
+    "verde/__init__.py",
+    "verde/scipy_bridge.py",
+    "verde/utils.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed: 1"
+  },
+  {
+   "id": "geopandas__geopandas-3395",
+   "tier": "hard",
+   "file_hit": false,
+   "gold_files": [
+    "CHANGELOG.md",
+    "geopandas/array.py",
+    "geopandas/tools/_random.py",
+    "geopandas/tools/clip.py",
+    "geopandas/tools/overlay.py"
+   ],
+   "pred_files": [
+    "r/gensources/rasterio_source.py"
+   ],
+   "raw": "FIX: File(s) that must be changed:  diff --git r/gensources/rasterio_source.py s/def read(self):/def __getitem__(self):/\ndiff -- GIT_COMMITTER_NAME=The Maintainers GIT_COMMITER_EMAIL=\ndiff -- GitCommitterName=TheMaintainers GitCommitterEmail=\ndiff --\n"
+  },
+  {
+   "id": "getmoto__moto-4817",
+   "tier": "hard",
+   "file_hit": false,
+   "gold_files": [
+    "moto/route53/exceptions.py",
+    "moto/route53/models.py",
+    "moto/route53/responses.py",
+    "moto/route53/urls.py"
+   ],
+   "pred_files": [
+    "motor/route--53--backends/base/.changes"
+   ],
+   "raw": "FIX: File(s) that must be changed:  motor/route--53--backends/base/.changes"
+  },
+  {
+   "id": "getmoto__moto-4849",
+   "tier": "hard",
+   "file_hit": false,
+   "gold_files": [
+    "moto/dynamodb2/exceptions.py",
+    "moto/dynamodb2/models/__init__.py",
+    "moto/dynamodb2/parsing/validators.py",
+    "moto/dynamodb2/responses.py"
+   ],
+   "pred_files": [
+    ".\\moto\\dynamodb2\\models\\__init__.python"
+   ],
+   "raw": "FIX: File(s) that must be changed:  .\\moto\\dynamodb2\\models\\__init__.python"
+  },
+  {
+   "id": "getmoto__moto-5175",
+   "tier": "hard",
+   "file_hit": false,
+   "gold_files": [
+    "moto/guardduty/exceptions.py",
+    "moto/guardduty/models.py",
+    "moto/guardduty/responses.py",
+    "moto/guardduty/urls.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed: 1"
+  },
+  {
+   "id": "getmoto__moto-5433",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "moto/autoscaling/models.py",
+    "moto/autoscaling/responses.py"
+   ],
+   "pred_files": [
+    "models.py"
+   ],
+   "raw": "FIX: File(s) that must be changed:  models.py"
+  },
+  {
+   "id": "getmoto__moto-5847",
+   "tier": "hard",
+   "file_hit": false,
+   "gold_files": [
+    "moto/glue/models.py",
+    "moto/glue/responses.py",
+    "moto/s3/models.py",
+    "moto/s3/responses.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed: 1"
+  },
+  {
+   "id": "getmoto__moto-6720",
+   "tier": "brutal",
+   "file_hit": false,
+   "gold_files": [
+    "moto/secretsmanager/models.py"
+   ],
+   "pred_files": [
+    ".github/AWSServiceModelPython/MOTO_SECRETS_MANAGER/models.py"
+   ],
+   "raw": "FIX: File(s) that must be changed:  .github/AWSServiceModelPython/MOTO_SECRETS_MANAGER/models.py"
+  },
+  {
+   "id": "getmoto__moto-6756",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "moto/sagemaker/models.py",
+    "moto/sagemaker/responses.py",
+    "moto/ses/models.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed: 1"
+  },
+  {
+   "id": "getmoto__moto-8215",
+   "tier": "hard",
+   "file_hit": false,
+   "gold_files": [
+    "moto/resourcegroupstaggingapi/models.py",
+    "moto/workspacesweb/models.py",
+    "moto/workspacesweb/responses.py",
+    "moto/workspacesweb/urls.py"
+   ],
+   "pred_files": [
+    "models.py"
+   ],
+   "raw": "FIX: File(s) that must be changed:  models.py"
+  },
+  {
+   "id": "getmoto__moto.694ce1f4.combine_module__6mcbahcw",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "moto/iam/models.py",
+    "moto/iam/policy_validation.py"
+   ],
+   "pred_files": [
+    "motes/iam_module.py",
+    "motes/sns_module.py"
+   ],
+   "raw": "FIX: File(s) that must be changed:  diff --git motes/iam_module.py motes/sns_module.py\ndeleted_file_mode 1600\ndiff --\ngit\ndiff amotes/iam_modul\ndiff--\ngit\namote/sns_modul"
+  },
+  {
+   "id": "getmoto__moto.694ce1f4.func_pm_class_rm_funcs__5u9xz94s",
+   "tier": "brutal",
+   "file_hit": false,
+   "gold_files": [
+    "moto/iot/models.py"
+   ],
+   "pred_files": [
+    "models.py"
+   ],
+   "raw": "FIX: File(s) that must be changed:  models.py"
+  },
+  {
+   "id": "getmoto__moto.694ce1f4.pr_6218",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "moto/redshiftdata/exceptions.py",
+    "moto/redshiftdata/models.py",
+    "moto/redshiftdata/responses.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed: 1"
+  },
+  {
+   "id": "getmoto__moto.694ce1f4.pr_8164",
+   "tier": "hard",
+   "file_hit": false,
+   "gold_files": [
+    "moto/ds/exceptions.py",
+    "moto/ds/models.py",
+    "moto/ds/responses.py",
+    "moto/ds/utils.py",
+    "moto/ds/validations.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed: 1"
+  },
+  {
+   "id": "getmoto__moto.694ce1f4.pr_8466",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "moto/stepfunctions/models.py",
+    "moto/stepfunctions/parser/models.py",
+    "moto/stepfunctions/responses.py"
+   ],
+   "pred_files": [
+    ".devcontainer/.devcontainer/devtools.sh"
+   ],
+   "raw": "FIX: File(s) that must be changed:  .devcontainer/.devcontainer/devtools.sh"
+  },
+  {
+   "id": "gtalarico__pyairtable-381",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "pyairtable/orm/changes.py",
+    "pyairtable/orm/fields.py",
+    "pyairtable/orm/model.py"
+   ],
+   "pred_files": [
+    "models.py"
+   ],
+   "raw": "FIX: File(s) that must be changed:  models.py"
+  },
+  {
+   "id": "gweis__isodate.17cb25eb.combine_module__xrx4rtyu",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "src/isodate/isodates.py",
+    "src/isodate/isoduration.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed: 1"
+  },
+  {
+   "id": "hdmf-dev__hdmf-1258",
+   "tier": "hard",
+   "file_hit": false,
+   "gold_files": [
+    "CHANGELOG.md",
+    "src/hdmf/backends/hdf5/h5tools.py",
+    "src/hdmf/common/__init__.py",
+    "src/hdmf/spec/namespace.py",
+    "src/hdmf/utils.py"
+   ],
+   "pred_files": [
+    ".\\src\\hdmfeventsevents\\data_classes.py"
+   ],
+   "raw": "FIX: File(s) that must be changed:  .\\src\\hdmfeventsevents\\data_classes.py"
+  },
+  {
+   "id": "huggingface__transformers-36497",
+   "tier": "brutal",
+   "file_hit": false,
+   "gold_files": [
+    "src/transformers/data/data_collator.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed:  .diff"
+  },
+  {
+   "id": "hukkin__tomli.443a0c1b.pr_238",
+   "tier": "brutal",
+   "file_hit": false,
+   "gold_files": [
+    "src/tomli/_parser.py"
+   ],
+   "pred_files": [
+    "000b8e7..aeeedc1",
+    "16001d3..00abef3",
+    "INVALID_INVALID.toml.incorrectly",
+    "a/.bumpversion/config.yml",
+    "a/docs/changelog/next-release.rst"
+   ],
+   "raw": "FIX: File(s) that must be changed: INVALID_INVALID.toml.incorrectly-indented-list-item\ntests/doc/conf.py\ndocs/changelog.rst\ndocs/examples/basic_syntaxes.rst.inc\ndocs/internals/rule_names.rst.rstinc\ndocs/reference/syntax/table.rst.src\ndocs/releasenotes/release_notes.rst.template\ndocs/styleguide.rst.tmpl\nsetup.cfg\ntox.ini\n\n\ndiff --git a/src/tomlibase/_base.py b/src/tombase/_utils.py\nnew file mode 100644\nindex 000b8e7..aeeedc1\n--- /dev/null\n+++ b/src/toml/base/_base_py\n@@ -0,0 +1,1 @@\n+\"\"\"Base classes for Tomllib implementations\"\"\"\n\\ No newline at end of file\ndiff --github-pr-file diff--git a/.bumpversion/config.yml b/.bumped/version.yml\ndeleted file mode\n16001d3..00abef3\ndiff '--git a/docs/changelog/next-release.rst b/docs/changelogs/next-releases.rst'\nindex cffde34..ebdbaa1 16m\n--- a/docs/changes/next-changes.rst.bak\n+++ a/docs/change-log/next-change-rst\n@@ 11,6 @@ This release fixes bugs and improves existing features.\n :Release Notes:`__release-notes__\n :Changelog:`__changelog__\n :Previous Release:`__previous_release__\n+\n+:Bug Fixes:`"
+  },
+  {
+   "id": "hypothesisworks__hypothesis-3537",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "hypothesis-python/RELEASE.rst",
+    "hypothesis-python/docs/reproducing.rst",
+    "hypothesis-python/src/hypothesis/core.py"
+   ],
+   "pred_files": [
+    ".github/issue_template.md"
+   ],
+   "raw": "FIX: File(s) that must be changed:  .github/issue_template.md"
+  },
+  {
+   "id": "ipython__traitlets-274",
+   "tier": "brutal",
+   "file_hit": false,
+   "gold_files": [
+    "traitlets/traitlets.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed: 1"
+  },
+  {
+   "id": "iterative__dvc.1d6ea681.pr_8241",
+   "tier": "brutal",
+   "file_hit": false,
+   "gold_files": [
+    "dvc/fs/dvc.py"
+   ],
+   "pred_files": [
+    "diff.patch"
+   ],
+   "raw": "FIX: File(s) that must be changed: 1\ndiff.patch"
+  },
+  {
+   "id": "iterative__dvc.1d6ea681.pr_9712",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "dvc/commands/repro.py",
+    "dvc/exceptions.py",
+    "dvc/repo/reproduce.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed: 1\n \ndiff --path-delimiter='/' --git diff -- no-color\n diff --color=no-extglob,nocolor,no-whitesapce,no-renamed,no-index,delta-cache \\\n 'HEAD' '--'\ndiff -- path-delimiter='/':delta-cache \\ delta-cache\ndiff"
+  },
+  {
+   "id": "jaraco__inflect.c079a96a.lm_rewrite__7suls72o",
+   "tier": "brutal",
+   "file_hit": false,
+   "gold_files": [
+    "inflect/__init__.py"
+   ],
+   "pred_files": [
+    "/tmp/tmpjyqxhzz/.coveragerc",
+    "1.0M"
+   ],
+   "raw": "FIX: File(s) that must be changed:  diff --git i/flect/current/b/infect/current\n-rwxr-xr-x /tmp/tmpjyqgkzvz/inflet/current\n-bijective\n--rw-r--r-- /tmp/tmpjyqxhzz/.coveragerc 0 bytes\nbijectivity\n--rwxr-sr-x 1 root root 13K Oct 11 15 : 12 .editorconfig\nbijective\n--drwxrwsr-x   2 root root   4096 Nov  1 08 : 21 .github/\nbijectiveity\n--lrwxrwxrw-. 1 jenkins jenkins 14B Nov 16 17 : 31 .gitignore ->\nbijectiveness\n--xr-xr-s--T 1 www-data www-data 1.0M Dec 18 19 : 51 .pre-commit-config-yaml\nbijsiness\n--crw-rw---- 1 postgres postgres 1 , 1 Jan 1 Feb 1 bijectively\n--brw-r----- 1 apache httpd 1,0G Mar 1 Apr 1 bisecting\n--srwxrwt 1 rsyslog rsyslogger 0 May 1 May 2 bisects\n--mrwxr-t 1 mailnull null 0 Jun 1 Jul 1 Bisected\n--wrwxrxt 1 nobody nolimit "
+  },
+  {
+   "id": "jawah__charset_normalizer.1fdd6463.combine_file__p0hwiy5o",
+   "tier": "brutal",
+   "file_hit": false,
+   "gold_files": [
+    "charset_normalizer/api.py"
+   ],
+   "pred_files": [
+    ".github/FUNDIN.gmL"
+   ],
+   "raw": "FIX: File(s) that must be changed:  .github/FUNDIN.gmL"
+  },
+  {
+   "id": "jawah__charset_normalizer.1fdd6463.lm_rewrite__hyje234i",
+   "tier": "brutal",
+   "file_hit": false,
+   "gold_files": [
+    "charset_normalizer/cli/__main__.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed:  .\n"
+  },
+  {
+   "id": "jlowin__fastmcp-448",
+   "tier": "hard",
+   "file_hit": false,
+   "gold_files": [
+    "src/fastmcp/prompts/prompt.py",
+    "src/fastmcp/resources/template.py",
+    "src/fastmcp/tools/tool.py",
+    "src/fastmcp/utilities/json_schema.py",
+    "src/fastmcp/utilities/openapi.py"
+   ],
+   "pred_files": [
+    ".githack/.github/issue-report-template.md",
+    ".github/ISSUES_TEMPLATE/issue_report.md",
+    ".github/issuereporttemplate.md",
+    "diff.patch"
+   ],
+   "raw": "FIX: File(s) that must be changed:  .github/ISSUES_TEMPLATE/issue_report.md\n \n```diff\ndiff -- split-file=.github/issuereporttemplate.md\ndiff.patch\ndiff--split-file=.githack/.github/issue-report-template.md\n"
+  },
+  {
+   "id": "jsonpickle__jsonpickle-387",
+   "tier": "hard",
+   "file_hit": false,
+   "gold_files": [
+    "CHANGES.rst",
+    "jsonpickle/compat.py",
+    "jsonpickle/pickler.py",
+    "jsonpickle/unpickler.py",
+    "jsonpickle/util.py"
+   ],
+   "pred_files": [
+    "docs/api.rsp"
+   ],
+   "raw": "FIX: File(s) that must be changed:  docs/api.rsp"
+  },
+  {
+   "id": "keleshev__schema.24a30457.func_basic__okz1rffl",
+   "tier": "brutal",
+   "file_hit": false,
+   "gold_files": [
+    "schema/__init__.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed: 1"
+  },
+  {
+   "id": "keleshev__schema.24a30457.lm_rewrite__etp8tma2",
+   "tier": "brutal",
+   "file_hit": false,
+   "gold_files": [
+    "schema/__init__.py"
+   ],
+   "pred_files": [
+    "cfc5c60..ebdbaa1",
+    "glib.h",
+    "raptor/ciphers.h",
+    "raptor/crypto.h",
+    "raptor/raptor.c"
+   ],
+   "raw": "FIX: File(s) that must be changed:  diff --git raptor/raptor.c trunk/raptor/cipher.h\nindex cfc5c60..ebdbaa1 110737\n--- raptor/ciphers.h\n+++ raptor/crypto.h\n@@@ -1,1 @@\n+#include <glib.h>\n+\n+typedef struct RaptorCipher RaptorCiphers;\n+struct RaptorCrypter {\n+\tRaptorCiphertext *crypt();\n+};\n+\n+RaptorCIPHER(raptor_cipher_new);\n+void (*raptor_ciphers_free)(RaptorCipher *);\n+int (*raper_ciphers_encrypt)(const void *, const char *, int, unsigned long *,\n+\t\tconst RaptorCryptoParams *);\n+char *(*raper_crypto_params_to_string)(const RaptorEncryptionParameters *);\n+GHashTable *(*rater_crypto_parameters_get_hash_table)(void);\n+RaptrCiphertext *(*rapter_ciphers_decrypt)(const RaptrCiphertexthash_t,\n+\t\tvoid *, size_t, unsigned char *, const RaptorEncryptionsparameters *);\n+RaptorCiphertext *(**raptor_encryption_parameters_to_raptor_ciphertext)(\n+\t\tGHashTable *, GHashTable *, gpointer );\n+Raprtpacket *(*raptor_packet_from_bytes)(unsigned char *, size_ullong);\n+size_t (**raptor_packets_count_in_buffer)(const unsigned char*, size_ ullong);\n+raptorPacket *(*(**raptor_parsers)[]);\n+RaporPacketsCountInBuffer (*)(const unsigned_char* buffer,size_u llong length);\n+static inline gboolean r"
+  },
+  {
+   "id": "kurtmckee__feedparser.cad965a3.lm_rewrite__1ep44eeq",
+   "tier": "brutal",
+   "file_hit": false,
+   "gold_files": [
+    "feedparser/encodings.py"
+   ],
+   "pred_files": [
+    "CHANGELOG.rsp",
+    "CONTRIBUTORS.rsp",
+    "a/.editorconfig",
+    "a/.pre-commit-config.yml",
+    "b/.editorcon"
+   ],
+   "raw": "FIX: File(s) that must be changed:  diff --git rfc6266/rfc6238.rfc6241.diff rfc3076/rfc3089.rfc3093.diff\nnew file mode 12o\nindex 000@00a\nBinary file rfc2364/rfc2373.diff has changed\ndiff -- git rm .github/dependabl\ndeleted file mode .github/depen\ndiff--git a/.editorconfig b/.editorcon\ndeleted symlinked file\ndiff a/.pre-commit-config.yml\ndeleted symlinks\ndiff-a/.readthedocs-yaml\ndeleted link\ndiff-changelog d/CHANGELISTE\ndiff CHANGELOG.rsp\ndiff CONTRIBUTORS.rsp"
+  },
+  {
+   "id": "labgrid-project__labgrid-1558",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "labgrid/driver/sshdriver.py",
+    "man/labgrid-device-config.5",
+    "man/labgrid-device-config.rst"
+   ],
+   "pred_files": [
+    "labgrid/drivers/ssh_driver.py"
+   ],
+   "raw": "FIX: File(s) that must be changed:  labgrid/drivers/ssh_driver.py"
+  },
+  {
+   "id": "laspy__laspy-342",
+   "tier": "hard",
+   "file_hit": false,
+   "gold_files": [
+    "laspy/header.py",
+    "laspy/point/dims.py",
+    "laspy/point/format.py",
+    "laspy/vlrs/known.py"
+   ],
+   "pred_files": [
+    "header.py"
+   ],
+   "raw": "FIX: File(s) that must be changed:  header.py"
+  },
+  {
+   "id": "maas__python-libmaas-227",
+   "tier": "hard",
+   "file_hit": false,
+   "gold_files": [
+    "maas/client/viscera/block_devices.py",
+    "maas/client/viscera/interfaces.py",
+    "maas/client/viscera/machines.py",
+    "maas/client/viscera/partitions.py",
+    "maas/client/viscera/vlans.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed:  .diff"
+  },
+  {
+   "id": "marketsquare__robotframework-robocop-1301",
+   "tier": "hard",
+   "file_hit": false,
+   "gold_files": [
+    "docs/releasenotes/6.0.0a1.rst",
+    "src/robocop/cli.py",
+    "src/robocop/config.py",
+    "src/robocop/linter/rules/__init__.py",
+    "src/robocop/linter/runner.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed:  .changes"
+  },
+  {
+   "id": "meltano__sdk-1036",
+   "tier": "hard",
+   "file_hit": false,
+   "gold_files": [
+    "singer_sdk/sinks/core.py",
+    "singer_sdk/sinks/sql.py",
+    "singer_sdk/streams/sql.py",
+    "singer_sdk/target_base.py"
+   ],
+   "pred_files": [
+    ".github/ISSUES_TEMPLATE/issue_config.yml"
+   ],
+   "raw": "FIX: File(s) that must be changed:  .github/ISSUES_TEMPLATE/issue_config.yml"
+  },
+  {
+   "id": "moggers87__salmon-127",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "salmon/commands.py",
+    "salmon/utils.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed: .\n\n\ndiff -- GIT diff --ignore-space-change --ignore-all-space --ignore-whitespace --ignore-misc-ordering --ignore-file-mode --ignore-path-modification --ignore-statistics --ignore-symlink-type --ignore-executable-bit --ignore-user-id --ignore-group-id -- ignore-permissions --ignore-times --ignore-content --ignore-subtree --ignore-unmatch --ignore-non-empty --ignore-auto-rmdir --ignore-patch-format --ignore-filename-regex '.*' '--ignore-file-name-regexp .*'\n--GIT"
+  },
+  {
+   "id": "mozilla__bleach.73871d76.combine_file__07dxieq0",
+   "tier": "brutal",
+   "file_hit": false,
+   "gold_files": [
+    "bleach/_vendor/html5lib/_tokenizer.py"
+   ],
+   "pred_files": [
+    ".github/\\_issues/issue\\-template.md",
+    ".github/pullrequesttemplate/issue\\_template.md",
+    "Mbleach\\/chunked_entities\\.json",
+    "Mbleached\\/chinking\\/entities.json",
+    "_diff_file_path_.diff"
+   ],
+   "raw": "FIX: File(s) that must be changed: 1\ndiff options: show lines different in 2 versions\ndiffstat: Mbleach\\_vendor/html\\+lib\\-._tokenizer\\.py\ndiffpatch: patch -p0 < _diff_file_path_.diff\ndiffdiffstat:\nMbleach\\/chunked_entities\\.json\nMbleached\\/chinking\\/entities.json\nMdiff -- git diff -- GIT-diffoptions \"-U 2\" -- color=auto \\-\\- no-extglob \\-\\> --GIT-follow-sylinks \\-\\-> relative-to=\\.\\_\\_GH\\_COMMIT\\_HASH__ \\-\\>\\~ .github/\\_issues/issue\\-template.md \\-\\>-G .github/pullrequesttemplate/issue\\_template.md\nM\\+\\-\\>\nM\\-\\-\\>\n\\-\\- Git diff options\n\\-\\-\n\\-\\--color: auto\n\\+\\--color:auto\n\\+-U 3\n\\++U 4\n\\+L 12\n\\~-L 2\nM\n\\"
+  },
+  {
+   "id": "mpmath__mpmath-925",
+   "tier": "brutal",
+   "file_hit": false,
+   "gold_files": [
+    "mpmath/libmp/libmpf.py"
+   ],
+   "pred_files": [
+    "libmp/libmf.py"
+   ],
+   "raw": "FIX: File(s) that must be changed:  libmp/libmf.py"
+  },
+  {
+   "id": "natcap__invest-1382",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "HISTORY.rst",
+    "src/natcap/invest/hra.py",
+    "src/natcap/invest/urban_nature_access.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed:  src/natscap/inves"
+  },
+  {
+   "id": "neogeny__tatsu-104",
+   "tier": "hard",
+   "file_hit": false,
+   "gold_files": [
+    "examples/g2e/python.ebnf",
+    "grammar/tatsu.ebnf",
+    "tatsu/bootstrap.py",
+    "tatsu/parser_semantics.py",
+    "tatsu/util.py"
+   ],
+   "pred_files": [
+    "1107377..1016151",
+    "a/rich-makemarkdown.py",
+    "b/rich-md/markdown.html.py",
+    "cfc6fae..ebdbaa9",
+    "rich-markup/markdown.py"
+   ],
+   "raw": "FIX: File(s) that must be changed:  diff --git r/rich-markup/md rich-markup/markdown.py\nindex cfc6fae..ebdbaa9 1107377..1016151 1o-rw-r--r--\n--- a/rich-makemarkdown.py\t(r/o)\n+++ b/rich-md/markdown.html.py\n@@package = 'rich.markdown'\n \n \n def markdown(html=None, **kwargs): # pragma: no cover\n \n-\n class MarkdownConverter(object):\n     \"\"\"Converts HTML into an object tree.\"\"\"\n"
+  },
+  {
+   "id": "neurodatawithoutborders__pynwb-637",
+   "tier": "hard",
+   "file_hit": false,
+   "gold_files": [
+    "docs/gallery/general/extensions.py",
+    "src/pynwb/core.py",
+    "src/pynwb/data/nwb.base.yaml",
+    "src/pynwb/epoch.py",
+    "src/pynwb/file.py"
+   ],
+   "pred_files": [
+    "pynwb/electrophyiology/electrogenic_current.py"
+   ],
+   "raw": "FIX: File(s) that must be changed:  pynwb/electrophyiology/electrogenic_current.py"
+  },
+  {
+   "id": "oauthlib__oauthlib.1fd52536.combine_file__txqx39lf",
+   "tier": "brutal",
+   "file_hit": false,
+   "gold_files": [
+    "oauthlib/oauth2/rfc6749/grant_types/authorization_code.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed:  .\n"
+  },
+  {
+   "id": "oauthlib__oauthlib.1fd52536.combine_module__dzzyqw84",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "oauthlib/oauth1/rfc5849/endpoints/authorization.py",
+    "oauthlib/oauth1/rfc5849/endpoints/base.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed:  ."
+  },
+  {
+   "id": "openmdao__openmdao-3187",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    ".github/workflows/openmdao_audit.yml",
+    "openmdao/drivers/scipy_optimizer.py"
+   ],
+   "pred_files": [
+    "Coveralls.com",
+    "a/.coveragerc",
+    "b/.coveragedir/.coveraterc",
+    "cfc6eb6..0"
+   ],
+   "raw": "FIX: File(s) that must be changed:  diff --git\ndiff --path-delimiter='-->' --git --binary a/.coveragerc b/.coveragedir/.coveraterc\ndeleted file mode -rw-r--r--\nindex cfc6eb6..0\ndiff '--->> git' --patch --color-patch-badline --stat --show-upstream-remote-to origin/master -- show-stat-only=.coveragercb\ndiff \"--->>> binary\" --buffer --end-of-buffer\ndiff '-r 47edee2ba8bf -r dbeccac2366b coveragerc'\n--- a/coveragercdiff '--->>> buffer'\ndiff '-->>>>>> binary' --buffer\ndiff '+r 555811133344 > r 466655664645 > r eecddccb > r ffffffeefdfdfd > r dfcfbcfb > r dbdbbdbbdabdadd > r abaa999a > r a998887776677 >>>\n+r 565611010202 > r ee00bb00 >>>\n+\n+.coveragercecho =\n+.coveragedirs =\n+.coverage_pathspec =\n+.exclude_dirs =\n+.include_dirs =\n+\n+.echo =\n+.files =\n+.paths =\n+.skip_files =\n+.sources =\n+.test_paths =\n+\n+#\n+# This section contains configuration options specific to coverage reports generated\n+# by Coveralls.com."
+  },
+  {
+   "id": "openmdao__openmdao-3259",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "openmdao/core/component.py",
+    "openmdao/core/system.py",
+    "openmdao/utils/code_utils.py"
+   ],
+   "pred_files": [
+    "src/openmdoaecore/component.p"
+   ],
+   "raw": "FIX: File(s) that must be changed:  src/openmdoaecore/component.p"
+  },
+  {
+   "id": "pallets__click-2271",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "CHANGES.rst",
+    "src/click/core.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed:  ."
+  },
+  {
+   "id": "pandas-dev__pandas-56484",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "pandas/_libs/lib.pyx",
+    "pandas/core/construction.py"
+   ],
+   "pred_files": [
+    "array.py"
+   ],
+   "raw": "FIX: File(s) that must be changed: 1\ndiff --\ndiff --cacheinfo new,diff-only array.py"
+  },
+  {
+   "id": "pandas-dev__pandas-56523",
+   "tier": "hard",
+   "file_hit": false,
+   "gold_files": [
+    "asv_bench/benchmarks/join_merge.py",
+    "doc/source/whatsnew/v2.2.0.rst",
+    "pandas/core/groupby/generic.py",
+    "pandas/core/indexes/base.py",
+    "pandas/core/reshape/merge.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed:  .gitignore"
+  },
+  {
+   "id": "pandas-dev__pandas-61154",
+   "tier": "hard",
+   "file_hit": false,
+   "gold_files": [
+    "ci/meta.yaml",
+    "doc/source/whatsnew/v3.0.0.rst",
+    "pandas/_libs/algos.pyx",
+    "web/pandas/config.yml",
+    "web/pandas/static/img/partners/quansight_labs.svg"
+   ],
+   "pred_files": [
+    "doc/api/generated_api.rst"
+   ],
+   "raw": "FIX: File(s) that must be changed:  doc/api/generated_api.rst"
+  },
+  {
+   "id": "pandas-dev__pandas-61288",
+   "tier": "hard",
+   "file_hit": false,
+   "gold_files": [
+    "doc/source/whatsnew/v3.0.0.rst",
+    "kernels/min_max_.py",
+    "pandas/_libs/window/aggregations.pyx",
+    "pandas/core/_numba/kernels/min_max_.py"
+   ],
+   "pred_files": [
+    "doc/source/change_log/fix/rus_ES_1335_russian_fix_bug.incorrect_results_when_using_a_custom_indexer_for_the_rolling_window_for_max_and_min.rst",
+    "doc/source/changelogs/fix/ES_1235_fix_bug_in_moving_maximum_and_minimum_calculation.rst"
+   ],
+   "raw": "FIX: File(s) that must be changed:  diff --git --both-files-side-by-side doc/source/changelogs/fix/ES_1235_fix_bug_in_moving_maximum_and_minimum_calculation.rst doc/source/change_log/fix/rus_ES_1335_russian_fix_bug.incorrect_results_when_using_a_custom_indexer_for_the_rolling_window_for_max_and_min.rst"
+  },
+  {
+   "id": "pandas-dev__pandas-61577",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "doc/source/whatsnew/v3.0.0.rst",
+    "pandas/tseries/holiday.py",
+    "web/pandas_web.py"
+   ],
+   "pred_files": [
+    ".github/ISSUES_TEMPLATE/missing_docstring_template.md"
+   ],
+   "raw": "FIX: File(s) that must be changed:  .github/ISSUES_TEMPLATE/missing_docstring_template.md"
+  },
+  {
+   "id": "paramiko__paramiko.23f92003.lm_rewrite__ns4pg1pl",
+   "tier": "brutal",
+   "file_hit": false,
+   "gold_files": [
+    "paramiko/packet.py"
+   ],
+   "pred_files": [
+    "b/src/paramioco/core/modelsystem_states.py",
+    "ecf56ba..ebce3be"
+   ],
+   "raw": "FIX: File(s) that must be changed:  .\ndiff -- git diff --no-color\ndiff -- GitDiffIndex --no-name --cached --\ndiff --GitDiffStat-- no-file-added,no-file-deleted,\ndiff --GITDIFFSTAT--\ndiff -- GITDIFFSTAT --color=auto\ndiffstat:: color=colorize::\ndiff -- color=colorized\ndiff -uNpZ --cc --strip-trailing-cr ../origin/master/paramicore/model/system_stati..\ndiff -- index ecf56ba..ebce3be 1ffc\n--- /dev/null\n+++ b/src/paramioco/core/modelsystem_states.py\n@@ -0,0 +1 @@"
+  },
+  {
+   "id": "pennylaneai__pennylane-1371",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    ".github/CHANGELOG.md",
+    "pennylane/qnode.py",
+    "pennylane/tape/jacobian_tape.py"
+   ],
+   "pred_files": [
+    "a/.gh",
+    "a/.github/RELEASE.rst",
+    "b/.github/release_notes/RELEASE-r1.0.2.rst",
+    "ecfbcbf..eabefbe"
+   ],
+   "raw": "FIX: File(s) that must be changed:  diff --git a/.github/RELEASE.rst b/.github/release_notes/RELEASE-r1.0.2.rst\nindex ecfbcbf..eabefbe 100644\n--- a/.gh"
+  },
+  {
+   "id": "pennylaneai__pennylane-1946",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "doc/releases/changelog-dev.md",
+    "pennylane/templates/layers/cv_neural_net.py",
+    "pennylane/templates/subroutines/interferometer.py"
+   ],
+   "pred_files": [
+    "templates/layers/interferometer.py"
+   ],
+   "raw": "FIX: File(s) that must be changed:  templates/layers/interferometer.py"
+  },
+  {
+   "id": "pennylaneai__pennylane-5781",
+   "tier": "hard",
+   "file_hit": false,
+   "gold_files": [
+    "doc/releases/changelog-dev.md",
+    "pennylane/devices/default_qubit.py",
+    "pennylane/resource/specs.py",
+    "pennylane/workflow/construct_batch.py"
+   ],
+   "pred_files": [
+    "b/src/layers/quimb_layers.py",
+    "src/layers/qiskit_layer.py"
+   ],
+   "raw": "FIX: File(s) that must be changed:  diff --git src/layers/qiskit_layer.py b/src/layers/quimb_layers.py"
+  },
+  {
+   "id": "pennylaneai__pennylane-6049",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "doc/releases/changelog-dev.md",
+    "pennylane/pauli/dla/center.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed:  ."
+  },
+  {
+   "id": "pvlib__pvlib-python-2292",
+   "tier": "hard",
+   "file_hit": false,
+   "gold_files": [
+    "docs/sphinx/source/reference/modelchain.rst",
+    "docs/sphinx/source/whatsnew/v0.11.3.rst",
+    "pvlib/modelchain.py",
+    "pvlib/snow.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed:  .coveragerc"
+  },
+  {
+   "id": "pyasn1__pyasn1.0f07d724.func_pm_class_rm_funcs__heyq9h5e",
+   "tier": "brutal",
+   "file_hit": false,
+   "gold_files": [
+    "pyasn1/codec/ber/decoder.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed:  .diff"
+  },
+  {
+   "id": "pybamm-team__pybamm-4020",
+   "tier": "hard",
+   "file_hit": false,
+   "gold_files": [
+    "CHANGELOG.md",
+    "pybamm/batch_study.py",
+    "pybamm/discretisations/discretisation.py",
+    "pybamm/simulation.py"
+   ],
+   "pred_files": [
+    ".claude/templates/claudedeploymentcl.template"
+   ],
+   "raw": "FIX: File(s) that must be changed:  .claude/templates/claudedeploymentcl.template\n \n"
+  },
+  {
+   "id": "pyca__cryptography-12342",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "CHANGELOG.rst",
+    "docs/hazmat/primitives/asymmetric/serialization.rst",
+    "src/cryptography/hazmat/primitives/serialization/ssh.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed:  ."
+  },
+  {
+   "id": "pycqa__docformatter-115",
+   "tier": "hard",
+   "file_hit": false,
+   "gold_files": [
+    ".github/workflows/ci.yml",
+    "docformatter.py",
+    "docs/source/configuration.rst",
+    "docs/source/requirements.rst",
+    "pyproject.toml"
+   ],
+   "pred_files": [
+    "src/docformatter/utils.py"
+   ],
+   "raw": "FIX: File(s) that must be changed:  src/docformatter/utils.py"
+  },
+  {
+   "id": "pycqa__docformatter-93",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "README.rst",
+    "docformatter.py",
+    "pyproject.toml"
+   ],
+   "pred_files": [
+    "src/docformatter/configure.py"
+   ],
+   "raw": "FIX: File(s) that must be changed:  src/docformatter/configure.py"
+  },
+  {
+   "id": "pydantic__pydantic-5398",
+   "tier": "hard",
+   "file_hit": false,
+   "gold_files": [
+    "pydantic/_internal/_decorators.py",
+    "pydantic/decorator.py",
+    "pydantic/decorators.py",
+    "pydantic/main.py",
+    "pydantic/mypy.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed: 1"
+  },
+  {
+   "id": "pydantic__pydantic.acb0f10f.combine_module__f1zt27ya",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "pydantic/_internal/_discriminated_union.py",
+    "pydantic/_internal/_validators.py"
+   ],
+   "pred_files": [
+    ".github/ISSUES_TEMPLATE/issue_template_v1.md"
+   ],
+   "raw": "FIX: File(s) that must be changed:  .github/ISSUES_TEMPLATE/issue_template_v1.md"
+  },
+  {
+   "id": "pydantic__pydantic.acb0f10f.pr_10506",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "pydantic/_internal/_known_annotated_metadata.py",
+    "pydantic/_internal/_validators.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed:  .github/ISSUEREMOTE"
+  },
+  {
+   "id": "pydantic__pydantic.acb0f10f.pr_5624",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "pydantic/_internal/_dataclasses.py",
+    "pydantic/dataclasses.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed: 1"
+  },
+  {
+   "id": "pydantic__pydantic.acb0f10f.pr_8285",
+   "tier": "brutal",
+   "file_hit": false,
+   "gold_files": [
+    "pydantic/functional_validators.py"
+   ],
+   "pred_files": [
+    ".github/ISSUES_TEMPLATE/issue_v1.md",
+    "//jakevdep.blog"
+   ],
+   "raw": "FIX: File(s) that must be changed:  .github/ISSUES_TEMPLATE/issue_v1.md\n \n---\n title: Fix Issue With Reusing Root Validator In Mypy Error\n author: jakevdp\n date: 2024-11-13T15:11+010\n url: https://jakevdep.blog/posts/fix-issue-with-reusing-root-validator-in-mypy-error/\n tags:\n   - Python\n   - PEP695\n   -\n"
+  },
+  {
+   "id": "pydap__pydap-495",
+   "tier": "brutal",
+   "file_hit": false,
+   "gold_files": [
+    "src/pydap/client.py"
+   ],
+   "pred_files": [
+    "src/pydap/api.py"
+   ],
+   "raw": "FIX: File(s) that must be changed:  src/pydap/api.py"
+  },
+  {
+   "id": "pygments__pygments.27649ebb.combine_file__27iktd6j",
+   "tier": "brutal",
+   "file_hit": false,
+   "gold_files": [
+    "pygments/cmdline.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed:  diff --git --patch-format-binary a/pygmaen/cnif c/dyment\n \ndiff --old-path-delimiter=\ndiff --new-path-delimeter=\n"
+  },
+  {
+   "id": "pygments__pygments.27649ebb.combine_file__ptye3v2e",
+   "tier": "brutal",
+   "file_hit": false,
+   "gold_files": [
+    "pygments/cmdline.py"
+   ],
+   "pred_files": [
+    "doc/CHANGELOG.rst",
+    "doc/changes.rst"
+   ],
+   "raw": "FIX: File(s) that must be changed:  diff --git --both-files-side-by-side doc/changes.rst doc/CHANGELOG.rst"
+  },
+  {
+   "id": "pygments__pygments.27649ebb.lm_rewrite__k8ap6agg",
+   "tier": "brutal",
+   "file_hit": false,
+   "gold_files": [
+    "pygments/lexers/data.py"
+   ],
+   "pred_files": [
+    "..\\r\\rpmbuid/RPM\\Sources/pygments\\-2\\.11\\.1.tar.gz",
+    "r/rpmbuild/RPMS/x86_64/pygments-2.11.1-1.x86\\_64.rpm",
+    "sha512.md5sum"
+   ],
+   "raw": "FIX: File(s) that must be changed:  diff --git r/rpmbuild/RPMS/x86_64/pygments-2.11.1-1.x86\\_64.rpm ..\\r\\rpmbuid/RPM\\Sources/pygments\\-2\\.11\\.1.tar.gz sha512.md5sum:\\nsha51"
+  },
+  {
+   "id": "pygments__pygments.27649ebb.pr_2430",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "pygments/lexers/_mapping.py",
+    "pygments/lexers/verifpal.py"
+   ],
+   "pred_files": [
+    "doc/lexicon.md"
+   ],
+   "raw": "FIX: File(s) that must be changed:  doc/lexicon.md"
+  },
+  {
+   "id": "pyjanitor-devs__pyjanitor-1112",
+   "tier": "hard",
+   "file_hit": false,
+   "gold_files": [
+    ".pre-commit-config.yaml",
+    "CHANGELOG.md",
+    "janitor/functions/min_max_scale.py",
+    "janitor/functions/select_columns.py",
+    "janitor/functions/utils.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed: .\n\n\ndiff --GIT_DIFF_FILES_CHANGED\ndiff"
+  },
+  {
+   "id": "pyjanitor-devs__pyjanitor-833",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "CHANGELOG.md",
+    "janitor/functions.py",
+    "janitor/utils.py"
+   ],
+   "pred_files": [
+    "functions.py"
+   ],
+   "raw": "FIX: File(s) that must be changed:  functions.py"
+  },
+  {
+   "id": "pyomo__pyomo-2048",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "pyomo/core/base/indexed_component.py",
+    "pyomo/core/base/param.py",
+    "pyomo/core/base/set.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed:  .diff"
+  },
+  {
+   "id": "pyomo__pyomo-2685",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "pyomo/common/collections/bunch.py",
+    "pyomo/scripting/util.py"
+   ],
+   "pred_files": [
+    "doc/OnlineDocssitecustomize.tpl"
+   ],
+   "raw": "FIX: File(s) that must be changed:  doc/OnlineDocssitecustomize.tpl"
+  },
+  {
+   "id": "pypa__pip-12078",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "news/12042.bugfix.rst",
+    "src/pip/_internal/models/link.py"
+   ],
+   "pred_files": [
+    ".\\src\\pip\\_internal\\models\\base_link.py"
+   ],
+   "raw": "FIX: File(s) that must be changed:  .\\src\\pip\\_internal\\models\\base_link.py"
+  },
+  {
+   "id": "pypa__setuptools-1576",
+   "tier": "hard",
+   "file_hit": false,
+   "gold_files": [
+    "changelog.d/1576.change.rst",
+    "setuptools/command/upload.py",
+    "setuptools/dist.py",
+    "setuptools/monkey.py"
+   ],
+   "pred_files": [
+    "bootstrap.egginfo"
+   ],
+   "raw": "FIX: File(s) that must be changed:  bootstrap.egginfo/PKG-INF"
+  },
+  {
+   "id": "python-babel__babel-338",
+   "tier": "hard",
+   "file_hit": false,
+   "gold_files": [
+    "babel/dates.py",
+    "babel/messages/extract.py",
+    "babel/messages/frontend.py",
+    "babel/messages/pofile.py"
+   ],
+   "pred_files": [
+    ".github/workflows/sanity-check.yml"
+   ],
+   "raw": "FIX: File(s) that must be changed:  .github/workflows/sanity-check.yml"
+  },
+  {
+   "id": "python-cmd2__cmd2-831",
+   "tier": "hard",
+   "file_hit": false,
+   "gold_files": [
+    "CHANGELOG.md",
+    "cmd2/cmd2.py",
+    "cmd2/parsing.py",
+    "cmd2/utils.py",
+    "docs/api/utility_functions.rst"
+   ],
+   "pred_files": [
+    "/dev/shm/tmp/revisions/af3bc81/src/utils.txt",
+    "a/src/utils.py",
+    "cmd2.colors.colorize",
+    "cmd2.utils",
+    "dcfbfbb..ebdbaa1"
+   ],
+   "raw": "FIX: File(s) that must be changed:  utils.py\n \ndiff -- git diff --no-ext-diffs -- src/utils.py --git\nindex dcfbfbb..ebdbaa1 1103\n--- a/src/utils.py\t--git\n+++ /dev/shm/tmp/revisions/af3bc81/src/utils.txt\t--text--\n@@ -1,6 +1 @@\n This module provides utility functions common across many parts of cmd2.\n \n-The following methods have been moved here from cmd2.utils:\n-\n-    :func:`colorize`\n-        Colorizes strings according to given colors.\n-\n The following methods remain in cmd2:\n \n     :func:`~cmd2.colors.colorize`\n"
+  },
+  {
+   "id": "python__mypy-12762",
+   "tier": "hard",
+   "file_hit": false,
+   "gold_files": [
+    "mypy/plugin.py",
+    "mypy/plugins/dataclasses.py",
+    "mypy/plugins/default.py",
+    "mypy/semanal.py",
+    "mypy/semanal_main.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed:  ."
+  },
+  {
+   "id": "python__mypy-9903",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "mypy/stubdoc.py",
+    "mypy/stubgenc.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed: 1"
+  },
+  {
+   "id": "pyupio__safety.7654596b.combine_module__0qhztgwh",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "safety/scan/decorators.py",
+    "safety/scan/util.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed: 1"
+  },
+  {
+   "id": "pyupio__safety.7654596b.lm_rewrite__bt6jmk4a",
+   "tier": "brutal",
+   "file_hit": false,
+   "gold_files": [
+    "safety/util.py"
+   ],
+   "pred_files": [
+    "src/safety/forms.py"
+   ],
+   "raw": "FIX: File(s) that must be changed:  diff --git src/safety/forms.py b/src/safety/\nnew file mode 120004\nindex 00"
+  },
+  {
+   "id": "pyutils__line_profiler.a646bf0f.pr_221",
+   "tier": "brutal",
+   "file_hit": false,
+   "gold_files": [
+    "line_profiler/line_profiler.py"
+   ],
+   "pred_files": [
+    "//github.com",
+    "//github.comm",
+    "//gitlab.jonathan.gilbert.uk",
+    "//www.bugif.yor/show_bugg.cgi",
+    "//www.bugify.org/show_bug.cgi"
+   ],
+   "raw": "FIX: File(s) that must be changed:  .\ndiff -- Git-rev: v1.0.0; https://github.com/jonathangilbert/line-profiler/pull/10 ; http://www.bugify.org/show_bug.cgi?id=10\ndiff -- GIT-rev:v1.1.2;https://github.comm/jonathongilber/linprofiyer/pullr/11;http://www.bugif.yor/show_bugg.cgi/id=11\ndiff --\nGIT-rev : v1.x.0;\nhttps://gitlab.jonathan.gilbert.uk/line-profier/pull-request/12 ;\nhttp://wwwbugfy.orshow_bug.cgi/id/13\ndiff--\nGIT-revi:v1.x.x;\nhttps:/gitlabj.onatjonahgilbe/rine_profilpry/pruick_14;\nhtt/www.bugifiyrshow_bug_cgi/id/"
+  },
+  {
+   "id": "researchobject__ro-crate-py-75",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "rocrate/cli.py",
+    "rocrate/model/file.py",
+    "rocrate/rocrate.py"
+   ],
+   "pred_files": [
+    "model/file.py"
+   ],
+   "raw": "FIX: File(s) that must be changed:  model/file.py"
+  },
+  {
+   "id": "rpi-distro__python-gpiozero-256",
+   "tier": "hard",
+   "file_hit": false,
+   "gold_files": [
+    "docs/api_boards.rst",
+    "docs/api_pins.rst",
+    "docs/changelog.rst",
+    "gpiozero/boards.py",
+    "gpiozero/output_devices.py"
+   ],
+   "pred_files": [
+    ".github/ISSUES_TEMPLATE/feature.rst"
+   ],
+   "raw": "FIX: File(s) that must be changed:  .github/ISSUES_TEMPLATE/feature.rst"
+  },
+  {
+   "id": "rq__rq-1905",
+   "tier": "hard",
+   "file_hit": false,
+   "gold_files": [
+    "docs/docs/index.md",
+    "rq/decorators.py",
+    "rq/job.py",
+    "rq/queue.py",
+    "rq/utils.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed: 1"
+  },
+  {
+   "id": "rq__rq-1917",
+   "tier": "hard",
+   "file_hit": false,
+   "gold_files": [
+    "rq/decorators.py",
+    "rq/job.py",
+    "rq/queue.py",
+    "rq/worker.py"
+   ],
+   "pred_files": [
+    ".\\src\\rq\\jobs.py"
+   ],
+   "raw": "FIX: File(s) that must be changed:  .\\src\\rq\\jobs.py"
+  },
+  {
+   "id": "salesforce__policy_sentry-212",
+   "tier": "hard",
+   "file_hit": false,
+   "gold_files": [
+    "CHANGELOG.md",
+    "examples/library-usage/writing/write_policy_with_access_levels.py",
+    "policy_sentry/bin/cli.py",
+    "policy_sentry/writing/sid_group.py"
+   ],
+   "pred_files": [
+    ".\\CHANGELOG.md"
+   ],
+   "raw": "FIX: File(s) that must be changed:  .\\CHANGELOG.md"
+  },
+  {
+   "id": "sdv-dev__rdt-992",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "rdt/transformers/datetime.py",
+    "rdt/transformers/utils.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed:  ."
+  },
+  {
+   "id": "seperman__deepdiff.ed252022.lm_rewrite__0y8q1akr",
+   "tier": "brutal",
+   "file_hit": false,
+   "gold_files": [
+    "deepdiff/delta.py"
+   ],
+   "pred_files": [
+    ".diff_docs/rerun_ignored_files.diff"
+   ],
+   "raw": "FIX: File(s) that must be changed:  .diff_docs/rerun_ignored_files.diff"
+  },
+  {
+   "id": "sqlfluff__sqlfluff.50a1c4b6.combine_file__pps5u4ym",
+   "tier": "brutal",
+   "file_hit": false,
+   "gold_files": [
+    "src/sqlfluff/utils/reflow/reindent.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed:  .\\src\\\\sqlfl"
+  },
+  {
+   "id": "sqlfluff__sqlfluff.50a1c4b6.combine_file__rsfc92si",
+   "tier": "brutal",
+   "file_hit": false,
+   "gold_files": [
+    "src/sqlfluff/core/parser/lexer.py"
+   ],
+   "pred_files": [
+    ".diff/almost_unrelated_changes.diff",
+    "00e6eb6..00fa0ba",
+    "almost-unreadable-almost-unrelevan-changes.diff",
+    "almost/unreadable/file/path/to/be/ignored-by-the-bot.patch",
+    "almost_unreadable_diff_almost_unrelevant_changes.diff"
+   ],
+   "raw": "FIX: File(s) that must be changed:  .diff/almost_unrelated_changes.diff\n \ndiff -- git diff --git almost_unreadable_diff_almost_unrelevant_changes.diff almost-unreadable-almost-unrelevan-changes.diff\nnew file mode 120003\nindex 00e6eb6..00fa0ba\n--- /dev/null\n+++ b/almost-ununreadable-almo-studly-cased-file-path-that-must-be-inspected-before-any-answer.almost-unrelevant-changes\n@@ -0,0 +1,1 @@\n+diff --old-format v1 --git --no-index --cached almost/unreadable/file/path/to/be/ignored-by-the-bot.patch\n\\ No newline at end of file\n"
+  },
+  {
+   "id": "sqlfluff__sqlfluff.50a1c4b6.combine_module__rg3cmbnb",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "src/sqlfluff/core/linter/discovery.py",
+    "src/sqlfluff/core/linter/linted_dir.py"
+   ],
+   "pred_files": [
+    "x/tools/vscode/tasks.json"
+   ],
+   "raw": "FIX: File(s) that must be changed: 1\ndiff -- GitIgnore --git x/tools/vscode/tasks.json--new-normalized--\ndiff --GitIgnore"
+  },
+  {
+   "id": "sqlfluff__sqlfluff.50a1c4b6.func_basic__7k654jrw",
+   "tier": "brutal",
+   "file_hit": false,
+   "gold_files": [
+    "src/sqlfluff/core/linter/linter.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed:  .\\src\\\\sqlfl"
+  },
+  {
+   "id": "sqlfluff__sqlfluff.50a1c4b6.func_basic__dcf4n9k6",
+   "tier": "brutal",
+   "file_hit": false,
+   "gold_files": [
+    "src/sqlfluff/core/parser/lexer.py"
+   ],
+   "pred_files": [
+    "1..HEAD",
+    "cfc6aaf..d06ebff",
+    "os.path",
+    "v0.1.0-alpha.1"
+   ],
+   "raw": "FIX: File(s) that must be changed:  .\ndiff -- git diff --no-ext-gui HEAD~1..HEAD\nindex cfc6aaf..d06ebff 110737\n--- /dev/null\n+++ /dev/next/file/path/to/change/\n@@ -0,0 +1,2 @@\n+# Generated by flack v0.1.0-alpha.1\n+\n+import os.path\n \n def get_path():\n     \"\"\"Return absolute path.\"\"\"\n"
+  },
+  {
+   "id": "sqlfluff__sqlfluff.50a1c4b6.func_pm_class_rm_funcs__5umrfdrs",
+   "tier": "brutal",
+   "file_hit": false,
+   "gold_files": [
+    "src/sqlfluff/core/parser/grammar/sequence.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed:  .\n"
+  },
+  {
+   "id": "sqlfluff__sqlfluff.50a1c4b6.func_pm_class_rm_funcs__wn1vx7nn",
+   "tier": "brutal",
+   "file_hit": false,
+   "gold_files": [
+    "src/sqlfluff/core/templaters/jinja.py"
+   ],
+   "pred_files": [
+    ".\\src\\sql_fluff\\core\\templaters\\jinja.py"
+   ],
+   "raw": "FIX: File(s) that must be changed:  .\\src\\sql_fluff\\core\\templaters\\jinja.py"
+  },
+  {
+   "id": "stac-utils__pystac-208",
+   "tier": "hard",
+   "file_hit": false,
+   "gold_files": [
+    "pystac/__init__.py",
+    "pystac/catalog.py",
+    "pystac/extensions/version.py",
+    "pystac/media_type.py",
+    "pystac/utils.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed:  .github/DEPENDABOT_CONFIG_YAML"
+  },
+  {
+   "id": "stanfordnlp__dspy.651a4c71.pr_1735",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "dspy/clients/__init__.py",
+    "dspy/clients/embedding.py",
+    "dspy/clients/lm.py"
+   ],
+   "pred_files": [
+    "clients/embedding_.diff"
+   ],
+   "raw": "FIX: File(s) that must be changed:  clients/embedding_.diff"
+  },
+  {
+   "id": "stanfordnlp__dspy.651a4c71.pr_7914",
+   "tier": "brutal",
+   "file_hit": false,
+   "gold_files": [
+    "dspy/utils/parallelizer.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed:  ."
+  },
+  {
+   "id": "stfc__psyclone-2124",
+   "tier": "brutal",
+   "file_hit": false,
+   "gold_files": [
+    "src/psyclone/psyir/nodes/omp_directives.py"
+   ],
+   "pred_files": [
+    "doc/user_guide/parsing.rst"
+   ],
+   "raw": "FIX: File(s) that must be changed:  doc/user_guide/parsing.rst"
+  },
+  {
+   "id": "stingraysoftware__stingray-874",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "docs/changes/874.bugfix.rst",
+    "stingray/base.py",
+    "stingray/varenergyspectrum.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed:  .diff-files"
+  },
+  {
+   "id": "terrapower__armi-2175",
+   "tier": "brutal",
+   "file_hit": false,
+   "gold_files": [
+    "armi/utils/flags.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed: 1"
+  },
+  {
+   "id": "tobymao__sqlglot.036601ba.combine_file__5aneapww",
+   "tier": "brutal",
+   "file_hit": false,
+   "gold_files": [
+    "sqlglot/dialects/clickhouse.py"
+   ],
+   "pred_files": [
+    ".github/Issues_Template/issue-template.md"
+   ],
+   "raw": "FIX: File(s) that must be changed:  .github/Issues_Template/issue-template.md"
+  },
+  {
+   "id": "tomwhite__cubed-346",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "cubed/core/optimization.py",
+    "cubed/primitive/blockwise.py",
+    "cubed/utils.py"
+   ],
+   "pred_files": [
+    ".github/workflows/update_docs_and_changelog.yml"
+   ],
+   "raw": "FIX: File(s) that must be changed:  .github/workflows/update_docs_and_changelog.yml"
+  },
+  {
+   "id": "vyperlang__vyper-4550",
+   "tier": "hard",
+   "file_hit": false,
+   "gold_files": [
+    "docs/built-in-functions.rst",
+    "vyper/ast/pre_parser.py",
+    "vyper/builtins/functions.py",
+    "vyper/cli/vyper_compile.py",
+    "vyper/semantics/analysis/local.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed:  .vyparser"
+  },
+  {
+   "id": "xknx__xknx-1199",
+   "tier": "hard",
+   "file_hit": false,
+   "gold_files": [
+    "xknx/io/request_response/connect.py",
+    "xknx/io/tunnel.py",
+    "xknx/knxip/__init__.py",
+    "xknx/knxip/connect_request.py",
+    "xknx/knxip/connect_response.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed:  diff --git i"
+  }
+ ],
+ "file_hit_rate": 0.0
+}

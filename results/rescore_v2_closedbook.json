@@ -1,0 +1,530 @@
+[
+ {
+  "id": "pytest-dev__pytest-xdist-901",
+  "file_hit": true,
+  "gold_files": [
+   "changelog/555.improvement.rst",
+   "src/xdist/dsession.py"
+  ],
+  "pred_files": [
+   "a/src/xdist/dsession.py",
+   "b/src/xdist/dsession.py"
+  ],
+  "raw": ":         if self._isatty:\n404:             self.tr.write_line(line)\n            if newline:\n                self.tr.write_line(\"\")\n            self.tr.write_line(line)\n            self.tr.flush()\n \ndiff --git a/src/xdist/dsession.py b/src/xdist/dsession.py\nindex 96772f4..777777b 100644\n--- a/src/xdist/dsession.py",
+  "judge_match": true,
+  "lenient_hit": true
+ },
+ {
+  "id": "pandas-dev__pandas-49212",
+  "file_hit": false,
+  "gold_files": [
+   "doc/source/whatsnew/v1.5.3.rst",
+   "pandas/io/formats/style.py",
+   "pandas/io/formats/style_render.py"
+  ],
+  "pred_files": [
+   "a/doc/source/whatsnew/v1.5.3.rs",
+   "b/doc/source/whatsnew/v1.5.3.rs"
+  ],
+  "raw": "diff --git a/doc/source/whatsnew/v1.5.3.rst b/doc/source/whatsnew/v1.5.3.rst\nindex 0777877777953..4444444444444 100644\n--- a/doc/source/whatsnew/v1.5.3.rst\n+++ b/doc/source/whatsnew",
+  "lenient_hit": true
+ },
+ {
+  "id": "qiskit__qiskit-11432",
+  "file_hit": false,
+  "gold_files": [
+   "qiskit/circuit/quantumcircuit.py",
+   "releasenotes/notes/assign-by-name-305f2bbf89099174.yaml",
+   "releasenotes/notes/fix-circuit-compose-duplicate-59de6c1c51f58e54.yaml"
+  ],
+  "pred_files": [],
+  "raw": " If ``parameters`` is passed as a list of\n3079:         :class:`.Parameter` instances, the values must be :class:`.Parameter` instances\n3079:         or :class:`.ParameterValue` instances. If ``parameters`` is passed as a list of\n3079:         :class:`.ParameterValue` instances, the values must be :class:`.ParameterValue`\n3079:        ",
+  "judge_match": true,
+  "lenient_hit": false
+ },
+ {
+  "id": "agronholm__exceptiongroup.0b4f4937.combine_module__lvq30r88",
+  "file_hit": false,
+  "gold_files": [
+   "src/exceptiongroup/_exceptions.py",
+   "src/exceptiongroup/_formatting.py"
+  ],
+  "pred_files": [],
+  "raw": "                 yield from _ctx.emit(f\"  {exc.__class__.__name__}:\\n\")\n259:                 yield from _ctx.indent()\n260:                 yield from _ctx.emit(exc.format_exception_only())\n261:                 yield from _ctx.unindent()\n262:                 _ctx.exception_group_depth -= 1\n263:             yield from _ctx.indent()\n264:             yield from _ctx.emit(\"  \")\n",
+  "lenient_hit": false
+ },
+ {
+  "id": "pallets__werkzeug-2995",
+  "file_hit": false,
+  "gold_files": [
+   "CHANGES.rst",
+   "src/werkzeug/datastructures/headers.py",
+   "src/werkzeug/datastructures/structures.py"
+  ],
+  "pred_files": [],
+  "raw": " other, cabc.Mapping\n554:         ):\n555:             return NotImplemented\n556:         for key, value in other:\n557:             if isinstance(value, cabc.Collection) and not isinstance(value, str):\n558:                 self.setlist(key, value)\n             else:\n                 self.set(key, value)\n         return self\n     def __or__(\n         self, other: cabc.Mapping[str, t.Any |",
+  "judge_match": true,
+  "lenient_hit": false
+ },
+ {
+  "id": "sqlfluff__sqlfluff.50a1c4b6.combine_file__94rvhh1o",
+  "file_hit": false,
+  "gold_files": [
+   "src/sqlfluff/core/templaters/jinja.py"
+  ],
+  "pred_files": [],
+  "raw": "6             return\n707 \n708         # If we have a template, then we need to render it.\n709         if self.template:\n710             # If we have a template, then we need to render it.\n711             # NOTE: This set is modified by the `UndefinedRecorder` when run.\n712             undefined_variables: Set[str] = set()\n713             for val in potentially_undefined_variables",
+  "lenient_hit": false
+ },
+ {
+  "id": "getmoto__moto.694ce1f4.combine_module__qmlyvre7",
+  "file_hit": true,
+  "gold_files": [
+   "moto/ec2/models/key_pairs.py",
+   "moto/ec2/models/vpcs.py"
+  ],
+  "pred_files": [
+   "a/moto/ec2/models/key_pairs.py",
+   "b/moto/ec2/models/key_pairs.py"
+  ],
+  "raw": "diff --git a/moto/ec2/models/key_pairs.py b/moto/ec2/models/key_pairs.py\nindex 3b7787c..447444d 100644\n--- a/moto/ec2/models/key_pairs.py\n+++ b/moto/ec2/models/key_pairs.py\n@@ -97,27 +97,27 @@ class KeyPairBackend:\n         else:\n             return results\n \n-",
+  "judge_match": true,
+  "lenient_hit": true
+ },
+ {
+  "id": "pandas-dev__pandas-51987",
+  "file_hit": false,
+  "gold_files": [
+   "doc/source/whatsnew/v2.0.0.rst",
+   "pandas/core/arrays/arrow/array.py"
+  ],
+  "pred_files": [],
+  "raw": "         if isinstance(other, ArrowExtensionArray):\n464:             return self._cmp_method(other, op)\n         # GH50524: avoid conversion to object for better perf\n         # GH50524: avoid conversion to object for better perf\n         # GH50524: avoid conversion to object for better perf\n         # GH50524: avoid conversion to object for better perf\n         # GH50",
+  "lenient_hit": true
+ },
+ {
+  "id": "fsspec__universal_pathlib-134",
+  "file_hit": false,
+  "gold_files": [
+   "README.md",
+   "upath/registry.py"
+  ],
+  "pred_files": [],
+  "raw": "diff --git a/README.md b/README.md\nindex 5777788..7474747 100644\n--- a/README.md\n+++ b/README.md\n@@ -147,6 +147,10 @@ with open(\"README.md\", \"r\", encoding=\"utf-8\") as f:\n     data = f.read()\n ```\n \n+If you have a custom",
+  "judge_match": true,
+  "lenient_hit": true
+ },
+ {
+  "id": "learningequality__studio-5156",
+  "file_hit": true,
+  "gold_files": [
+   "contentcuration/contentcuration/constants/community_library_submission.py",
+   "contentcuration/contentcuration/migrations/0154_community_library_submission.py",
+   "contentcuration/contentcuration/models.py"
+  ],
+  "pred_files": [
+   "a/contentcuration/contentcuration/models.py",
+   "b/contentcuration/contentcuration/models.py"
+  ],
+  "raw": "diff --git a/contentcuration/contentcuration/models.py b/contentcuration/contentcuration/models.py\nindex 077783f..777777d 100644\n--- a/contentcuration/contentcuration/models.py\n+++ b/contentcuration/contentcuration/models.py\n@@ -66,6 +66,7 @@ from rest_framework import permissions\n from rest_framework.utils.encoders import JSONEncoder",
+  "lenient_hit": true
+ },
+ {
+  "id": "stfc__psyclone-2609",
+  "file_hit": false,
+  "gold_files": [
+   "changelog",
+   "src/psyclone/psyir/nodes/acc_directives.py",
+   "src/psyclone/transformations.py"
+  ],
+  "pred_files": [],
+  "raw": "diff --git a/changelog b/changelog\nindex 9477777..7474747 100644\n--- a/changelog\n+++ b/changelog\n@@ -131,6 +131,7 @@\n \t47) PR #2625 for #2619. Adds a create function for OMPParallelDoDirective\n \tto avoid issues from using its parent",
+  "judge_match": true,
+  "lenient_hit": true
+ },
+ {
+  "id": "pandas-dev__pandas-61876",
+  "file_hit": false,
+  "gold_files": [
+   "doc/source/user_guide/io.rst",
+   "pandas/core/arrays/datetimelike.py"
+  ],
+  "pred_files": [],
+  "raw": "5282: \n5283:    >>> import pandas as pd\n5284:    >>> import numpy as np\n5285:    >>> import pandas_flavor as pf\n5286:    >>> df = pd.DataFrame(np.random.randn(10, 3), columns=[\"a\", \"b\", \"c\"])\n5287:    >>> df\n5288:    Out[1]: \n5",
+  "lenient_hit": false
+ },
+ {
+  "id": "oauthlib__oauthlib.1fd52536.combine_module__03hv882r",
+  "file_hit": false,
+  "gold_files": [
+   "oauthlib/oauth2/rfc6749/grant_types/authorization_code.py",
+   "oauthlib/oauth2/rfc6749/grant_types/resource_owner_password_credentials.py"
+  ],
+  "pred_files": [
+   "oauthlib.c",
+   "request.c"
+  ],
+  "raw": ":     def validate_token_request(self, request):\n111:         \"\"\"\n112:         :param request: The token request\n113:         :type request: oauthlib.common.Request\n114:         \"\"\"\n115:         log.debug('Validating token request, %r.', request)\n116:         self.validate_token_request(request)\n117:         if not request.client_id:\n118:             raise errors",
+  "judge_match": true,
+  "lenient_hit": false
+ },
+ {
+  "id": "PyCQA__flake8.cf1542ce.pr_1849",
+  "file_hit": true,
+  "gold_files": [
+   "src/flake8/_compat.py",
+   "src/flake8/checker.py",
+   "src/flake8/processor.py"
+  ],
+  "pred_files": [
+   "a/src/flake8/_compat.py",
+   "b/src/flake8/_compat.py"
+  ],
+  "raw": "diff --git a/src/flake8/_compat.py b/src/flake8/_compat.py\nindex 36796f9..447444d 100644\n--- a/src/flake8/_compat.py\n+++ b/src/flake8/_compat.py\n@@ -1,11 +1,11 @@\n from __future__ import annotations\n \n import sys\n-import tokenize\n+import tokenize\n \n if sys",
+  "lenient_hit": true
+ },
+ {
+  "id": "tobikodata__sqlmesh-2604",
+  "file_hit": false,
+  "gold_files": [
+   "docs/concepts/macros/sqlmesh_macros.md",
+   "sqlmesh/core/macros.py",
+   "sqlmesh/dbt/relation.py"
+  ],
+  "pred_files": [],
+  "raw": "._get_varargs(typ))\n203:                 elif arg == spec.varkw:\n204:                     new_args.extend(self._get_varkw(typ))\n205:                 else:\n206:                     new_args.append(value)\n207: \n198:             return func.__wrapped__(*new_args)\n199:         except (TypeError, AttributeError):\n199:             return func.__wrapped__(*args, **kwargs)\n",
+  "judge_match": true,
+  "lenient_hit": false
+ },
+ {
+  "id": "python-cmd2__cmd2-781",
+  "file_hit": false,
+  "gold_files": [
+   "CHANGELOG.md",
+   "cmd2/__init__.py",
+   "cmd2/argparse_completer.py",
+   "cmd2/argparse_custom.py",
+   "cmd2/cmd2.py"
+  ],
+  "pred_files": [],
+  "raw": "diff --git a/CHANGELOG.md b/CHANGELOG.md\nindex 0077778..7474747 100644\n--- a/CHANGELOG.md\n+++ b/CHANGELOG.md\n@@ -9,6 +9,8 @@\n     argparse argument. This is helpful when one argument determines what is tab completed for another argument.\n     If these functions have an argument called `arg_tokens`, then Auto",
+  "lenient_hit": true
+ },
+ {
+  "id": "slackapi__python-slack-sdk-1061",
+  "file_hit": false,
+  "gold_files": [
+   ".gitignore",
+   "slack_sdk/web/async_client.py",
+   "slack_sdk/web/client.py",
+   "slack_sdk/web/internal_utils.py",
+   "slack_sdk/web/legacy_client.py",
+   "slack_sdk/web/slack_response.py"
+  ],
+  "pred_files": [],
+  "raw": "kwargs\n911:     ) -> AsyncSlackResponse:\n912:         \"\"\"Remove a user from a team.\"\"\"\n913:         kwargs.update({\"team_id\": team_id, \"user_id\": user_id})\n914:         return await self.api_call(\"admin.users.remove\", json=kwargs)\n915: \n916:     async def admin_users_react(\n917:         self, *, team_id: str",
+  "judge_match": true,
+  "lenient_hit": false
+ },
+ {
+  "id": "pennylaneai__pennylane-2096",
+  "file_hit": false,
+  "gold_files": [
+   "doc/releases/changelog-dev.md",
+   "pennylane/devices/default_qubit.py",
+   "pennylane/math/is_independent.py",
+   "pennylane/math/multi_dispatch.py"
+  ],
+  "pred_files": [
+   "//github.c"
+  ],
+  "raw": "diff --git a/doc/releases/changelog-dev.md b/doc/releases/changelog-dev.md\nindex 977777777..747477777 100644\n--- a/doc/releases/changelog-dev.md\n+++ b/doc/releases/changelog-dev.md\n@@ -327,10 +327,11 @@\n   [(#2063)](https://github.com/Penny",
+  "lenient_hit": true
+ },
+ {
+  "id": "tox-dev__sphinx-autodoc-typehints-171",
+  "file_hit": false,
+  "gold_files": [
+   "CHANGELOG.md",
+   "README.md",
+   "setup.cfg",
+   "src/sphinx_autodoc_typehints/__init__.py",
+   "whitelist.txt"
+  ],
+  "pred_files": [],
+  "raw": "diff --git a/CHANGELOG.md b/CHANGELOG.md\nindex 9377780..747474f 100644\n--- a/CHANGELOG.md\n+++ b/CHANGELOG.md\n@@ -2,7 +2,7 @@\n \n ## dev\n \n-- Fix crash when the `inspect` module returns an invalid python syntax source\n+- Fix crash when the `inspect` module returns an invalid python",
+  "judge_match": true,
+  "lenient_hit": true
+ },
+ {
+  "id": "sopel-irc__sopel-2297",
+  "file_hit": false,
+  "gold_files": [
+   "sopel/config/core_section.py",
+   "sopel/irc/__init__.py",
+   "sopel/irc/backends.py",
+   "sopel/plugins/rules.py"
+  ],
+  "pred_files": [],
+  "raw": "CDHE-ECDSA-CHACHA20-POLY1305\n1226:                 ECDHE-RSA-CHACHA20-POLY1305\n1227:                 DHE-RSA-AES128-GCM-SHA256\n1228:                 DHE-RSA-AES256-GCM-SHA384``\n1229:    ",
+  "lenient_hit": false
+ },
+ {
+  "id": "wntrblm__nox-730",
+  "file_hit": false,
+  "gold_files": [
+   "docs/config.rst",
+   "docs/usage.rst",
+   "nox/_options.py",
+   "nox/sessions.py"
+  ],
+  "pred_files": [],
+  "raw": "99: \n199:     nox -R\n199a     nox --reuse-existing-virtualenvs --no-install\n200a     nox --reuse-existing-virtualenvs --no-install --no-reuse-existing-virtualenvs\n201a     nox --reuse-existing-virtualenvs --no-install --no-reuse-existing-virtualenvs --no-venv\n202a    ",
+  "judge_match": true,
+  "lenient_hit": false
+ },
+ {
+  "id": "mill1000__midea-msmart-181",
+  "file_hit": false,
+  "gold_files": [
+   "msmart/cli.py",
+   "msmart/cloud.py",
+   "msmart/const.py",
+   "msmart/device/AC/command.py",
+   "msmart/discover.py"
+  ],
+  "pred_files": [],
+  "raw": " logging.\", action=\"store_true\")\n406     parser.add_argument(\"--account\", help=\"MSmartHome or \u7f8e\u7684\u7f8e\u5c45 username for discovery and automatic authentication\",\n407         default=OPEN_MIDEA_APP_ACCOUNT)\n408     parser.add_argument(\"--password\", help=\"MSmartHome or \u7f8e\u7684\u7f8e\u5c45 password for discovery and automatic authentication.\",\n409         default=OPEN_MIDEA_APP_PASSWORD)\n410     parser",
+  "lenient_hit": true
+ },
+ {
+  "id": "openmdao__openmdao-3318",
+  "file_hit": true,
+  "gold_files": [
+   "openmdao/api.py",
+   "openmdao/core/problem.py",
+   "openmdao/docs/openmdao_book/other_useful_docs/om_command.ipynb",
+   "openmdao/utils/file_utils.py",
+   "openmdao/utils/om.py"
+  ],
+  "pred_files": [
+   "a/openmdao/api.py",
+   "b/openmdao/api.py",
+   "openmdao.utils.c"
+  ],
+  "raw": "diff --git a/openmdao/api.py b/openmdao/api.py\nindex 037777777..747444444 100644\n--- a/openmdao/api.py\n+++ b/openmdao/api.py\n@@ -62,6 +62,7 @@ from openmdao.utils.fileio import load_json, load_yaml, load_xml\n \n from openmdao.utils.color",
+  "judge_match": true,
+  "lenient_hit": false
+ },
+ {
+  "id": "pyca__cryptography-12693",
+  "file_hit": false,
+  "gold_files": [
+   "CHANGELOG.rst",
+   "docs/x509/ocsp.rst",
+   "src/cryptography/x509/ocsp.py",
+   "src/rust/src/x509/ocsp_resp.rs"
+  ],
+  "pred_files": [
+   "a/CHANGELOG.rs",
+   "b/CHANGELOG.rs"
+  ],
+  "raw": "diff --git a/CHANGELOG.rst b/CHANGELOG.rst\nindex 9479999..7474747 100644\n--- a/CHANGELOG.rst\n+++ b/CHANGELOG.rst\n@@ -24,6 +24,7 @@ Changes:\n * Added :class:`~cryptography.hazmat.primitives.hashes.XOFHash` to support\n   repeated :meth",
+  "lenient_hit": true
+ },
+ {
+  "id": "conan-io__conan.86f29e13.pr_13044",
+  "file_hit": true,
+  "gold_files": [
+   "conan/api/subapi/new.py",
+   "conan/cli/commands/new.py",
+   "conan/internal/api/new/basic.py",
+   "conan/internal/api/new/cmake_exe.py",
+   "conan/internal/api/new/cmake_lib.py"
+  ],
+  "pred_files": [
+   "a/conan/api/subapi/new.py",
+   "b/conan/api/subapi/new.py"
+  ],
+  "raw": "diff --git a/conan/api/subapi/new.py b/conan/api/subapi/new.py\nindex 567f77e..777777b 100644\n--- a/conan/api/subapi/new.py\n+++ b/conan/api/subapi/new.py\n@@ -120,6 +120,7 @@ class NewAPI:\n             return ref\n \n         definitions[\"package_name\"] = as_package",
+  "judge_match": true,
+  "lenient_hit": false
+ },
+ {
+  "id": "cookiecutter__cookiecutter.b4451231.lm_rewrite__5eis1dv6",
+  "file_hit": true,
+  "gold_files": [
+   "cookiecutter/main.py"
+  ],
+  "pred_files": [
+   "a/cookiecutter/main.py",
+   "b/cookiecutter/main.py"
+  ],
+  "raw": "diff --git a/cookiecutter/main.py b/cookiecutter/main.py\nindex 30d687a..747474d 100644\n--- a/cookiecutter/main.py\n+++ b/cookiecutter/main.py\n@@ -26,22 +26,19 @@ from cookiecutter.exceptions import (\n logger = logging.getLogger(__name__)\n \n \n-def cookiecutter(\n-",
+  "lenient_hit": true
+ },
+ {
+  "id": "pandas-dev__pandas.95280573.func_pm_class_rm_funcs__069qd7fn",
+  "file_hit": false,
+  "gold_files": [
+   "pandas/io/formats/html.py"
+  ],
+  "pred_files": [],
+  "raw": "\n                     # GH#3547\n                     # GH#3547\n                     # GH#3547\n                     # GH#3547\n                     # GH#3547\n                     # GH#3547\n                     # GH#3547\n                     # GH#3547\n                     # GH#3547\n                     # GH#3547\n                     # GH#3",
+  "judge_match": true,
+  "lenient_hit": false
+ },
+ {
+  "id": "ross-rotordynamics__ross-822",
+  "file_hit": false,
+  "gold_files": [
+   "ross/bearing_seal_element.py"
+  ],
+  "pred_files": [
+   "self.c"
+  ],
+  "raw": " args\n389:         return data\n400\n401     def load(self, filename):\n402         try:\n403             with open(filename, \"r\") as f:\n                self.n = n\n                self.n_link = n_link\n                self.scale_factor = scale_factor\n                self.tag = tag\n                self.kxx = np.array([float(i) for i in kxx])\n                self.cxx = np.array",
+  "lenient_hit": false
+ },
+ {
+  "id": "sqlfluff__sqlfluff.50a1c4b6.combine_file__bffh63g0",
+  "file_hit": true,
+  "gold_files": [
+   "src/sqlfluff/utils/reflow/elements.py"
+  ],
+  "pred_files": [
+   "a/src/sqlfluff/utils/reflow/elements.py",
+   "b/src/sqlfluff/utils/reflow/elements.py"
+  ],
+  "raw": "diff --git a/src/sqlfluff/utils/reflow/elements.py b/src/sqlfluff/utils/reflow/elements.py\nindex 533fca3..477444d 100644\n--- a/src/sqlfluff/utils/reflow/elements.py\n+++ b/src/sqlfluff/utils/reflow/elements.py\n@@ -258,14 +258,14 @@ class IndentStats",
+  "judge_match": true,
+  "lenient_hit": true
+ },
+ {
+  "id": "sqlfluff__sqlfluff.50a1c4b6.combine_file__obgsrkyi",
+  "file_hit": false,
+  "gold_files": [
+   "src/sqlfluff/core/templaters/base.py"
+  ],
+  "pred_files": [],
+  "raw": "ts_start_subsliced_file}\"\n389:                     )\n390:             return zero_slice(\n391:                 ts_start_subsliced_file[0][1].start + offset,\n             )\n         else:\n             raise ValueError(  # pragma: no cover\n                 \"Attempting a single length slice within a templated section! \"\n                 f\"{template_slice} within {ts_start_subsliced_file}\"\n             )\n     else:\n         raise ValueError(  # pragma",
+  "lenient_hit": false
+ },
+ {
+  "id": "seperman__deepdiff.ed252022.lm_rewrite__t8ij5nxa",
+  "file_hit": true,
+  "gold_files": [
+   "deepdiff/delta.py"
+  ],
+  "pred_files": [
+   "a/deepdiff/delta.py",
+   "b/deepdiff/delta.py"
+  ],
+  "raw": "diff --git a/deepdiff/delta.py b/deepdiff/delta.py\nindex 8bafc9a..447777d 100644\n--- a/deepdiff/delta.py\n+++ b/deepdiff/delta.py\n@@ -67,100 +67,100 @@ class Delta:\n \n     __doc__ = doc\n \n-    def __init__(\n-        self,\n",
+  "judge_match": true,
+  "lenient_hit": true
+ },
+ {
+  "id": "spikeinterface__spikeinterface-3347",
+  "file_hit": false,
+  "gold_files": [
+   "src/spikeinterface/core/sortinganalyzer.py"
+  ],
+  "pred_files": [],
+  "raw": "_data)\n1920:                 else:\n1921:                     ext_data = ext_data_file.read_bytes()\n1922:                 self.data[ext_data_name] = ext_data\n1923:             else:\n1924:                 raise ValueError(\n1925:                     f\"Extension {self.name} does not exist in {self.extension_folder}\"\n1926:                 )\n1927:         else:\n",
+  "lenient_hit": false
+ },
+ {
+  "id": "Project-MONAI__MONAI.a09c1f08.lm_rewrite__sul251l3",
+  "file_hit": true,
+  "gold_files": [
+   "monai/networks/nets/spade_autoencoderkl.py"
+  ],
+  "pred_files": [
+   "a/monai/networks/nets/spade_autoencoderkl.py",
+   "b/monai/networks/nets/spade_autoencoderkl.py"
+  ],
+  "raw": "diff --git a/monai/networks/nets/spade_autoencoderkl.py b/monai/networks/nets/spade_autoencoderkl.py\nindex 874744a..447444d 100644\n--- a/monai/networks/nets/spade_autoencoderkl.py\n+++ b/monai/networks/nets/spade_autoencoderkl.py\n@@ -143,3",
+  "judge_match": true,
+  "lenient_hit": true
+ },
+ {
+  "id": "oauthlib__oauthlib.1fd52536.lm_rewrite__90y8ho2d",
+  "file_hit": true,
+  "gold_files": [
+   "oauthlib/oauth2/rfc6749/grant_types/authorization_code.py"
+  ],
+  "pred_files": [
+   "a/oauthlib/oauth2/rfc6749/grant_types/authorization_code.py",
+   "b/oauthlib/oauth2/rfc6749/grant_types/authorization_code.py"
+  ],
+  "raw": "diff --git a/oauthlib/oauth2/rfc6749/grant_types/authorization_code.py b/oauthlib/oauth2/rfc6749/grant_types/authorization_code.py\nindex 73b8c66..777474d 100644\n--- a/oauthlib/oauth2/rfc6749/grant_types/authorization_code.py\n+++ b/oauthlib/oauth2/rfc6749/grant_types",
+  "lenient_hit": true
+ },
+ {
+  "id": "pygments__pygments.27649ebb.func_pm_class_rm_funcs__opjjltx8",
+  "file_hit": true,
+  "gold_files": [
+   "pygments/lexers/data.py"
+  ],
+  "pred_files": [
+   "a/pygments/lexers/data.py",
+   "b/pygments/lexers/data.py"
+  ],
+  "raw": "diff --git a/pygments/lexers/data.py b/pygments/lexers/data.py\nindex 3fc081f..477774d 100644\n--- a/pygments/lexers/data.py\n+++ b/pygments/lexers/data.py\n@@ -466,51 +466,6 @@ class JsonLexer(JsonBareObjectLexer):\n     punctuations = set('{}[],')\n",
+  "judge_match": true,
+  "lenient_hit": true
+ },
+ {
+  "id": "mozilla__bleach.73871d76.combine_file__zv61u1df",
+  "file_hit": false,
+  "gold_files": [
+   "bleach/_vendor/html5lib/serializer.py"
+  ],
+  "pred_files": [],
+  "raw": " %s in CDATA\" % name)\n301:                 if self.alphabetical_attributes:\n302:                     yield self.encodeStrict(\" \")\n303:                 for name, value in token[\"attributes\"]:\n304:                     if value is None:\n305:                         yield self.encodeStrict(\" %s\" % name)\n                     else:\n                         yield self.encodeStrict(\" %s=\\\"%s\\\"\" % (name, value))\n                 if in_c",
+  "lenient_hit": false
+ },
+ {
+  "id": "facelessuser__soupsieve.a8080d97.lm_rewrite__6l7btd8y",
+  "file_hit": false,
+  "gold_files": [
+   "soupsieve/css_parser.py"
+  ],
+  "pred_files": [],
+  "raw": "(1, False, 0, True, True, ct.SelectorList()))\n629:             elif pseudo == ':only-child':\n629:                 sel.nth.append(ct.SelectorNth(1, False, 0, True, True, ct.SelectorList()))\n630:             elif pseudo == ':only-of-type':\n631:                 sel.nth.append(ct.SelectorNth(1, False, 0, True",
+  "judge_match": true,
+  "lenient_hit": false
+ },
+ {
+  "id": "getmoto__moto.694ce1f4.func_pm_class_rm_funcs__jo4hdv28",
+  "file_hit": false,
+  "gold_files": [
+   "moto/elbv2/models.py"
+  ],
+  "pred_files": [],
+  "raw": "         if not self._any_listener_using(target_group_arn):\n1778         return\n1778\n1779     def delete_target_group(self, target_group_arn: str) -> Optional[FakeTargetGroup]:  # type: ignore[return]\n1780         if target_group_arn not in self.target_groups:\n1781         return\n1782\n1783     def delete_listener(self,",
+  "lenient_hit": false
+ },
+ {
+  "id": "s-knibbs__dataclasses-jsonschema-105",
+  "file_hit": false,
+  "gold_files": [
+   "dataclasses_jsonschema/__init__.py"
+  ],
+  "pred_files": [],
+  "raw": " target_field in self._get_fields():\n444:             value = self._decode_field(field.type, data.get(target_field))\n445:             setattr(self, field.name, value)\n446: \n447:     def _decode_field(self, field_type: Any, value: Any) -> Any:\n448:         if field_type is None:\n449:             return value\n450:         elif isinstance(field_type",
+  "judge_match": true,
+  "lenient_hit": false
+ },
+ {
+  "id": "sqlfluff__sqlfluff.50a1c4b6.combine_file__x2fvdkn0",
+  "file_hit": false,
+  "gold_files": [
+   "src/sqlfluff/core/linter/patch.py"
+  ],
+  "pred_files": [],
+  "raw": " TODO: This is a hack. We should have a better way of doing this.\n         # TODO: This is a hack. We should have a better way of doing this.\n         # TODO: This is a hack. We should have a better way of doing this.\n         # TODO: This is a hack. We should have a better way of doing this.\n         # TODO: This is a hack. We should have a better way of doing this.\n         # TODO",
+  "lenient_hit": false
+ }
+]

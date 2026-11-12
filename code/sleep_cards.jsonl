@@ -1,0 +1,22 @@
+{"ts": "2026-11-05 23:23", "card": "Abandon the judge-all-flawed route immediately; its failure rate exceeds success by sevenfold and wastes critical context windows."}
+{"ts": "2026-11-05 23:23", "card": "Prioritize quorum over critique-vote when facing complex logic chains to reduce total iteration cycles by half."}
+{"ts": "2026-11-05 23:23", "card": "Enforce a hard stop after 3 consecutive failures on any single problem before escalating the complexity or switching routes entirely."}
+{"ts": "2026-11-05 23:23", "card": "Require explicit \"retry\" justification based on specific error patterns rather than allowing automatic retries for vague failures."}
+{"ts": "2026-11-06 06:09", "card": "Abandon the judge-all-flawed route immediately; its failure rate exceeds success by sevenfold and wastes critical context windows."}
+{"ts": "2026-11-06 06:09", "card": "Prioritize quorum over critique-vote when facing complex logic chains to reduce total iteration cycles by half."}
+{"ts": "2026-11-06 06:09", "card": "Enforce a hard stop after 3 consecutive failures on any single problem before escalating the complexity or switching routes entirely."}
+{"ts": "2026-11-06 06:09", "card": "Require explicit \"retry\" justification based on specific error patterns rather than allowing automatic retries for vague failures."}
+{"ts": "2026-11-06 PURGE", "card": "Abandon the judge-all-flawed route immediately; its failure ", "rejected": "hurt exam 46->28"}
+{"ts": "2026-11-06 PURGE", "card": "Prioritize quorum over critique-vote when facing complex log", "rejected": "hurt exam 46->28"}
+{"ts": "2026-11-06 PURGE", "card": "Enforce a hard stop after 3 consecutive failures on any sing", "rejected": "hurt exam 46->28"}
+{"ts": "2026-11-06 PURGE", "card": "Require explicit \"retry\" justification based on specific err", "rejected": "hurt exam 46->28"}
+{"ts": "2026-11-06 16:57", "card": "[LOOP] Always verify that intermediate algebraic manipulations preserve equality before substituting values or simplifying complex expressions like $2\\cdot 3 \\cdot 4\\cdot 5+1$."}
+{"ts": "2026-11-06 16:57", "card": "[MATH] When given a polynomial's values at specific integer points, construct the unique interpolating polynomial using Lagrange basis functions to avoid assuming degree constraints that don't match the data."}
+{"ts": "2026-11-06 16:57", "card": "[MATH] For inverse function problems involving multiple compositions like $f^{-1}(f^{-1}(y))$, compute inner inverses step-by-step from known $(x,y)$ pairs rather than guessing functional forms."}
+{"ts": "2026-11-06 16:57", "card": "[MATH] In geometry optimization or minimization problems with square roots representing distances, visualize the expression as a path length in 3D space to find straight-line equivalents (e.g., unfolding surfaces)."}
+{"ts": "2026-11-06 16:57", "card": "[MATH] When solving equations of the form $(x-a)^n + (x-b)^n = (c(x-d))^n$, test integer candidates near $a,b,c,d$ first, as roots often align with differences in base constants."}
+{"ts": "2026-11-06 16:57", "card": "[LOOP] Always verify that intermediate algebraic manipulations preserve equality before substituting values or simplifying complex expressions like $2\\cdot 3 \\cdot 4\\cdot 5+1$."}
+{"ts": "2026-11-06 16:57", "card": "[MATH] When given a polynomial's values at specific integer points, construct the unique interpolating polynomial using Lagrange basis functions to avoid assuming degree constraints that don't match the data."}
+{"ts": "2026-11-06 16:57", "card": "[MATH] For inverse function problems involving multiple compositions like $f^{-1}(f^{-1}(y))$, compute inner inverses step-by-step from known $(x,y)$ pairs rather than guessing functional forms."}
+{"ts": "2026-11-06 16:57", "card": "[MATH] In geometry optimization or minimization problems with square roots representing distances, visualize the expression as a path length in 3D space to find straight-line equivalents (e.g., unfolding surfaces)."}
+{"ts": "2026-11-06 16:57", "card": "[MATH] When solving equations of the form $(x-a)^n + (x-b)^n = (c(x-d))^n$, test integer candidates near $a,b,c,d$ first, as roots often align with differences in base constants."}

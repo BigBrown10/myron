@@ -1,0 +1,520 @@
+{
+ "arm": "base",
+ "rows": [
+  {
+   "id": "pytest-dev__pytest-xdist-901",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "changelog/555.improvement.rst",
+    "src/xdist/dsession.py"
+   ],
+   "pred_files": [
+    "dsessions.py"
+   ],
+   "raw": "FIX: File(s) that must be changed:  dsessions.py"
+  },
+  {
+   "id": "pandas-dev__pandas-49212",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "doc/source/whatsnew/v1.5.3.rst",
+    "pandas/io/formats/style.py",
+    "pandas/io/formats/style_render.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed:  file_style"
+  },
+  {
+   "id": "qiskit__qiskit-11432",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "qiskit/circuit/quantumcircuit.py",
+    "releasenotes/notes/assign-by-name-305f2bbf89099174.yaml",
+    "releasenotes/notes/fix-circuit-compose-duplicate-59de6c1c51f58e54.yaml"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed:  quantumcircuit"
+  },
+  {
+   "id": "agronholm__exceptiongroup.0b4f4937.combine_module__lvq30r88",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "src/exceptiongroup/_exceptions.py",
+    "src/exceptiongroup/_formatting.py"
+   ],
+   "pred_files": [
+    "src/your-package-name/exception-groups/_exceptions-base.py"
+   ],
+   "raw": "FIX: File(s) that must be changed:  ``` src/your-package-name/exception-groups/_exceptions-base.py ```\n\nChange content: Add or Update Method To Store Exceptions Directly In Internal Data Structure During Initialization"
+  },
+  {
+   "id": "pallets__werkzeug-2995",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "CHANGES.rst",
+    "src/werkzeug/datastructures/headers.py",
+    "src/werkzeug/datastructures/structures.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed:  [src/wrkzg/datastructur"
+  },
+  {
+   "id": "sqlfluff__sqlfluff.50a1c4b6.combine_file__94rvhh1o",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "src/sqlfluff/core/templaters/jinja.py",
+    "variables.html"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed:  [src/sqlf"
+  },
+  {
+   "id": "getmoto__moto.694ce1f4.combine_module__qmlyvre7",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "moto/ec2/models/key_pairs.py",
+    "moto/ec2/models/vpcs.py"
+   ],
+   "pred_files": [
+    "//github.com"
+   ],
+   "raw": "FIX: File(s) that must be changed:  [path/to/file]\n\nFix(es):   [issue number], [another issue number]\nType:      [bugfix|feature request|documentation improvement etc.]\n\nPR:        https://github.com/[owner]/[repo-name]/pull/[number]\n```\nIn practice, assuming the necessary modifications involve updating both the input data handling logic and possibly even testing itself, one potential approach could include renaming variables accordingly while ensuring backward compatibility through proper documentation updates along with corresponding unit tests added or modified appropriately reflecting those changes."
+  },
+  {
+   "id": "pandas-dev__pandas-51987",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "doc/source/whatsnew/v2.0.0.rst",
+    "pandas/core/arrays/arrow/array.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed:  <file_path_1>, <file_pa"
+  },
+  {
+   "id": "fsspec__universal_pathlib-134",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "README.md",
+    "upath/registry.py"
+   ],
+   "pred_files": [
+    "upat.tests.registries.test_register_custom_implem"
+   ],
+   "raw": "FIX: File(s) that must be changed:  [path/to/file]\n\nCode changes:\n\nIn this case, we need to modify the `upat.tests.registries.test_register_custom_implem` function to ensure that our custom implementation gets registered correctly without relying on importing directly into `_known_implementions`.\n\nHere's how you can do it by adding an entry point within the same file where the test itself resides:\n\n### Updated Code Change\n\n**Upate:** Add Entry Point For Custom Implementation Registration In Test File\n\n#### Before Fix\n```python"
+  },
+  {
+   "id": "learningequality__studio-5156",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "contentcuration/contentcuration/constants/community_library_submission.py",
+    "contentcuration/contentcuration/migrations/0154_community_library_submission.py",
+    "contentcuration/contentcuration/models.py"
+   ],
+   "pred_files": [
+    "models.py"
+   ],
+   "raw": "FIX: File(s) that must be changed:  models.py"
+  },
+  {
+   "id": "stfc__psyclone-2609",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "src/psyclone/psyir/nodes/acc_directives.py",
+    "src/psyclone/transformations.py"
+   ],
+   "pred_files": [
+    "src/psychocle/psyiri/nodes/adirectives.pys"
+   ],
+   "raw": "FIX: File(s) that must be changed:  ``` python src/psychocle/psyiri/nodes/adirectives.pys ```. The changes involve modifying the parsing rules so they can recognize and handle different types of parallelism specifications (`gang`, etc.) alongside existing constructs such as `OMP Parallel Do`.\n\nChanges needed include updating grammar definitions to accommodate new keywords while ensuring compatibility with current syntaxes used by users who rely upon older versions of PSyCLOCE. This could entail adding entries into lexer tables defining special tokens corresponding to each type of parallelization scheme along with appropriate actions during token recognition phase where decisions regarding whether certain parts should be interpreted differently based on context become made."
+  },
+  {
+   "id": "pandas-dev__pandas-61876",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "doc/source/user_guide/io.rst",
+    "pandas/core/arrays/datetimelike.py"
+   ],
+   "pred_files": [
+    "src/pandas\\core\\ops.py"
+   ],
+   "raw": "FIX: File(s) that must be changed:  src/pandas\\core\\ops.py"
+  },
+  {
+   "id": "oauthlib__oauthlib.1fd52536.combine_module__03hv882r",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "oauthlib/oauth2/rfc6749/grant_types/authorization_code.py",
+    "oauthlib/oauth2/rfc6749/grant_types/resource_owner_password_credentials.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed: 1"
+  },
+  {
+   "id": "PyCQA__flake8.cf1542ce.pr_1849",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "src/flake8/_compat.py",
+    "src/flake8/checker.py",
+    "src/flake8/processor.py"
+   ],
+   "pred_files": [
+    "//github.com/astral-sh/flake/blob/main/src/flasksyck/parsing.py",
+    "self.data",
+    "self.encoding",
+    "src/flake/syck/parsers.py",
+    "src/flakescyck/parser.pypx"
+   ],
+   "raw": "FIX: File(s) that must be changed:  [src/flakesyck/parser.py]\nCode change:\n\nIn src/flakescyck/parser.pypx lines 10 through 13 replace the following text:\n\n        return False\n\nwith the following:\n\n            raise SyntaxError(\n                \"Unbalanced parentheses\"\n            )\n\nThis will ensure that unbalanced parentheses are caught earlier in the parsing process, preventing potential issues later on.\n```\n\n---\n\n**File(s) Changed:**  \n[src/flake/syck/parsers.py](https://github.com/astral-sh/flake/blob/main/src/flasksyck/parsing.py)\n\n**Code Changes:**\n\nReplace the existing content starting from line 11 up until the closing brace `{}` with the provided corrected version below:\n\n```diff\n@@ -10,7 +10 @@\n class Parser(object):\n\n     def __init__(self, data=None, encoding='utf-8'):\n-\n+        super().__init__()\n         self.data = data\n         self.encoding = encoding\n         try:\n@@ -20,6 +20 @@ class Parser object:\n\n\n     def parse(self):\n         \"\"\"\n-        Parses input into tokens.\n+        Parses the given data into tokens according to Syck's grammar rules.\n         Returns list of tuples containing type, start position, length,\n         value and optional attributes.\n         \"\"\"\n\n---\n```\n\nBy making this adjustment, we address the specific case where unbalanced parenthesis could lead to unexpected behavior during parsing operations within our application."
+  },
+  {
+   "id": "tobikodata__sqlmesh-2604",
+   "tier": "medium",
+   "file_hit": false,
+   "gold_files": [
+    "docs/concepts/macros/sqlmesh_macros.md",
+    "sqlmesh/core/macros.py",
+    "sqlmesh/dbt/relation.py"
+   ],
+   "pred_files": [
+    "orders.sql"
+   ],
+   "raw": "FIX: File(s) that must be changed:  orders.sql"
+  },
+  {
+   "id": "python-cmd2__cmd2-781",
+   "tier": "hard",
+   "file_hit": false,
+   "gold_files": [
+    "CHANGELOG.md",
+    "cmd2/__init__.py",
+    "cmd2/argparse_completer.py",
+    "cmd2/argparse_custom.py",
+    "cmd2/cmd2.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed:  [cmd2]\nCode changes required: \n\n---\n```"
+  },
+  {
+   "id": "slackapi__python-slack-sdk-1061",
+   "tier": "hard",
+   "file_hit": false,
+   "gold_files": [
+    "slack_sdk/web/async_client.py",
+    "slack_sdk/web/client.py",
+    "slack_sdk/web/internal_utils.py",
+    "slack_sdk/web/legacy_client.py",
+    "slack_sdk/web/slack_response.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed: 1"
+  },
+  {
+   "id": "pennylaneai__pennylane-2096",
+   "tier": "hard",
+   "file_hit": false,
+   "gold_files": [
+    "doc/releases/changelog-dev.md",
+    "pennylane/devices/default_qubit.py",
+    "pennylane/math/is_independent.py",
+    "pennylane/math/multi_dispatch.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed:  `penny"
+  },
+  {
+   "id": "tox-dev__sphinx-autodoc-typehints-171",
+   "tier": "hard",
+   "file_hit": false,
+   "gold_files": [
+    "CHANGELOG.md",
+    "README.md",
+    "setup.cfg",
+    "src/sphinx_autodoc_typehints/__init__.py",
+    "whitelist.txt"
+   ],
+   "pred_files": [
+    "src/sphinx-autodoc-typehints/src/sphinx\\_autodocumentation\\_typehints/_extensions.py"
+   ],
+   "raw": "FIX: File(s) that must be changed:  src/sphinx-autodoc-typehints/src/sphinx\\_autodocumentation\\_typehints/_extensions.py"
+  },
+  {
+   "id": "sopel-irc__sopel-2297",
+   "tier": "hard",
+   "file_hit": false,
+   "gold_files": [
+    "sopel/config/core_section.py",
+    "sopel/irc/__init__.py",
+    "sopel/irc/backends.py",
+    "sopel/plugins/rules.py"
+   ],
+   "pred_files": [
+    "sopsel/config\\core_section.py"
+   ],
+   "raw": "FIX: File(s) that must be changed:  sopsel/config\\core_section.py"
+  },
+  {
+   "id": "wntrblm__nox-730",
+   "tier": "hard",
+   "file_hit": false,
+   "gold_files": [
+    "docs/config.rst",
+    "docs/usage.rst",
+    "nox/_options.py",
+    "nox/sessions.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed:  [path/file]\n\nFixes:"
+  },
+  {
+   "id": "mill1000__midea-msmart-181",
+   "tier": "hard",
+   "file_hit": false,
+   "gold_files": [
+    "msmart/cli.py",
+    "msmart/cloud.py",
+    "msmart/const.py",
+    "msmart/device/AC/command.py",
+    "msmart/discover.py"
+   ],
+   "pred_files": [
+    "msmart\\cloud.py"
+   ],
+   "raw": "FIX: File(s) that must be changed:  msmart\\cloud.py"
+  },
+  {
+   "id": "openmdao__openmdao-3318",
+   "tier": "hard",
+   "file_hit": false,
+   "gold_files": [
+    "openmdao/api.py",
+    "openmdao/core/problem.py",
+    "openmdao/docs/openmdao_book/other_useful_docs/om_command.ipynb",
+    "openmdao/utils/file_utils.py",
+    "openmdao/utils/om.py"
+   ],
+   "pred_files": [
+    "api.py",
+    "core/problem.p"
+   ],
+   "raw": "FIX: File(s) that must be changed:  [api.py] , [core/problem.p"
+  },
+  {
+   "id": "pyca__cryptography-12693",
+   "tier": "hard",
+   "file_hit": false,
+   "gold_files": [
+    "CHANGELOG.rst",
+    "docs/x509/ocsp.rst",
+    "src/cryptography/x509/ocsp.py",
+    "src/rust/src/x509/ocsp_resp.rs"
+   ],
+   "pred_files": [
+    "X.0N",
+    "X.OT",
+    "base64.b64decode",
+    "cryptiongryph/x5ty/__init_.py",
+    "data.encode"
+   ],
+   "raw": "FIX: File(s) that must be changed:  `cryptography/x5o/__init__`\n\nThe fix involves simplifying the creation process for X.OT names within the `create_x5o_name` function. Instead of generating intermediate hashes during the parsing process, we will parse the input directly into an object representing the X.0N structure. Here\u2019s how you could modify the specified file (`cryptography-x50y`) accordingly:\n\n### Modified Code Snippet\n\nIn `cryptiongryph/x5ty/__init_.py`, replace lines around Line 100 like so:\n\nOriginal Lines Around Line 99:\n```python\n# Original code snippet here...\ntry:\n    parsed_data = base64.b64decode(data.encode('utf-8'))\nexcept Exception as exc:\n    raise ValueError(\"Failed to decode data\") from exc\nelse:\n    result = {}\n    while len(parsed_data) > 0:\n        start_index = parsed_data.find(b'=')\n        end_index = min(start_index + 4, len(parsed"
+  },
+  {
+   "id": "conan-io__conan.86f29e13.pr_13044",
+   "tier": "hard",
+   "file_hit": false,
+   "gold_files": [
+    "conan/api/subapi/new.py",
+    "conan/cli/commands/new.py",
+    "conan/internal/api/new/basic.py",
+    "conan/internal/api/new/cmake_exe.py",
+    "conan/internal/api/new/cmake_lib.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed:  [path/to/file]\nCode changes required:  #codechangehere#\n```"
+  },
+  {
+   "id": "cookiecutter__cookiecutter.b4451231.lm_rewrite__5eis1dv6",
+   "tier": "brutal",
+   "file_hit": false,
+   "gold_files": [
+    "cookiecutter/main.py"
+   ],
+   "pred_files": [
+    "//github.com"
+   ],
+   "raw": "FIX: File(s) that must be changed: 1\nFix(es): https://github.com/pyca/cryptography/issues/1022"
+  },
+  {
+   "id": "pandas-dev__pandas.95280573.func_pm_class_rm_funcs__069qd7fn",
+   "tier": "brutal",
+   "file_hit": false,
+   "gold_files": [
+    "pandas/io/formats/html.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed:  ---"
+  },
+  {
+   "id": "ross-rotordynamics__ross-822",
+   "tier": "brutal",
+   "file_hit": false,
+   "gold_files": [
+    "ross/bearing_seal_element.py"
+   ],
+   "pred_files": [
+    "ross/bearinsealelement.py"
+   ],
+   "raw": "FIX: File(s) that must be changed:  **ross/bearinsealelement.py**  \nCode changes needed: Modify the `__init__` method to include all necessary attributes during initialization; Update the `get_dict_for_serialization` method so that it includes both numerical values and string representations of non-numerical attributes like tags and colors.\n\n---\n\nPlease note that I've added comments indicating what needs to be done based on typical Python practices and conventions. If there's anything specific about this implementation style or additional context required, please let me know!"
+  },
+  {
+   "id": "sqlfluff__sqlfluff.50a1c4b6.combine_file__bffh63g0",
+   "tier": "brutal",
+   "file_hit": false,
+   "gold_files": [
+    "src/sqlfluff/utils/reflow/elements.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed: 1"
+  },
+  {
+   "id": "sqlfluff__sqlfluff.50a1c4b6.combine_file__obgsrkyi",
+   "tier": "brutal",
+   "file_hit": false,
+   "gold_files": [
+    "src/sqlfluff/core/templaters/base.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed: 1"
+  },
+  {
+   "id": "seperman__deepdiff.ed252022.lm_rewrite__t8ij5nxa",
+   "tier": "brutal",
+   "file_hit": false,
+   "gold_files": [
+    "deepdiff/delta.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed: 1"
+  },
+  {
+   "id": "spikeinterface__spikeinterface-3347",
+   "tier": "brutal",
+   "file_hit": false,
+   "gold_files": [
+    "src/spikeinterface/core/sortinganalyzer.py"
+   ],
+   "pred_files": [
+    "e.name",
+    "ext.is_finished",
+    "self._sorter_extenions",
+    "self.get_extensions",
+    "spikeinterface.core.extension"
+   ],
+   "raw": "FIX: File(s) that must be changed:  ```python\nimport os\nfrom spikeinterface.core.extension import ExtensionInstanceBase\n\n\nclass SortingAnalyzerBase(object):\n\n    @property\n    def _sorter_extensions(self):\n        \"\"\"Return list of sorter extensions\"\"\"\n        raise NotImplementedError()\n\n    def get_extension(self, extension_name):\n        \"\"\"\n        Return the given extension object based on its name.\n        If no such extension exists, returns None.\n        \"\"\"\n        \n        try:\n            return next(e for e in self._sorter_extenions if e.name == extension_name)\n        except StopIteration:\n            pass\n        \n        return None\n    \n    def has_extension(self):\n       \"\"\"\n       Check if at least one extension has finished processing data.\n       \n       Returns True if at leas one extension is marked as 'finished', False otherwise.\n       \"\"\"\n\n       for ext in self.get_extensions():\n           if hasattr(ext, 'is_finished') and ext.is_finished:\n               return True\n       return False\n\n\n\ndef main():\n\n    print(\"Hello World!\")\n    \nif __name__ == \"__main__\":\n    main()"
+  },
+  {
+   "id": "Project-MONAI__MONAI.a09c1f08.lm_rewrite__sul251l3",
+   "tier": "brutal",
+   "file_hit": false,
+   "gold_files": [
+    "monai/networks/nets/spade_autoencoderkl.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed:  [path/to/file]"
+  },
+  {
+   "id": "oauthlib__oauthlib.1fd52536.lm_rewrite__90y8ho2d",
+   "tier": "brutal",
+   "file_hit": false,
+   "gold_files": [
+    "oauthlib/oauth2/rfc6749/grant_types/authorization_code.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed: 1"
+  },
+  {
+   "id": "pygments__pygments.27649ebb.func_pm_class_rm_funcs__opjjltx8",
+   "tier": "brutal",
+   "file_hit": false,
+   "gold_files": [
+    "pygments/lexers/data.py"
+   ],
+   "pred_files": [
+    "doc/_styles.py"
+   ],
+   "raw": "FIX: File(s) that must be changed:  doc/_styles.py"
+  },
+  {
+   "id": "mozilla__bleach.73871d76.combine_file__zv61u1df",
+   "tier": "brutal",
+   "file_hit": false,
+   "gold_files": [
+    "bleach/_vendor/html5lib/serializer.py"
+   ],
+   "pred_files": [],
+   "raw": "FIX: File(s) that must be changed:  bleach\\_vend"
+  },
+  {
+   "id": "facelessuser__soupsieve.a8080d97.lm_rewrite__6l7btd8y",
+   "tier": "brutal",
+   "file_hit": false,
+   "gold_files": [
+    "soupsieve/css_parser.py"
+   ],
+   "pred_files": [
+    "css_parser.py"
+   ],
+   "raw": "FIX: File(s) that must be changed:  css_parser.py"
+  },
+  {
+   "id": "getmoto__moto.694ce1f4.func_pm_class_rm_funcs__jo4hdv28",
+   "tier": "brutal",
+   "file_hit": false,
+   "gold_files": [
+    "moto/elbv2/models.py"
+   ],
+   "pred_files": [
+    "elbv2.models"
+   ],
+   "raw": "FIX: File(s) that must be changed:  elbv2.models"
+  },
+  {
+   "id": "s-knibbs__dataclasses-jsonschema-105",
+   "tier": "brutal",
+   "file_hit": false,
+   "gold_files": [
+    "dataclasses_jsonschema/__init__.py"
+   ],
+   "pred_files": [
+    "path/to/custom-properties/custom-properties.py"
+   ],
+   "raw": "FIX: File(s) that must be changed:  [path/to/custom-properties/custom-properties.py]\n\nThe changes involve extending the `DataClassMixin` metaclasses to handle additional metadata such as whether a property should be marked as read only during serialization into JSON format. This allows us to serialize certain attributes of our Data Classes directly without having them appear under keys labeled differently than those used internally by default implementations provided by libraries like Pydantic."
+  },
+  {
+   "id": "sqlfluff__sqlfluff.50a1c4b6.combine_file__x2fvdkn0",
+   "tier": "brutal",
+   "file_hit": false,
+   "gold_files": [
+    "src/sqlfluff/core/linter/patch.py"
+   ],
+   "pred_files": [
+    "i.e"
+   ],
+   "raw": "FIX: File(s) that must be changed:  [path/to/file1], [path-to-file2].\n\nChanges made:\nIn the given snippet, let us assume we want to modify only the part where the templated_string gets mapped against its corresponding source string based upon certain conditions like whether they belong together as literals etc.. For simplicity sake, consider changing lines related to handling such cases specifically focusing on swapping roles i.e., switching up role assignments when necessary ensuring correct alignment across both sides involved - Source vs Template Strings Mapping Logic Adjustment Required Here Below Is A Proposed Solution With Specific Focus On Correctly Handling Swap Of Roles Between Source And Template String Mappings Ensuring That Generated Patches Reflect Proper Alignment Across Both Sides Involved In Patch Generation Process As Per Your Request We Will Make Necessary Adjustments To Ensure Accurate Role Assignment During Patch Generation Specifically Addressing Issues Related To Incorrect Slice Boundaries Including Using Stop Instead Of Start Adding Plus One Offsets Or Reversing Iteration Order Of Source Fixes By Modifying Lines Relating To These Areas Within Functionality Responsible For Generating Patches Based Upon Modifications Made To Segments Such As Those Described Above While Maintaining Core Functionality Unaffected Other Than Improving Accuracy Regarding How Templates Are Aligned Against Their Corresponding Source Content Thus Enhancing Overall Quality Of Auto-Fix Feature Provided By Sqlfluff Toolset"
+  }
+ ],
+ "file_hit_rate": 0.0
+}
