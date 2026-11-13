@@ -1,0 +1,512 @@
+{
+ "exam": "exams/exam_large.jsonl",
+ "checked": 63,
+ "reference_fix_applies_and_reproduces_clean": 63,
+ "stored_patch_applies_to_buggy_state": 0,
+ "rows": [
+  {
+   "id": "Cog-Creators__Red-DiscordBot.33e0eac7.pr_6135",
+   "ok": true,
+   "bug_patch_applies_to_buggy": false,
+   "fix_applies_to_buggy": true,
+   "fixed_equals_clean": true,
+   "files_differing_buggy_vs_clean": 20
+  },
+  {
+   "id": "Project-MONAI__MONAI.a09c1f08.pr_7321",
+   "ok": true,
+   "bug_patch_applies_to_buggy": false,
+   "fix_applies_to_buggy": true,
+   "fixed_equals_clean": true,
+   "files_differing_buggy_vs_clean": 5
+  },
+  {
+   "id": "agronholm__exceptiongroup.0b4f4937.combine_module__6vp5bpr2",
+   "ok": true,
+   "bug_patch_applies_to_buggy": false,
+   "fix_applies_to_buggy": true,
+   "fixed_equals_clean": true,
+   "files_differing_buggy_vs_clean": 6
+  },
+  {
+   "id": "agronholm__typeguard.b6a7e438.combine_file__cczk49sy",
+   "ok": true,
+   "bug_patch_applies_to_buggy": false,
+   "fix_applies_to_buggy": true,
+   "fixed_equals_clean": true,
+   "files_differing_buggy_vs_clean": 7
+  },
+  {
+   "id": "amueller__word_cloud.ec24191c.lm_rewrite__op5qsca3",
+   "ok": true,
+   "bug_patch_applies_to_buggy": false,
+   "fix_applies_to_buggy": true,
+   "fixed_equals_clean": true,
+   "files_differing_buggy_vs_clean": 3
+  },
+  {
+   "id": "arrow-py__arrow.1d70d009.lm_rewrite__xdhzmiwe",
+   "ok": true,
+   "bug_patch_applies_to_buggy": false,
+   "fix_applies_to_buggy": true,
+   "fixed_equals_clean": true,
+   "files_differing_buggy_vs_clean": 2
+  },
+  {
+   "id": "buriy__python-readability.40256f40.combine_file__x2nhj31u",
+   "ok": true,
+   "bug_patch_applies_to_buggy": false,
+   "fix_applies_to_buggy": true,
+   "fixed_equals_clean": true,
+   "files_differing_buggy_vs_clean": 2
+  },
+  {
+   "id": "cantools__cantools.0c6a7871.lm_rewrite__asec3s8p",
+   "ok": true,
+   "bug_patch_applies_to_buggy": false,
+   "fix_applies_to_buggy": true,
+   "fixed_equals_clean": true,
+   "files_differing_buggy_vs_clean": 4
+  },
+  {
+   "id": "conan-io__conan.86f29e13.pr_11491",
+   "ok": true,
+   "bug_patch_applies_to_buggy": false,
+   "fix_applies_to_buggy": true,
+   "fixed_equals_clean": true,
+   "files_differing_buggy_vs_clean": 2
+  },
+  {
+   "id": "conan-io__conan.86f29e13.pr_13118",
+   "ok": true,
+   "bug_patch_applies_to_buggy": false,
+   "fix_applies_to_buggy": true,
+   "fixed_equals_clean": true,
+   "files_differing_buggy_vs_clean": 4
+  },
+  {
+   "id": "conan-io__conan.86f29e13.pr_14053",
+   "ok": true,
+   "bug_patch_applies_to_buggy": false,
+   "fix_applies_to_buggy": true,
+   "fixed_equals_clean": true,
+   "files_differing_buggy_vs_clean": 3
+  },
+  {
+   "id": "conan-io__conan.86f29e13.pr_14082",
+   "ok": true,
+   "bug_patch_applies_to_buggy": false,
+   "fix_applies_to_buggy": true,
+   "fixed_equals_clean": true,
+   "files_differing_buggy_vs_clean": 3
+  },
+  {
+   "id": "conan-io__conan.86f29e13.pr_15355",
+   "ok": true,
+   "bug_patch_applies_to_buggy": false,
+   "fix_applies_to_buggy": true,
+   "fixed_equals_clean": true,
+   "files_differing_buggy_vs_clean": 3
+  },
+  {
+   "id": "conan-io__conan.86f29e13.pr_16871",
+   "ok": true,
+   "bug_patch_applies_to_buggy": false,
+   "fix_applies_to_buggy": true,
+   "fixed_equals_clean": true,
+   "files_differing_buggy_vs_clean": 4
+  },
+  {
+   "id": "cool-RR__PySnooper.57472b46.combine_file__kaskithn",
+   "ok": true,
+   "bug_patch_applies_to_buggy": false,
+   "fix_applies_to_buggy": true,
+   "fixed_equals_clean": true,
+   "files_differing_buggy_vs_clean": 4
+  },
+  {
+   "id": "cool-RR__PySnooper.57472b46.combine_file__qp7tpqm2",
+   "ok": true,
+   "bug_patch_applies_to_buggy": false,
+   "fix_applies_to_buggy": true,
+   "fixed_equals_clean": true,
+   "files_differing_buggy_vs_clean": 5
+  },
+  {
+   "id": "dask__dask.5f61e423.combine_module__s04wbu9f",
+   "ok": true,
+   "bug_patch_applies_to_buggy": false,
+   "fix_applies_to_buggy": true,
+   "fixed_equals_clean": true,
+   "files_differing_buggy_vs_clean": 6
+  },
+  {
+   "id": "dask__dask.5f61e423.pr_9739",
+   "ok": true,
+   "bug_patch_applies_to_buggy": false,
+   "fix_applies_to_buggy": true,
+   "fixed_equals_clean": true,
+   "files_differing_buggy_vs_clean": 3
+  },
+  {
+   "id": "davidhalter__parso.338a5760.combine_module__sx8elke5",
+   "ok": true,
+   "bug_patch_applies_to_buggy": false,
+   "fix_applies_to_buggy": true,
+   "fixed_equals_clean": true,
+   "files_differing_buggy_vs_clean": 6
+  },
+  {
+   "id": "encode__starlette.db5063c2.combine_module__dja1lftz",
+   "ok": true,
+   "bug_patch_applies_to_buggy": false,
+   "fix_applies_to_buggy": true,
+   "fixed_equals_clean": true,
+   "files_differing_buggy_vs_clean": 4
+  },
+  {
+   "id": "facebookresearch__hydra.0f03eb60.pr_2009",
+   "ok": true,
+   "bug_patch_applies_to_buggy": false,
+   "fix_applies_to_buggy": true,
+   "fixed_equals_clean": true,
+   "files_differing_buggy_vs_clean": 5
+  },
+  {
+   "id": "getmoto__moto.694ce1f4.combine_module__6mcbahcw",
+   "ok": true,
+   "bug_patch_applies_to_buggy": false,
+   "fix_applies_to_buggy": true,
+   "fixed_equals_clean": true,
+   "files_differing_buggy_vs_clean": 3
+  },
+  {
+   "id": "getmoto__moto.694ce1f4.func_pm_class_rm_funcs__5u9xz94s",
+   "ok": true,
+   "bug_patch_applies_to_buggy": false,
+   "fix_applies_to_buggy": true,
+   "fixed_equals_clean": true,
+   "files_differing_buggy_vs_clean": 2
+  },
+  {
+   "id": "getmoto__moto.694ce1f4.pr_6218",
+   "ok": true,
+   "bug_patch_applies_to_buggy": false,
+   "fix_applies_to_buggy": true,
+   "fixed_equals_clean": true,
+   "files_differing_buggy_vs_clean": 4
+  },
+  {
+   "id": "getmoto__moto.694ce1f4.pr_8164",
+   "ok": true,
+   "bug_patch_applies_to_buggy": false,
+   "fix_applies_to_buggy": true,
+   "fixed_equals_clean": true,
+   "files_differing_buggy_vs_clean": 6
+  },
+  {
+   "id": "getmoto__moto.694ce1f4.pr_8466",
+   "ok": true,
+   "bug_patch_applies_to_buggy": false,
+   "fix_applies_to_buggy": true,
+   "fixed_equals_clean": true,
+   "files_differing_buggy_vs_clean": 13
+  },
+  {
+   "id": "gweis__isodate.17cb25eb.combine_module__xrx4rtyu",
+   "ok": true,
+   "bug_patch_applies_to_buggy": false,
+   "fix_applies_to_buggy": true,
+   "fixed_equals_clean": true,
+   "files_differing_buggy_vs_clean": 6
+  },
+  {
+   "id": "hukkin__tomli.443a0c1b.pr_238",
+   "ok": true,
+   "bug_patch_applies_to_buggy": false,
+   "fix_applies_to_buggy": true,
+   "fixed_equals_clean": true,
+   "files_differing_buggy_vs_clean": 2
+  },
+  {
+   "id": "iterative__dvc.1d6ea681.pr_8241",
+   "ok": true,
+   "bug_patch_applies_to_buggy": false,
+   "fix_applies_to_buggy": true,
+   "fixed_equals_clean": true,
+   "files_differing_buggy_vs_clean": 2
+  },
+  {
+   "id": "iterative__dvc.1d6ea681.pr_9712",
+   "ok": true,
+   "bug_patch_applies_to_buggy": false,
+   "fix_applies_to_buggy": true,
+   "fixed_equals_clean": true,
+   "files_differing_buggy_vs_clean": 4
+  },
+  {
+   "id": "jaraco__inflect.c079a96a.lm_rewrite__7suls72o",
+   "ok": true,
+   "bug_patch_applies_to_buggy": false,
+   "fix_applies_to_buggy": true,
+   "fixed_equals_clean": true,
+   "files_differing_buggy_vs_clean": 10
+  },
+  {
+   "id": "jawah__charset_normalizer.1fdd6463.combine_file__p0hwiy5o",
+   "ok": true,
+   "bug_patch_applies_to_buggy": false,
+   "fix_applies_to_buggy": true,
+   "fixed_equals_clean": true,
+   "files_differing_buggy_vs_clean": 9
+  },
+  {
+   "id": "jawah__charset_normalizer.1fdd6463.lm_rewrite__hyje234i",
+   "ok": true,
+   "bug_patch_applies_to_buggy": false,
+   "fix_applies_to_buggy": true,
+   "fixed_equals_clean": true,
+   "files_differing_buggy_vs_clean": 2
+  },
+  {
+   "id": "keleshev__schema.24a30457.func_basic__okz1rffl",
+   "ok": true,
+   "bug_patch_applies_to_buggy": false,
+   "fix_applies_to_buggy": true,
+   "fixed_equals_clean": true,
+   "files_differing_buggy_vs_clean": 2
+  },
+  {
+   "id": "keleshev__schema.24a30457.lm_rewrite__etp8tma2",
+   "ok": true,
+   "bug_patch_applies_to_buggy": false,
+   "fix_applies_to_buggy": true,
+   "fixed_equals_clean": true,
+   "files_differing_buggy_vs_clean": 2
+  },
+  {
+   "id": "kurtmckee__feedparser.cad965a3.lm_rewrite__1ep44eeq",
+   "ok": true,
+   "bug_patch_applies_to_buggy": false,
+   "fix_applies_to_buggy": true,
+   "fixed_equals_clean": true,
+   "files_differing_buggy_vs_clean": 8
+  },
+  {
+   "id": "mozilla__bleach.73871d76.combine_file__07dxieq0",
+   "ok": true,
+   "bug_patch_applies_to_buggy": false,
+   "fix_applies_to_buggy": true,
+   "fixed_equals_clean": true,
+   "files_differing_buggy_vs_clean": 3
+  },
+  {
+   "id": "oauthlib__oauthlib.1fd52536.combine_file__txqx39lf",
+   "ok": true,
+   "bug_patch_applies_to_buggy": false,
+   "fix_applies_to_buggy": true,
+   "fixed_equals_clean": true,
+   "files_differing_buggy_vs_clean": 15
+  },
+  {
+   "id": "oauthlib__oauthlib.1fd52536.combine_module__dzzyqw84",
+   "ok": true,
+   "bug_patch_applies_to_buggy": false,
+   "fix_applies_to_buggy": true,
+   "fixed_equals_clean": true,
+   "files_differing_buggy_vs_clean": 8
+  },
+  {
+   "id": "paramiko__paramiko.23f92003.lm_rewrite__ns4pg1pl",
+   "ok": true,
+   "bug_patch_applies_to_buggy": false,
+   "fix_applies_to_buggy": true,
+   "fixed_equals_clean": true,
+   "files_differing_buggy_vs_clean": 5
+  },
+  {
+   "id": "pyasn1__pyasn1.0f07d724.func_pm_class_rm_funcs__heyq9h5e",
+   "ok": true,
+   "bug_patch_applies_to_buggy": false,
+   "fix_applies_to_buggy": true,
+   "fixed_equals_clean": true,
+   "files_differing_buggy_vs_clean": 4
+  },
+  {
+   "id": "pydantic__pydantic.acb0f10f.combine_module__f1zt27ya",
+   "ok": true,
+   "bug_patch_applies_to_buggy": false,
+   "fix_applies_to_buggy": true,
+   "fixed_equals_clean": true,
+   "files_differing_buggy_vs_clean": 15
+  },
+  {
+   "id": "pydantic__pydantic.acb0f10f.pr_10506",
+   "ok": true,
+   "bug_patch_applies_to_buggy": false,
+   "fix_applies_to_buggy": true,
+   "fixed_equals_clean": true,
+   "files_differing_buggy_vs_clean": 80
+  },
+  {
+   "id": "pydantic__pydantic.acb0f10f.pr_5624",
+   "ok": true,
+   "bug_patch_applies_to_buggy": false,
+   "fix_applies_to_buggy": true,
+   "fixed_equals_clean": true,
+   "files_differing_buggy_vs_clean": 80
+  },
+  {
+   "id": "pydantic__pydantic.acb0f10f.pr_8285",
+   "ok": true,
+   "bug_patch_applies_to_buggy": false,
+   "fix_applies_to_buggy": true,
+   "fixed_equals_clean": true,
+   "files_differing_buggy_vs_clean": 79
+  },
+  {
+   "id": "pygments__pygments.27649ebb.combine_file__27iktd6j",
+   "ok": true,
+   "bug_patch_applies_to_buggy": false,
+   "fix_applies_to_buggy": true,
+   "fixed_equals_clean": true,
+   "files_differing_buggy_vs_clean": 2
+  },
+  {
+   "id": "pygments__pygments.27649ebb.combine_file__ptye3v2e",
+   "ok": true,
+   "bug_patch_applies_to_buggy": false,
+   "fix_applies_to_buggy": true,
+   "fixed_equals_clean": true,
+   "files_differing_buggy_vs_clean": 2
+  },
+  {
+   "id": "pygments__pygments.27649ebb.lm_rewrite__k8ap6agg",
+   "ok": true,
+   "bug_patch_applies_to_buggy": false,
+   "fix_applies_to_buggy": true,
+   "fixed_equals_clean": true,
+   "files_differing_buggy_vs_clean": 14
+  },
+  {
+   "id": "pygments__pygments.27649ebb.pr_2430",
+   "ok": true,
+   "bug_patch_applies_to_buggy": false,
+   "fix_applies_to_buggy": true,
+   "fixed_equals_clean": true,
+   "files_differing_buggy_vs_clean": 100
+  },
+  {
+   "id": "pyupio__safety.7654596b.combine_module__0qhztgwh",
+   "ok": true,
+   "bug_patch_applies_to_buggy": false,
+   "fix_applies_to_buggy": true,
+   "fixed_equals_clean": true,
+   "files_differing_buggy_vs_clean": 3
+  },
+  {
+   "id": "pyupio__safety.7654596b.lm_rewrite__bt6jmk4a",
+   "ok": true,
+   "bug_patch_applies_to_buggy": false,
+   "fix_applies_to_buggy": true,
+   "fixed_equals_clean": true,
+   "files_differing_buggy_vs_clean": 3
+  },
+  {
+   "id": "pyutils__line_profiler.a646bf0f.pr_221",
+   "ok": true,
+   "bug_patch_applies_to_buggy": false,
+   "fix_applies_to_buggy": true,
+   "fixed_equals_clean": true,
+   "files_differing_buggy_vs_clean": 5
+  },
+  {
+   "id": "seperman__deepdiff.ed252022.lm_rewrite__0y8q1akr",
+   "ok": true,
+   "bug_patch_applies_to_buggy": false,
+   "fix_applies_to_buggy": true,
+   "fixed_equals_clean": true,
+   "files_differing_buggy_vs_clean": 2
+  },
+  {
+   "id": "sqlfluff__sqlfluff.50a1c4b6.combine_file__pps5u4ym",
+   "ok": true,
+   "bug_patch_applies_to_buggy": false,
+   "fix_applies_to_buggy": true,
+   "fixed_equals_clean": true,
+   "files_differing_buggy_vs_clean": 2
+  },
+  {
+   "id": "sqlfluff__sqlfluff.50a1c4b6.combine_file__rsfc92si",
+   "ok": true,
+   "bug_patch_applies_to_buggy": false,
+   "fix_applies_to_buggy": true,
+   "fixed_equals_clean": true,
+   "files_differing_buggy_vs_clean": 2
+  },
+  {
+   "id": "sqlfluff__sqlfluff.50a1c4b6.combine_module__rg3cmbnb",
+   "ok": true,
+   "bug_patch_applies_to_buggy": false,
+   "fix_applies_to_buggy": true,
+   "fixed_equals_clean": true,
+   "files_differing_buggy_vs_clean": 4
+  },
+  {
+   "id": "sqlfluff__sqlfluff.50a1c4b6.func_basic__7k654jrw",
+   "ok": true,
+   "bug_patch_applies_to_buggy": false,
+   "fix_applies_to_buggy": true,
+   "fixed_equals_clean": true,
+   "files_differing_buggy_vs_clean": 2
+  },
+  {
+   "id": "sqlfluff__sqlfluff.50a1c4b6.func_basic__dcf4n9k6",
+   "ok": true,
+   "bug_patch_applies_to_buggy": false,
+   "fix_applies_to_buggy": true,
+   "fixed_equals_clean": true,
+   "files_differing_buggy_vs_clean": 2
+  },
+  {
+   "id": "sqlfluff__sqlfluff.50a1c4b6.func_pm_class_rm_funcs__5umrfdrs",
+   "ok": true,
+   "bug_patch_applies_to_buggy": false,
+   "fix_applies_to_buggy": true,
+   "fixed_equals_clean": true,
+   "files_differing_buggy_vs_clean": 3
+  },
+  {
+   "id": "sqlfluff__sqlfluff.50a1c4b6.func_pm_class_rm_funcs__wn1vx7nn",
+   "ok": true,
+   "bug_patch_applies_to_buggy": false,
+   "fix_applies_to_buggy": true,
+   "fixed_equals_clean": true,
+   "files_differing_buggy_vs_clean": 2
+  },
+  {
+   "id": "stanfordnlp__dspy.651a4c71.pr_1735",
+   "ok": true,
+   "bug_patch_applies_to_buggy": false,
+   "fix_applies_to_buggy": true,
+   "fixed_equals_clean": true,
+   "files_differing_buggy_vs_clean": 49
+  },
+  {
+   "id": "stanfordnlp__dspy.651a4c71.pr_7914",
+   "ok": true,
+   "bug_patch_applies_to_buggy": false,
+   "fix_applies_to_buggy": true,
+   "fixed_equals_clean": true,
+   "files_differing_buggy_vs_clean": 3
+  },
+  {
+   "id": "tobymao__sqlglot.036601ba.combine_file__5aneapww",
+   "ok": true,
+   "bug_patch_applies_to_buggy": false,
+   "fix_applies_to_buggy": true,
+   "fixed_equals_clean": true,
+   "files_differing_buggy_vs_clean": 2
+  }
+ ]
+}

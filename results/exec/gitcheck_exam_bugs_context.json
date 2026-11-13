@@ -1,0 +1,32 @@
+{
+ "exam": "exams/exam_bugs_context.jsonl",
+ "checked": 3,
+ "reference_fix_applies_and_reproduces_clean": 3,
+ "stored_patch_applies_to_buggy_state": 0,
+ "rows": [
+  {
+   "id": "scanny__python-pptx.278b47b1.lm_rewrite__z0xlj083",
+   "ok": true,
+   "bug_patch_applies_to_buggy": false,
+   "fix_applies_to_buggy": true,
+   "fixed_equals_clean": true,
+   "files_differing_buggy_vs_clean": 2
+  },
+  {
+   "id": "tornadoweb__tornado.d5ac65c1.func_pm_remove_assign__oerpl6il",
+   "ok": true,
+   "bug_patch_applies_to_buggy": false,
+   "fix_applies_to_buggy": true,
+   "fixed_equals_clean": true,
+   "files_differing_buggy_vs_clean": 14
+  },
+  {
+   "id": "rubik__radon.54b88e58.func_basic__4643uzuw",
+   "ok": true,
+   "bug_patch_applies_to_buggy": false,
+   "fix_applies_to_buggy": true,
+   "fixed_equals_clean": true,
+   "files_differing_buggy_vs_clean": 3
+  }
+ ]
+}

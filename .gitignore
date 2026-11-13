@@ -4,3 +4,7 @@ __pycache__/
 .env.*
 *.safetensors
 secrets.env
+
+# execgrade working data
+.work/
+execgrade/cache/
