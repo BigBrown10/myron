@@ -1,0 +1,9 @@
+name: ping
+on:
+  push:
+    branches: [exec-grader]
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "runner is alive" && docker version --format 'docker server {{.Server.Version}}'
