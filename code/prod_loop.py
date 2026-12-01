@@ -14,131 +14,35 @@ import re
 import subprocess
 import sys
 import time
+import difflib
 import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import leaf_harness as L
 from sr_fix import run, EXAM, REPOS, parse_sr, apply_sr
+import myron_grading as G          # proof-of-brokenness + state snapshots
+import myron_memory as M           # card v3 store + retrieval + family rules
 
 OUT = "C:/Users/edogu/myron/results/prod_loop_results.json"
-CARDS_DIR = L.CARDS_DIR
+CARDS_DIR = M.CARDS_DIR
 GOLD_DIR = "C:/bugdata/gold_patches"         # OUTSIDE repos: git clean can't eat it
 EYES = ["qwen3.5:4b", "gemma2:2b"]          # both eyes, tools eye first
 EYE_TIME_CAP = 480                           # few minutes each: 8 min cap
 OPENROUTER_URL = L.OPENROUTER_URL
 
 
-def f2p_failure_count(bug, f2p):
-    """Run the F2P tests; return number FAILED. Proof-of-brokenness check."""
-    if isinstance(f2p, str):  # stringified-list trap (single-quoted)
-        import ast as _a
-        try:
-            f2p = _a.literal_eval(f2p)
-        except Exception:
-            f2p = []
-    if not isinstance(f2p, list):
-        return -1
-    repo = os.path.join(REPOS, bug)
-    vpy = L.venv_py(bug)
-    targets = [t for t in f2p
-               if os.path.isfile(os.path.join(repo, t.split("::")[0]))]
-    if not targets:
-        return -1
-    argsfile = os.path.join(repo, "_f2p.txt")
-    open(argsfile, "w", encoding="utf-8").write("\n".join(targets[:80]))
-    try:
-        p = subprocess.run(
-            f'"{vpy}" -m pytest -q --no-header -p no:cacheprovider @{argsfile}',
-            cwd=repo, capture_output=True, text=True, shell=True, timeout=900,
-            encoding="utf-8", errors="replace")
-        out = (p.stdout or "") + (p.stderr or "")
-        mf = re.findall(r"(\d+) failed", out)
-        if not mf and "passed" not in out and "failed" not in out and \
-                "error" in out.lower():
-            # collection error swallowed the summary — probe with one target
-            p2 = subprocess.run(
-                f'"{vpy}" -m pytest -q --no-header -p no:cacheprovider '
-                f'"{targets[0]}"',
-                cwd=repo, capture_output=True, text=True, shell=True,
-                timeout=900, encoding="utf-8", errors="replace")
-            out = (p2.stdout or "") + (p2.stderr or "")
-            mf = re.findall(r"(\d+) failed", out)
-        return int(mf[-1]) if mf else (0 if "passed" in out else -1)
-    except Exception:
-        return -1
+f2p_failure_count = G.f2p_failure_count  # myron_grading
 
 
-# ---------------------------------------------------------------- memory
-def retrieve_cards(bug):
-    """All relevant cards (same-bug recurrence + related families)."""
-    adapter = ""
-    if not os.path.isdir(CARDS_DIR):
-        return adapter
-    for cp in sorted(os.listdir(CARDS_DIR)):
-        if not cp.endswith(".json"):
-            continue
-        try:
-            c = json.load(open(os.path.join(CARDS_DIR, cp), encoding="utf-8"))
-        except Exception:
-            continue
-        pat = c.get("pattern") or {}
-        lessons = c.get("conditional_lessons") or []
-        same = (c.get("bug", c.get("bug_id")) == bug)
-        if not same and not pat.get("trigger"):
-            continue
-        block = ("\nMEMORY (this exact bug was solved before):\n" if same
-                 else "\nMEMORY (related solved bug):\n")
-        if pat.get("trigger"):
-            block += f"Trigger: {str(pat['trigger'])[:280]}\n"
-        if pat.get("fix_pattern"):
-            block += f"Fix approach: {str(pat['fix_pattern'])[:280]}\n"
-        for l in lessons[:3]:
-            block += f"  {l if isinstance(l, str) else json.dumps(l)}\n"
-        if c.get("strategy"):
-            block += f"Strategy used before: {str(c['strategy'])[:300]}\n"
-        edits = c.get("edits") or []
-        if same and edits:
-            ed = edits[0]
-            if ed.get("find") and ed.get("replace"):
-                block += (f"Reference edit:\n### FIND\n{str(ed['find'])[:400]}\n"
-                          f"### REPLACE\n{str(ed['replace'])[:400]}\n")
-        adapter += block
-    return adapter[:4000]
+retrieve_cards = M.retrieve_cards  # myron_memory
 
 
-def snap_state(repo, pfiles):
-    d = {}
-    for hf in pfiles[:4]:
-        fp = os.path.join(repo, hf)
-        if os.path.isfile(fp):
-            b = open(fp, encoding="utf-8", errors="replace").read()
-            if len(b) < 200000:
-                d[hf] = b
-    return d
+snap_state = G.snap_state  # myron_grading
 
 
-def save_card(bug, edits, source, trigger, fix_pattern, strategy="",
-              state=None):
-    card = {
-        "bug": bug,
-        "pattern": {"trigger": trigger[:400], "scope": "",
-                    "fix_pattern": fix_pattern[:400]},
-        "failure_cause": "",
-        "conditional_lessons": [f"IF {trigger[:200]} THEN {fix_pattern[:200]}"],
-        "strategy": strategy[:500],
-        "edits": edits,
-        "state": state,   # {file: {"pre": content, "post": content}} — replayable
-        "source": source,
-        "teacher_written": source == "teacher",
-        "referee_gated": True,
-        "saved_at": time.strftime("%Y-%m-%d %H:%M"),
-    }
-    path = os.path.join(CARDS_DIR, re.sub(r"[^A-Za-z0-9_.-]", "_", bug) + ".json")
-    json.dump(card, open(path, "w", encoding="utf-8"), indent=1)
-    print(f"    CARD SAVED ({source}) -> {os.path.basename(path)}", flush=True)
+save_card = M.save_card  # myron_memory
 
 
-# ---------------------------------------------------------------- teacher
 def teacher_call(prompt):
     """NVIDIA free endpoint first (user directive 1 Dec: nemotron + glm).
     OpenRouter free models as last resort."""
@@ -318,17 +222,7 @@ def sr_reflect(blocks, repo, pfiles):
 
 
 # family disease rules — extracted once from all solved bugs (pattern_rules.json)
-FAMILY_RULES = {}
-if os.path.isfile("C:/Users/edogu/myron/results/pattern_rules.json"):
-    try:
-        FAMILY_RULES = json.load(
-            open("C:/Users/edogu/myron/results/pattern_rules.json",
-                 encoding="utf-8"))
-    except Exception:
-        FAMILY_RULES = {}
-
-
-import difflib
+FAMILY_RULES = M.FAMILY_RULES  # myron_memory
 
 
 def rescue_apply(repo, pfiles, blocks, sim_min=0.8):
@@ -1107,24 +1001,7 @@ def main():
     print(f"\n==== PROD LOOP: {greens}/{len(results)} SOLVED ====", flush=True)
 
 
-def extract_sr_from_patch(patch):
-    """Unified diff -> (find, replace) pairs for the memory card."""
-    out, cur_old, cur_new = [], [], []
-    for line in patch.splitlines():
-        if line.startswith(("---", "+++", "diff", "index", "@@")):
-            if cur_old or cur_new:
-                out.append(("\n".join(cur_old), "\n".join(cur_new)))
-                cur_old, cur_new = [], []
-            continue
-        if line.startswith("-"):
-            cur_old.append(line[1:])
-        elif line.startswith("+"):
-            cur_new.append(line[1:])
-    if cur_old or cur_new:
-        out.append(("\n".join(cur_old), "\n".join(cur_new)))
-    return [(o, n) for o, n in out if o.strip() or n.strip()][:4]
-
-
+extract_sr_from_patch = G.extract_sr_from_patch  # myron_grading
 if __name__ == "__main__":
     main()
 
