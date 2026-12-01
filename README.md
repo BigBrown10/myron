@@ -1,171 +1,113 @@
 # Myron
 
-A **1.7B-parameter local model (Qwen3-1.7B-Base + LoRA adapters)** that fixes real GitHub bugs cheaply.
-The project is a **cost play**: cost per *resolved* bug, not raw capability. The bet: a committee of
-tiny specialized arms, routed by a referee, can beat one big model per dollar.
+A **tiered, memory-driven bug-repair workshop** that fixes real GitHub bugs at near-zero marginal
+cost. Free local models ("eyes") + a growing memory of lessons ("cards") do most of the work; a
+frontier-class "teacher" is summoned only for genuinely new bug families — and every teacher solve
+is distilled into memory so that bug family never needs paying for again.
 
-This repo is a full handoff: code, exams, results, night logs, the complete failure record, and the
-honest state of the art as of **2026-11-12**.
+The bet is the same **cost play** it always was: cost per *resolved* bug, measured against real
+executed tests — and the cost curve goes **down** as memory grows.
 
-**Read `docs/FAILURES.md` too.** It lists every dead end, every wasted run, every wrong number
-that was once believed, and the mistakes Claude itself made. It may be the most useful file here.
+This README reflects the state as of **2026-12-01**. The architecture of record is
+`docs/ARCHITECTURE.md` (code and doc must agree; the doc wins until fixed). The evidence for every
+design decision is `docs/RESEARCH.md`. The complete dead-end record is still `docs/FAILURES.md` —
+read it; it may be the most useful file here.
 
 ---
 
 ## 1. Where things stand (read this first)
 
-**Honest metric status, in order of strictness:**
+**All numbers below are execution-graded:** a bug only "exists" if, after injection, at least one
+derived failing test FAILS (proof of brokenness); a bug is only "solved" if those tests then PASS
+plus a full-suite regression check. No model self-reports anywhere.
 
-| Metric | What it means | Status |
+| Result | Evidence | Cost |
 |---|---|---|
-| **Test-passing (REAL solving)** | patch applies + failing tests pass | **NOT YET BUILT: this is the top priority.** Old tiny sample: 4.5% docker resolve (1/22) |
-| **File localization (current scoreboard)** | names the gold file(s) | all numbers below are THIS, graded leniently (gold file basename appears in answer) |
+| **Repeat bugs: solved FREE, instantly** | 4/4 validated pool, `solved-by-MEMORY-state` (results/prod_loop_results.json) | **$0.00** per pass, forever |
+| **Cross-bug transfer: proven LIVE** | soupsieve (unseen pool bug) fixed by family knowledge alone — no teacher, no own-card (docs/RESEARCH.md R9) | **$0.00** |
+| Teacher tier closes hard bugs | 4/4 validated bugs via agentic DeepSeek/nemotron, full-suite verified | ~$0.005–0.04 per bug |
+| Eyes localize | 92% file-hit on 40 bugs; eye disagreement = difficulty signal | free (local GPU) |
 
-The localization numbers below are a *proxy*, not solving. The next milestone is an **execution grader**:
-checkout the pre-fix repo state, apply the model's patch, run the bug's failing tests.
+Cost trajectory, same 4 bugs: pass 1 = 6.4¢ (teacher solves all) → pass 2 = 3.1¢ (cards written)
+→ pass 3+ = **$0.00** (memory replays). That IS the product.
 
-**Main result (2026-11-12, 150-bug exam `exam_large.jsonl`, contamination-free, lenient grading):**
+## 2. The architecture (the routed tier ladder)
 
-| Arm | Score | Unique bugs only it gets |
-|---|---|---|
-| closed-book base | 44.7% (67/150) | 8 |
-| closed-book v1 adapter | 50.7% (76/150) | 14 |
-| agentic harness base | 33.3% (50/150) | **19** |
-| agentic harness v1 | 16.0% (24/150) | 2 |
-| **4-arm UNION** | **76.0% (114/150)** | - |
+```
+ new bug arrives
+      |
+      v
+ INJECT + VERIFY-BROKEN  (external gold patch, >=1 failing test before anyone works)
+      |
+ TIER 0a  STATE-REPLAY   same-bug card {pre, post} file snapshots -> mechanical write -> grade
+ TIER 0b  EDIT-REPLAY    same-bug card FIND/REPLACE edits -> SR engine -> grade        (free)
+ TIER 0c  PATTERN-REPLAY family disease rule (k=1) + traceback/coverage anchors ->
+          pre-filled SEARCH, eye writes REPLACE -> grade        <- THE LEARNING CLAIM (free)
+ TIER 1  RACE            both local eyes attempt independently, first green wins;
+          agreement/disagreement recorded as the difficulty signal       (free)
+ TIER 2  COLLABORATE     qwen sees (diagnosis), gemma acts (edit), tests arbitrate      (free)
+ TIER 3  TEACHER         agentic big model (nemotron-super / lightning / glm / DeepSeek),
+          12-min rounds resuming partial progress, 25-min stage box, $-cap -> grade      (~1 cent)
+      |
+ FLAG  nobody green -> flagged-hard + eyes' failure notes (the human/next-pass queue)
+      |
+ every solve -> CARD v3 written to code/cards/ (pattern, strategy, edits, state snapshots)
+```
 
-(2 more arms, closed-book v2 and agentic v2, were cut short on the rented 3090; expect the union to
-land around 78-80%.)
+Memory card v3 schema: `pattern` (trigger/fix), `strategy` (the teacher's rules-of-engagement),
+`edits` (FIND/REPLACE), `state` ({file: {pre, post}} — replayable outcome, any fix shape),
+`source`, `referee_gated`. See ARCHITECTURE.md §5.
 
-**Key finding:** the union is far above any single arm. The arms fail on *different* bugs: coverage
-diversity, not consensus, is the lever. On the earlier 40-bug exam the same pattern held: base 45%,
-4-arm union 72.5%. The agentic harness *loses* alone but adds the most unique bugs.
+## 3. The learning law
+
+- Tiers 0–2 are £0 (local GPU / pure Python). Tier 3 is the only billed tier.
+- Every tier-3 solve pushes future work DOWN a tier: the teacher pays once, the album makes it free.
+- Cross-bug transfer is real and measured: cards from bug A fixed unseen bug B of the same family
+  (soupsieve, 2026-12-01). Family LABEL QUALITY gates the claim — verify fix-shape, not diff-surface.
+- Scope boundary (measured): import-time corruption (whole-file/signature mangling) has no
+  execution signal for free tiers — it correctly escalates to the teacher.
+
+## 4. How to run
+
+```
+# pre-flight (see ARCHITECTURE.md §8): Ollama up? keys in ../rivalnet/.env?
+python code/prod_loop.py                     # full pool, every tier, checkpointed ledger
+PROD_ONLY=bleach python code/prod_loop.py    # single-bug (resume/skip support)
+TEACHER_CAP=3.00 python code/prod_loop.py    # hard spend cap (default $3)
+python code/transfer_test.py                 # one-bug cross-family transfer test
+```
+
+- Eyes: `qwen3.5:4b` (tools) + `gemma2:2b` (prose→SR bridge), local Ollama.
+- Teacher: NVIDIA free endpoint (nemotron-3.5-super-vl-120b, nemotron-3.5-lightning-30b,
+  glm-5.3-flash), DeepSeek V4.1-flash (billed, user-approved) as final fallback.
+- Grading: execution-derived F2P tests + full-suite regression. Never a model's word.
+
+## 5. File map
+
+- `code/prod_loop.py` — the tiered router, grading discipline, card writing
+- `code/leaf_harness.py` — the Leaf agent harness (FrogNano port): Read/Write/Edit/Glob/Bash,
+  nudges, SR/fence bridges, bash process-tree kill, SBFL coverage anchoring, guarded rescue ladder
+- `code/sr_fix.py`, `code/rival_referee.py` — SR engine; referee
+- `code/cards/` — memory (card v3)
+- `code/transfer_test.py`, `code/synthetic_variant.py` — the transfer experiments
+- `results/` — every run's ledger (checkpointed per bug; raw outputs kept for post-hoc audit)
+- `docs/ARCHITECTURE.md` — state machine, schemas, 20+ failure modes with mitigations, runbook
+- `docs/RESEARCH.md` — R1–R9: drift cures, transfer mechanisms, placement, repro synthesis,
+  router design, evaluation protocol; every ADOPTED and REJECTED call with its evidence
+- `docs/FAILURES.md` — every dead end from the first two months. Still the most useful file.
+- `exams/` — the exam suites from the localization era (pre-execution-grading; kept for history)
+- Legacy (2026-11-12 era): night loop, LoRA arms, XPU patches — kept as-is under `code/` history;
+  the no-LoRA rule retired that line (memory-only learning since).
+
+## 6. Rules the project runs on
+
+1. Harness > model — every capability gap is a harness gap first.
+2. Proof of brokenness before any green; execution grades, never self-reports.
+3. Full-loop testing only — no component ever tested in isolation against the product pool.
+4. Memory-only learning — no LoRA, no fine-tuning.
+5. Research before assume — every blocker gets evidence first (docs/RESEARCH.md).
+6. Stages are additive; card fields additive; doc updates in the same commit as code changes.
 
 ---
 
-## 2. Architecture
-
-```
-                    +--------------------------------------------+
- bug report ------> |  ARMS (same 1.7B base, different LoRAs)    |
- failing tests      |   cb_base | cb_v1 | cb_v2 | agentic_base   |
-                    |   agentic_v1 | agentic_v2                  |
-                    +-------------------+------------------------+
-                                        |  candidate fixes (files + changes)
-                                        v
-                    +--------------------------------------------+
-                    |  REFEREE / ROUTER (next build)             |
-                    |  deterministic tiers + mutation audit now; |
-                    |  learned router = the "one entity" path    |
-                    +--------------------------------------------+
-```
-
-- **Closed-book arms** (`code/exam_context_runner*.py`): prompt = issue[:1200] + failing tests +
-  grounding excerpts, generate 96 tokens, score file naming. Trained to match this exact template.
-- **Agentic harness** (`code/agent_harness.py`): closed-book prompt + full repo file tree + **2 READ
-  rounds** (up to 3 real files each, from the actual cloned repo) + prefill-forced final answer
-  ("FIX: File(s) that must be changed: "). Component budgets: FILE_CAP 3000, TREE_CAP 150,
-  PROMPT_TOKEN_CAP 4000, GEN_READ 120, GEN_FIX 320, no_repeat_ngram_size=3, rep_penalty=1.1.
-- **Adapters** (NOT in this repo, 70MB binaries): produced by nightly SFT/trajectory training.
-  They live at `C:\Users\edogu\boostar\night_lora_traj_v2\` (v2, best), `night_lora_traj_adapter` (v1),
-  `night_lora_bugs` (night-2 bug adapter). Load with
-  `PeftModel.from_pretrained(..., autocast_adapter_dtype=False)`.
-
-## 3. The night loop (self-improvement)
-
-`code/nightly_loop.py` + `code/night_trainer.py`: every night the model trains on new harvested
-trajectories, then an exam gates promotion (fresh nightly retrain is coded in: resume at step 0 =
-bare base). `glm_loop.py` is the "living loop" variant proven 2026-11-09 (9 lessons learned by a
-GLM teacher, promoted on positive delta: 12.5% -> 15%). `sleep_consolidate.py` consolidates lesson
-cards (`memory.json`, `sleep_cards.jsonl`, the episodic-to-parametric consolidation experiments).
-
-Training data: `C:\bugdata\traj_sft.jsonl` + `traj_sft_v2.jsonl` (46,705 unique trajectories).
-**SWE-bench Verified (500) is the FINAL EXAM ONLY. Never training data.**
-
-## 4. File map
-
-- `code/` - all Python: harness, exam runners, builders, trainers, loop, XPU patches,
-  plus `code/swebench_proxy/` (the docker test-execution attempt from the rung-2 era, kept as-is)
-- `code/curriculum/`, `code/curriculum_night/` - training curricula (lessons, cold/hot sets)
-- `code/memory.json`, `code/sleep_cards.jsonl` - sleep-loop lesson stores
-- `exams/` - the exam suites (bugs -> context -> hard -> hard_repos -> large). `exam_large.jsonl` is
-  the current 150-bug benchmark: medium/hard/brutal tiers, all training ids excluded, MAX caps
-  (problem 8000 / patch 16000) **beyond** the training caps (3500/9000) so it cannot be memorized.
-- `results/` - every arm's raw outputs per exam (raw text kept for post-hoc rescoring; this saved
-  us twice: the lenient grader and the agentic-grader mismatch were both found by rescoring raws)
-- `results/failures/` - the invalid smokes, the 0/100 exams, the saturated-judge-era verdicts,
-  and the run logs from the nights things went wrong
-- `docs/` - night logs (NIGHT_*.md), PLAN.md, **FAILURES.md** (read it), SFFM_spec.pdf (the merger
-  doc: Myron = phases 1-3, NMAFC memory = phases 4-5), traj_launch_steps.md, ckpt_probe notes
-- `infra/` - shell scripts for rented-GPU sweeps (vast.ai boxes) and remote training launches
-
-## 5. Hard-won operational lessons (do not re-learn these)
-
-1. **Raw answers must be saved** in every result JSON. Graders change; raws let you rescore for free.
-2. **Lenient vs strict grader gap is large** (closed-book 15/40 -> 18/40 on the same outputs). Always
-   grade all arms with the IDENTICAL grader. Never mix graders across arms when comparing.
-3. The 1.7B truncates long generations (unclosed SEARCH blocks cluster on >20-line regions) and
-   "no-diff" answers mean it burned its token budget thinking (1.86x more than successful runs).
-   Bump max-tokens and retry with a pointer, do not retry blind.
-4. **A green suite can be a logic inversion.** One `!` flip made a broken grader pass 4573 while
-   27 p2p failures were ignored. Require clean full-suite runs before believing a fix.
-5. **XPU (Intel iGPU) training works**: bf16 only (fp16 = NaN), 1.24 s/step; needs
-   `SYCL_UR_USE_LEVEL_ZERO_V2=1` + 7 patches incl. `xpu_eager` attn + peft `.base_layer` key alias
-   (`code/xpu_patch.py`). Leaked driver context needs a REBOOT. `torchvision` is broken on this
-   machine; `agent_harness.py` monkeypatches `importlib.util.find_spec` to skip it. Never reinstall torch.
-6. **Rented boxes (vast.ai)**: python at `/venv/main/bin/python`; the network link truncates big scp
-   transfers, so upload in 5MB chunks with per-chunk md5 verification; clone with `--depth 1`
-   (HEAD = bugged snapshot); parallel clones via `xargs -P 8`; `pkill -f` can kill your own ssh
-   session, so run it from a script file.
-7. **Judge LLMs saturate** (20/20 on every arm): they do not discriminate. Deterministic grading or
-   test execution only. The azure judge is disabled (returns None) in the runners.
-8. **Idle box billing is unacceptable.** Rule: a rented box runs a job within 15 minutes or gets killed.
-9. Secrets live only in `.env` / `scripts/secrets.env`: never in code, never in git. `.env` files are
-   excluded from this repo on purpose. Benchmarks bill AZURE ONLY; OpenRouter charges the user's
-   personal account (a ~$40 leak taught this).
-
-## 6. Known bugs and traps in the current code
-
-- `agent_harness.py`'s built-in `file_hit` requires file extensions; models often write bare stems
-  (`dev_commands` not `dev_commands.py`), so use `rescore_lenient.py` on saved raws instead.
-- `exam_context_runner*.py` `azure_judge` is intentionally a stub returning None (saturation + box deps).
-- `big_sweep.sh` is superseded by `cb_sweep.sh`/`rerun_sweep.sh` (the missing EXAM_FILE env bug is
-  kept for history, see FAILURES.md).
-
-## 7. The "one entity" research (verified 2026-11-12, sources checked)
-
-Three levels, cheapest first:
-
-1. **One package (shippable today):** base model + 3 swappable LoRAs + harness + referee in one
-   distribution. Referee = deterministic tiers + mutation audit (already specced).
-2. **Learned router/referee:** a small model reads the bug and predicts which arm resolves it, then
-   you run 1-2 arms instead of all. Literature: MoLoRA (arXiv 2603.15965): Qwen3-1.7B + per-token
-   LoRA routing beats Qwen3-8B; hard-routed MoR-LoRA (2606.31413); routing > merging > naive
-   ensembling (2603.03535).
-3. **Diversity-preserving distillation:** train ONE student on all arms' outputs, explicitly
-   preserving inter-arm diversity (naive KD collapses it and loses the unique-bug coverage).
-   Single-Multi Evolution Loop (arXiv 2602.05182); MOPD (HF blog).
-
-Related external reference: **FrogNano** (Microsoft, arXiv 2609.07925): a 4B coding agent; the Leaf
-harness took it from 8.3% to 37.2% (interface design matters for small models), then RL-only reached
-61.5% on SWE-bench Verified (test-execution graded). Our harness design choices mirror that lesson.
-
-## 8. Next steps (priority order)
-
-1. **Execution grader.** Checkout pre-fix repo state (find the fix commit, checkout its parent),
-   apply the model patch, run fail_tests. Expect single-digit pass rates initially; that is the
-   real number and the only one that counts.
-2. **Patch-emission SFT round.** The training data has real patches; the blocker was malformed
-   diffs (copy-drift, wrong logic). Target: valid-apply rate first, then pass rate.
-3. **Committee -> patch selection.** Run all arms, referee picks the patch to test. The union idea
-   finally aimed at the right target.
-4. **Router (Level 2)** once at least 3 arms prove unique value on the *execution* metric.
-5. **SWE-bench Verified (500)** as final exam. Never train on it.
-
-## 9. Related projects (context, not part of this repo)
-
-- **NMAFC** (`C:\nmafc_vs_backboard`): memory system, benchmarks on Azure. Myron is the cost play,
-  NMAFC is the memory play; the SFFM spec merges them (phases 1-3 Myron, 4-5 NMAFC).
-- **repmem** (`C:\repmem`): standalone memory bench, 71 tests, repo-is-memory thesis.
-- **Boostar** (`C:\Users\edogu\boostar`): the parent folder this project grew up in, the old
-  benchmark era (GAIA/GPQA/MATH on gemma-4-26b). Myron files were extracted from there into this repo.
+*Old README (1.7B committee era, 2026-11-12) preserved in git history at `e932718`.*
