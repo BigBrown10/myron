@@ -22,14 +22,30 @@ extract_sr_from_patch = G.extract_sr_from_patch
 
 OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
 
+# AMD tokenlab free endpoint (verified live 2026-12-01: DeepSeek-V4.1-Flash
+# answers) — the free frontier-class agentic teacher
+AMD_URL = os.environ.get("AMD_BASE_URL", "https://api.tokenlab.amd.com/v1") \
+    .rstrip('/')
+AMD_KEY = os.environ.get("AMD_API_KEY", "")
+if not AMD_KEY:
+    try:
+        with open("C:/Users/edogu/rivalnet/.env") as fh:
+            for l in fh:
+                if l.startswith("AMD_API_KEY"):
+                    AMD_KEY = l.split("=", 1)[1].strip()
+                    break
+    except OSError:
+        pass
+
 
 def teacher_call(prompt: str) -> 'tuple[str, str]':
-    """NVIDIA free endpoint first (user directive 1 Dec: nemotron + glm).
-    OpenRouter free models as last resort."""
+    """Free-teacher chain (user directive 1 Dec): NVIDIA nemotron/glm,
+    AMD DeepSeek. OpenRouter free models as last resort."""
     attempts = [
         (L.NVIDIA_URL, "nvidia/nemotron-3.5-super-vl-120b-a12b", L.NV_KEY),
         (L.NVIDIA_URL, "nvidia/nemotron-3.5-lightning-30b-a3b", L.NV_KEY),
         (L.NVIDIA_URL, "z-ai/glm-5.3-flash", L.NV_KEY),
+        (AMD_URL, "DeepSeek-V4.1-Flash", AMD_KEY),
         (OPENROUTER_URL, "nvidia/nemotron-3.5-lightning:free", L.OR_KEY),
     ]
     for url, model, key in attempts:
@@ -66,11 +82,14 @@ def teacher_solve(bug: str, e: dict, repo: str, pfiles: 'list[str]',
     reads files, edits, runs the tests itself — like Claude Code would.
     No SR-format choke-point. Models tried in order, first that works."""
     candidates = [
-        # NVIDIA free endpoint per user directive (1 Dec): nemotron solving
-        # + glm as teacher. DeepSeek billed stays as final fallback.
+        # agentic teacher line (user directive 1 Dec + measured): AMD
+        # DeepSeek first (frontier-class coder, FREE, verified live) —
+        # it is the model family that went 4/4 on the validated pool.
+        # NVIDIA nemotron next; GLM excluded from AGENTIC (returns empty
+        # content with tools — measured) but kept in plain-text chain.
+        ("DeepSeek-V4.1-Flash", AMD_URL, AMD_KEY),
         ("nvidia/nemotron-3.5-super-vl-120b-a12b", L.NVIDIA_URL, L.NV_KEY),
         ("nvidia/nemotron-3.5-lightning-30b-a3b", L.NVIDIA_URL, L.NV_KEY),
-        ("z-ai/glm-5.3-flash", L.NVIDIA_URL, L.NV_KEY),
         ("deepseek/deepseek-v4.1-flash-1017", OPENROUTER_URL, L.OR_KEY),
     ]
     SPEND_CAP = float(os.environ.get("TEACHER_CAP", "3.00"))
