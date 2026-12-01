@@ -1,0 +1,26 @@
+{
+ "bug": "x/y.z",
+ "pattern": {
+  "trigger": "t",
+  "scope": "",
+  "fix_pattern": "f"
+ },
+ "failure_cause": "",
+ "conditional_lessons": [
+  "IF t THEN f"
+ ],
+ "strategy": "",
+ "edits": [],
+ "state": {
+  "pre": {
+   "p": "1"
+  },
+  "post": {
+   "p": "2"
+  }
+ },
+ "source": "eye:cooperative",
+ "teacher_written": false,
+ "referee_gated": true,
+ "saved_at": "2026-12-01 21:19"
+}

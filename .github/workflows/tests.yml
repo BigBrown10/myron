@@ -1,0 +1,17 @@
+name: tests
+on: [push, pull_request]
+jobs:
+  mutators:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run file-mutator safety-net tests
+        working-directory: code
+        env:
+          PYTEST_DISABLE_PLUGIN_AUTOLOAD: "1"
+        run: |
+          pip install pytest
+          python -m pytest test_file_mutators.py -q

@@ -22,8 +22,9 @@ if os.path.isfile("C:/Users/edogu/myron/results/pattern_rules.json"):
         FAMILY_RULES = {}
 
 
-def save_card(bug, edits, source, trigger, fix_pattern, strategy="",
-              state=None):
+def save_card(bug: str, edits: 'list[dict]', source: str,
+              trigger: str, fix_pattern: str, strategy: str = "",
+              state: 'dict | None' = None) -> None:
     card = {
         "bug": bug,
         "pattern": {"trigger": trigger[:400], "scope": "",
@@ -43,7 +44,7 @@ def save_card(bug, edits, source, trigger, fix_pattern, strategy="",
     print(f"    CARD SAVED ({source}) -> {os.path.basename(path)}", flush=True)
 
 
-def retrieve_cards(bug):
+def retrieve_cards(bug: str) -> str:
     """All relevant cards (same-bug recurrence + related families)."""
     adapter = ""
     if not os.path.isdir(CARDS_DIR):

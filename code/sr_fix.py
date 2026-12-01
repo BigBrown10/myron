@@ -17,6 +17,7 @@ Runs on the same 30-bug agree-set, same grader (apply->tests->green).
 import json
 import os
 import re
+import subprocess
 import sys
 import time
 from pathlib import Path
@@ -24,7 +25,20 @@ from pathlib import Path
 HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE))
 from rival_referee import ollama_gen
-from both_fix import run, EXAM, REPOS
+
+# self-contained constants (was: from both_fix import ... — legacy module)
+REPOS = "C:/bugdata/repos"
+EXAM = HERE / ".." / "exams" / "exam_bugs_hard.jsonl"
+
+
+def run(cmd, cwd, timeout=900):
+    """Shell helper: returns (returncode, combined output)."""
+    try:
+        p = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True,
+                           timeout=timeout, shell=True)
+        return p.returncode, (p.stdout or "") + (p.stderr or "")
+    except subprocess.TimeoutExpired:
+        return 124, "TIMEOUT"
 
 OUT = HERE / ".." / "results" / "sr_fix_results.json"
 FIXERS = ["qwen3.5:4b", "gemma2:2b"]

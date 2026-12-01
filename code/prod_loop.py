@@ -22,6 +22,7 @@ import leaf_harness as L
 from sr_fix import run, EXAM, REPOS, parse_sr, apply_sr
 import myron_grading as G          # proof-of-brokenness + state snapshots
 import myron_memory as M           # card v3 store + retrieval + family rules
+import myron_teacher as T          # paid tier: agentic teacher + helpers
 
 OUT = "C:/Users/edogu/myron/results/prod_loop_results.json"
 CARDS_DIR = M.CARDS_DIR
@@ -43,186 +44,11 @@ snap_state = G.snap_state  # myron_grading
 save_card = M.save_card  # myron_memory
 
 
-def teacher_call(prompt):
-    """NVIDIA free endpoint first (user directive 1 Dec: nemotron + glm).
-    OpenRouter free models as last resort."""
-    attempts = [
-        (L.NVIDIA_URL, "nvidia/nemotron-3.5-super-vl-120b-a12b", L.NV_KEY),
-        (L.NVIDIA_URL, "nvidia/nemotron-3.5-lightning-30b-a3b", L.NV_KEY),
-        (L.NVIDIA_URL, "z-ai/glm-5.3-flash", L.NV_KEY),
-        (OPENROUTER_URL, "nvidia/nemotron-3.5-lightning:free", L.OR_KEY),
-    ]
-    for url, model, key in attempts:
-        body = {"model": model,
-                "messages": [{"role": "user", "content": prompt}],
-                "max_tokens": 4096, "temperature": 0.2}
-        if url == L.NVIDIA_URL:
-            body["chat_template_kwargs"] = {"enable_thinking": False}
-        else:
-            body["reasoning"] = {"enabled": False}
-        headers = {"Content-Type": "application/json"}
-        if key:
-            headers["Authorization"] = "Bearer " + key
-        for attempt in range(3):
-            try:
-                req = urllib.request.Request(
-                    url, data=json.dumps(body).encode(), headers=headers)
-                with urllib.request.urlopen(req, timeout=600) as r:
-                    resp = json.loads(r.read())
-                msg = resp["choices"][0]["message"]
-                return (msg.get("content") or msg.get("reasoning_content") or ""
-                        ).encode("ascii", "replace").decode(), model
-            except Exception as exc:
-                print(f"    teacher {model.split('/')[-1]} retry {attempt+1}/3 "
-                      f"({str(exc)[:60]})", flush=True)
-                time.sleep(2 ** attempt * 3)
-    return None, "none"
-
-
-def teacher_solve(bug, e, repo, pfiles, f2p, eye_notes, gold):
-    """Teacher = a big model working AGENTICALLY through the Leaf loop:
-    reads files, edits, runs the tests itself — like Claude Code would.
-    No SR-format choke-point. Models tried in order, first that works."""
-    candidates = [
-        # NVIDIA free endpoint per user directive (1 Dec): nemotron solving
-        # + glm as teacher. DeepSeek billed stays as final fallback.
-        ("nvidia/nemotron-3.5-super-vl-120b-a12b", L.NVIDIA_URL, L.NV_KEY),
-        ("nvidia/nemotron-3.5-lightning-30b-a3b", L.NVIDIA_URL, L.NV_KEY),
-        ("z-ai/glm-5.3-flash", L.NVIDIA_URL, L.NV_KEY),
-        ("deepseek/deepseek-v4.1-flash-1017", OPENROUTER_URL, L.OR_KEY),
-    ]
-    SPEND_CAP = float(os.environ.get("TEACHER_CAP", "3.00"))
-    PRICE = {"deepseek": (0.02, 0.20)}   # $/M in, $/M out per model family
-    spend = 0.0
-    stage_deadline = time.monotonic() + 1500   # hard 25-min box for ALL teacher work
-    targets = [t for t in f2p
-               if os.path.isfile(os.path.join(repo, t.split("::")[0]))]
-    vpy = L.venv_py(bug)
-    tb = ""
-    if targets:
-        argsfile = os.path.join(repo, "_f2p.txt")
-        open(argsfile, "w", encoding="utf-8").write("\n".join(targets[:80]))
-        p = subprocess.run(
-            f'"{vpy}" -m pytest -q --no-header -p no:cacheprovider '
-            f'@{argsfile} --tb=short',
-            cwd=repo, capture_output=True, text=True, shell=True, timeout=900,
-            encoding="utf-8", errors="replace")
-        tb = ((p.stdout or "") + (p.stderr or ""))[-1000:]
-
-    instruction = (
-        f"Repository root: {repo} — bash starts there (Windows, Git Bash; "
-        "do NOT cd to /home/user or /testbed).\n"
-        f"Issue:\n{e['problem_statement'][:4000]}\n\n"
-        f"These tests currently FAIL and must pass:\n"
-        + "\n".join((f2p or [])[:20]) + "\n\n"
-        f"Current test output:\n{tb}\n\n"
-        f"Small-model attempts already failed — do it properly:\n"
-        f"{eye_notes[:500]}\n\n"
-        f"Run tests with: {vpy} -m pytest <test-file> -q\n"
-        "Read the relevant code, make the minimal focused edit, run the "
-        "tests until they pass.")
-
-    prev_cap = L.MAX_TOTAL_TIME_SEC
-    L.MAX_TOTAL_TIME_SEC = 700    # 12 min per round; 2 rounds fit the 25-min box
-    for model, url, key in candidates:
-        if time.monotonic() > stage_deadline:
-            print("    teacher stage time-box hit — flagging bug", flush=True)
-            break
-        run("git checkout -- . && git clean -fd", repo, 60)
-        run(f'git apply "{gold}"', repo, 120)
-        for rnd in (1, 2):
-            if spend >= SPEND_CAP:
-                print(f"    SPEND CAP ${SPEND_CAP:.2f} hit — skipping to free",
-                      flush=True)
-                break
-            try:
-                r = L.leaf_run(repo, instruction, model, url, key,
-                               log_prefix=(f"[teacher|{model.split('/')[-1][:12]}"
-                                           f"|r{rnd}] "),
-                               hint_files=pfiles, max_nudges=5)
-            except Exception as exc:
-                print(f"    teacher {model} crashed: {str(exc)[:100]}", flush=True)
-                break
-            pin, pout = r.get("prompt_tokens", 0), r.get("completion_tokens", 0)
-            for fam, (pi, po) in PRICE.items():
-                if fam in model:
-                    spend += pin / 1e6 * pi + pout / 1e6 * po
-            print(f"    teacher spend so far: ${spend:.4f}", flush=True)
-            solved, g = L.grade(bug, f2p)
-            if solved:
-                L.MAX_TOTAL_TIME_SEC = prev_cap
-                patch = L.get_patch(repo)
-                blocks = [(o, n) for o, n in extract_sr_from_patch(patch)]
-                return True, f"teacher-agent-solved ({model})", blocks, \
-                    r.get("final_message", "")
-            if rnd == 1:
-                print(f"    teacher {model} round1 exit={r['exit_reason']} "
-                      f"steps={r['n_steps']} — resuming from partial progress",
-                      flush=True)
-                # round 2 resumes on the SAME tree: partial edits persist
-                continue
-        print(f"    teacher {model} failed both rounds — next candidate",
-              flush=True)
-    L.MAX_TOTAL_TIME_SEC = prev_cap
-    return False, "teacher-agent-failed", [], ""
-
-
-def eye_call(prompt, model):
-    """Plain text completion against local Ollama (no tools, 2 retries).
-    Drift guards: end-of-context language rule + CJK tripwire (research #4)."""
-    body = {"model": model,
-            "messages": [{"role": "user",
-                          "content": prompt + "\n\nReply in English."}],
-            "max_tokens": 2500, "temperature": 0.2}
-    for attempt in range(3):
-        try:
-            req = urllib.request.Request(
-                L.OLLAMA_URL, data=json.dumps(body).encode(),
-                headers={"Content-Type": "application/json"})
-            with urllib.request.urlopen(req, timeout=600) as r:
-                resp = json.loads(r.read())
-            msg = resp["choices"][0]["message"]
-            out = (msg.get("content") or ""
-                   ).encode("ascii", "replace").decode()
-            if re.search(r"[一-鿿぀-ヿ가-힯]", out):
-                print(f"    eye {model}: CJK drift detected, retrying",
-                      flush=True)
-                continue
-            return out
-        except Exception as exc:
-            print(f"    eye {model} retry {attempt+1}/3 ({str(exc)[:60]})",
-                  flush=True)
-            time.sleep(2 ** attempt * 2)
-    return ""
-
-
-def sr_reflect(blocks, repo, pfiles):
-    """Drift research #1 (aider loop): on match failure, return the closest
-    real lines per block so the model can correct its copy."""
-    import difflib
-    report = []
-    for f, _r in blocks[:2]:
-        best, best_score = "", 0.0
-        for hf in pfiles[:3]:
-            fp = os.path.join(repo, hf)
-            if not os.path.isfile(fp):
-                continue
-            src = open(fp, encoding="utf-8", errors="replace").read()
-            lines = src.splitlines()
-            window = f.splitlines()
-            for i in range(0, max(1, len(lines) - len(window) + 1)):
-                chunk = "\n".join(lines[i:i + len(window)])
-                sc = difflib.SequenceMatcher(None, f, chunk).ratio()
-                if sc > best_score:
-                    best_score, best = sc, chunk
-        report.append(f"Your FIND block did not match. Closest real lines "
-                      f"(similarity {best_score:.2f}):\n{best}\n"
-                      "Copy the file's lines EXACTLY, including whitespace.")
-    return "\n\n".join(report)
-
-
-# family disease rules — extracted once from all solved bugs (pattern_rules.json)
 FAMILY_RULES = M.FAMILY_RULES  # myron_memory
+teacher_call = T.teacher_call
+teacher_solve = T.teacher_solve
+eye_call = T.eye_call
+sr_reflect = T.sr_reflect
 
 
 def rescue_apply(repo, pfiles, blocks, sim_min=0.8):

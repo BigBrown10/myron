@@ -1,0 +1,31 @@
+{
+ "bug": "test/bug-1",
+ "pattern": {
+  "trigger": "trigger text",
+  "scope": "",
+  "fix_pattern": "fix pattern"
+ },
+ "failure_cause": "",
+ "conditional_lessons": [
+  "IF trigger text THEN fix pattern"
+ ],
+ "strategy": "s",
+ "edits": [
+  {
+   "find": "OLD",
+   "replace": "NEW"
+  }
+ ],
+ "state": {
+  "pre": {
+   "a.py": "OLD LINE\nrest\n"
+  },
+  "post": {
+   "a.py": "NEW LINE\nrest\n"
+  }
+ },
+ "source": "teacher",
+ "teacher_written": true,
+ "referee_gated": true,
+ "saved_at": "2026-12-01 21:19"
+}

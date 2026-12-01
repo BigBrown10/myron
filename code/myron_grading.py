@@ -17,7 +17,7 @@ REPOS = L.REPOS
 venv_py = L.venv_py
 
 
-def f2p_failure_count(bug, f2p):
+def f2p_failure_count(bug: str, f2p: 'list[str] | str') -> int:
     """Run the F2P tests; return number FAILED. Proof-of-brokenness check."""
     if isinstance(f2p, str):  # stringified-list trap (single-quoted)
         import ast as _a
@@ -57,7 +57,7 @@ def f2p_failure_count(bug, f2p):
         return -1
 
 
-def snap_state(repo, pfiles):
+def snap_state(repo: str, pfiles: 'list[str]') -> dict:
     """Snapshot the pre-fix (or post-fix) content of touched files."""
     d = {}
     for hf in pfiles[:4]:
@@ -69,7 +69,7 @@ def snap_state(repo, pfiles):
     return d
 
 
-def extract_sr_from_patch(patch):
+def extract_sr_from_patch(patch: str) -> 'list[tuple[str, str]]':
     """Unified diff -> (find, replace) pairs for the memory card."""
     out, cur_old, cur_new = [], [], []
     for line in patch.splitlines():
