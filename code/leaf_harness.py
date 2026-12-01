@@ -36,19 +36,30 @@ OLLAMA_URL = "http://localhost:11434/v1/chat/completions"
 OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
 with open("C:/Users/edogu/rivalnet/.env") as fh:
     NV_KEY = [l.split("=", 1)[1].strip() for l in fh if l.startswith("NVIDIA_API_KEY")][0]
-# OpenRouter key lives in the nmafc bench .env (per session 77fd22d8 notes)
-with open("C:/nmafc_vs_backboard/nmafc/.env") as fh:
-    _or_keys = [l.split("=", 1)[1].strip() for l in fh
-                if l.startswith("OPENROUTER_API_KEY")]
-OR_KEY = os.environ.get("OR_KEY_IDX") and _or_keys[int(os.environ["OR_KEY_IDX"]) - 1] \
-    or _or_keys[0]
-OR_KEYS = _or_keys  # rotate on 429: call_model tries next key automatically
+# OpenRouter key: environment first, then local .env files (never commit
+# keys — verified clean in git history 2026-12-01)
+OR_KEY = os.environ.get("OPENROUTER_API_KEY", "")
+if not OR_KEY:
+    for _p in ("C:/nmafc_vs_backboard/nmafc/.env",):
+        try:
+            with open(_p) as fh:
+                OR_KEY = [l.split("=", 1)[1].strip() for l in fh
+                          if l.startswith("OPENROUTER_API_KEY")][0]
+            break
+        except (OSError, IndexError):
+            continue
 
 
 def _rotate_key(cur):
     """Return the next OpenRouter key after cur (wraps, skips same)."""
-    for k in OR_KEYS:
-        if k != cur:
+    if not cur:
+        return cur
+    keys = []
+    if os.environ.get("OPENROUTER_API_KEY"):
+        keys.append(os.environ["OPENROUTER_API_KEY"])
+    keys.append(OR_KEY)
+    for k in keys:
+        if k and k != cur:
             return k
     return cur
 
