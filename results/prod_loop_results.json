@@ -1,0 +1,29 @@
+{
+ "rows": [
+  {
+   "bug": "mozilla__bleach.73871d76.combine_file__zv61u1df",
+   "verdict": "solved-by-memory",
+   "mode": "state",
+   "card": "mozilla__bleach.73871d76.combine_file__zv61u1df.json"
+  },
+  {
+   "bug": "oauthlib__oauthlib.1fd52536.combine_module__03hv882r",
+   "verdict": "solved-by-memory",
+   "mode": "state",
+   "card": "oauthlib__oauthlib.1fd52536.combine_module__03hv882r.json"
+  },
+  {
+   "bug": "oauthlib__oauthlib.1fd52536.lm_rewrite__90y8ho2d",
+   "verdict": "solved-by-memory",
+   "mode": "state",
+   "card": "oauthlib__oauthlib.1fd52536.lm_rewrite__90y8ho2d.json"
+  },
+  {
+   "bug": "pygments__pygments.27649ebb.func_pm_class_rm_funcs__opjjltx8",
+   "verdict": "solved-by-memory",
+   "mode": "state",
+   "card": "pygments__pygments.27649ebb.func_pm_class_rm_funcs__opjjltx8.json"
+  }
+ ],
+ "greens": 4
+}

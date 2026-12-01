@@ -1,0 +1,70 @@
+{
+ "gated": {
+  "PyCQA__flake8.cf1542ce.pr_1849": {
+   "repro": "import sys\n\ntry:\n    from flake8._compat import FSTRING_START, FSTRING_MIDDLE, FSTRING_END\nexcept ImportError as e:\n    print(\"FAIL: Cannot import from flake8._compat:\", e)\n    sys.exit(1)\n\ntry:\n    from flake8.checker import FileChecker\nexcept ImportError as e:\n    print(\"FAIL: Cannot import FileChecker:\", e)\n    sys.exit(1)\n\ntry:\n    from flake8.processor import FileProcessor\nexcept ImportError as e:\n    print(\"FAIL: Cannot import FileProcessor:\", e)\n    sys.exit(1)\n\n# Verify the constants have valid values (not -1 on Python 3.12+)\nif sys.version_info >= (3, 12):\n    if FSTRING_START == -1 or FSTRING_MIDDLE == -1 or FSTRING_END == -1:\n        print(\"FAIL: FSTRING constants not properly set for Python 3.12+\")\n        sys.exit(1)\n\n# Try to instantiate a FileProcessor to trigger the code paths\n# that use the FSTRING constants\ntry:\n    import tokenize\n    from io import StringIO\n    \n    # Simple test code with an f-string\n    test_code = 'x = f\"hello {1+1}\"\\n'\n    tokens = list(tokenize.generate_tokens(StringIO(test_code).readline))\n    \n    # Check that we can find FSTRING_START in tokens (on 3.12+)\n    if sys.version_info >= (3, 12):\n        found_fstring_start = any(t.type == FSTRING_START for t in tokens)\n        if not found_fstring_start:\n            print(\"FAIL: FSTRING_START not found in tokenized f-string\")\n            sys.exit(1)\nexcept Exception as e:\n    print(\"FAIL: Error during tokenization test:\", e)\n    sys.exit(1)\n\nprint(\"repro-pass\")",
+   "rounds": 1
+  },
+  "conan-io__conan.86f29e13.pr_13044": {
+   "repro": "import sys\nimport os\nimport tempfile\nimport shutil\n\n# Add the repo root to path\nsys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))\n\nfrom conan.api.subapi.new import NewAPI\nfrom conan.api.conan_api import ConanAPI\nfrom conan.cli.cli import Cli\nfrom conan.api.output import ConanOutput\nfrom io import StringIO\n\n\ndef test_new_command_bug():\n    \"\"\"Test the bug in conan new command with requires in template\"\"\"\n    \n    # Create a temporary directory for output\n    with tempfile.TemporaryDirectory() as tmpdir:\n        output_stream = StringIO()\n        output = ConanOutput(output_stream)\n        \n        # Initialize ConanAPI\n        conan_api = ConanAPI()\n        \n        # Get the NewAPI\n        new_api = NewAPI(conan_api)\n        \n        # Try to create a new package using cmake_lib template with requires\n        # This should trigger the bug with as_iterable\n        try:\n            # The bug is in the template rendering when 'requires' is provided\n            # The template uses as_iterable(requires) but as_iterable is not properly defined\n            # or is defined incorrectly in the buggy version\n            \n            # We need to test the template rendering directly\n            # Let's check if the template has the buggy code\n            from conan.internal.api.new import cmake_lib\n            \n            # Check if the template contains the buggy as_iterable usage\n            template_content = cmake_lib.conanfile_sources_v2\n            if \"as_iterable(requires)\" in template_content:\n                # This is the buggy version\n                raise AssertionError(\"Bug detected: template uses as_iterable(requires)\")\n            \n            # Also check the basic template\n            from conan.internal.api.new import basic\n            basic_template = basic._conanfile\n            if \"as_iterable(requires)\" in basic_template:\n                raise AssertionError(\"Bug detected: basic template uses as_iterable(requires)\")\n            \n            # If we reach here, the bug is fixed\n            print(\"repro-pass\")\n            \n        except AssertionError as e:\n            if \"Bug detected\" in str(e):\n                # Bug exists - this is expected for the buggy version\n                raise\n            else:\n                # Some other assertion error\n                raise\n        except Exception as e:\n            # Other errors might be due to missing setup, but we're testing the template content\n            # Check if it's the as_iterable bug\n            if \"as_iterable\" in str(e):\n                raise AssertionError(\"Bug detected: as_iterable error during rendering\")\n            raise\n\n\nif __name__ == \"__main__\":\n    try:\n        test_new_command_bug()\n    except AssertionError as e:\n        if \"Bug detected\" in str(e):\n            print(f\"REPRO-FAIL: {e}\")\n            sys.exit(1)\n        else:\n            raise\n    except Exception as e:\n        print(f\"REPRO-ERROR: {e}\")\n        sys.exit(2)\n    \n    print(\"repro-pass\")\n    sys.exit(0)",
+   "rounds": 2
+  }
+ },
+ "failed": {
+  "agronholm__exceptiongroup.0b4f4937.combine_module__lvq30r88": {
+   "rounds": [
+    "r2: passes-on-buggy (dud)",
+    "r3: passes-on-buggy (dud)",
+    "r4: passes-on-buggy (dud)"
+   ]
+  },
+  "facelessuser__soupsieve.a8080d97.lm_rewrite__6l7btd8y": {
+   "rounds": [
+    "r2: fails-both-trees",
+    "r3: fails-both-trees",
+    "r4: fails-both-trees"
+   ]
+  },
+  "getmoto__moto.694ce1f4.combine_module__qmlyvre7": {
+   "rounds": [
+    "r2: syntax SyntaxError line 44: unterminated string literal (detected a",
+    "r3: fails-both-trees",
+    "r4: syntax SyntaxError line 7: unterminated string literal (detected at"
+   ]
+  },
+  "mozilla__bleach.73871d76.combine_file__zv61u1df": {
+   "rounds": [
+    "r2: fails-both-trees",
+    "r3: fails-both-trees",
+    "r4: fails-both-trees"
+   ]
+  },
+  "oauthlib__oauthlib.1fd52536.combine_module__03hv882r": {
+   "rounds": [
+    "r2: fails-both-trees",
+    "r3: fails-both-trees",
+    "r4: fails-both-trees"
+   ]
+  },
+  "oauthlib__oauthlib.1fd52536.lm_rewrite__90y8ho2d": {
+   "rounds": [
+    "r2: fails-both-trees",
+    "r3: fails-both-trees",
+    "r4: syntax SyntaxError line 20: '(' was never closed"
+   ]
+  },
+  "pandas-dev__pandas.95280573.func_pm_class_rm_funcs__069qd7fn": {
+   "rounds": [
+    "r2: fails-both-trees",
+    "r3: fails-both-trees",
+    "r4: fails-both-trees"
+   ]
+  },
+  "seperman__deepdiff.ed252022.lm_rewrite__t8ij5nxa": {
+   "rounds": [
+    "r2: fails-both-trees",
+    "r3: fails-both-trees",
+    "r4: fails-both-trees"
+   ]
+  }
+ }
+}

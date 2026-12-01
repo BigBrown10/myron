@@ -1,0 +1,473 @@
+{
+ "rows": [
+  {
+   "id": "pytest-dev__pytest-xdist-901",
+   "tier": "medium",
+   "attempts": [
+    {
+     "model": "qwen3.5:4b",
+     "status": "no-diff"
+    },
+    {
+     "model": "gemma2:2b",
+     "status": "no-diff"
+    }
+   ]
+  },
+  {
+   "id": "pandas-dev__pandas-49212",
+   "tier": "medium",
+   "attempts": [
+    {
+     "model": "qwen3.5:4b",
+     "status": "apply-failed",
+     "err": "error: corrupt patch at line 12\nerror: corrupt patch at line 12\n"
+    },
+    {
+     "model": "gemma2:2b",
+     "status": "apply-failed",
+     "err": "ormats/style.py:316\nerror: pandas/io/formats/style.py: patch does not apply\n_fix.patch:13: trailing whitespace.\n          chain-like manner. \nerror: patch failed: pandas/io/formats/style.py:316\nerror: pandas/io/formats/style.py: patch does not apply\n"
+    }
+   ]
+  },
+  {
+   "id": "qiskit__qiskit-11432",
+   "tier": "medium",
+   "attempts": [
+    {
+     "model": "qwen3.5:4b",
+     "status": "no-diff"
+    },
+    {
+     "model": "gemma2:2b",
+     "status": "apply-failed",
+     "err": "cation...\nerror: patch failed: qiskit/circuit/quantumcircuit.py:953\nerror: qiskit/circuit/quantumcircuit.py: patch does not apply\nerror: patch failed: qiskit/circuit/quantumcircuit.py:953\nerror: qiskit/circuit/quantumcircuit.py: patch does not apply\n"
+    }
+   ]
+  },
+  {
+   "id": "agronholm__exceptiongroup.0b4f4937.combine_module__lvq30r88",
+   "tier": "medium",
+   "attempts": [
+    {
+     "model": "qwen3.5:4b",
+     "status": "tests-failed",
+     "passed": 0,
+     "failed": -1
+    },
+    {
+     "model": "gemma2:2b",
+     "status": "tests-failed",
+     "passed": 0,
+     "failed": -1
+    }
+   ]
+  },
+  {
+   "id": "pallets__werkzeug-2995",
+   "tier": "medium",
+   "attempts": [
+    {
+     "model": "qwen3.5:4b",
+     "status": "apply-failed",
+     "err": "ailed: src/werkzeug/datastructures/headers.py:518\nerror: src/werkzeug/datastructures/headers.py: patch does not apply\nerror: patch failed: src/werkzeug/datastructures/headers.py:518\nerror: src/werkzeug/datastructures/headers.py: patch does not apply\n"
+    },
+    {
+     "model": "gemma2:2b",
+     "status": "no-diff"
+    }
+   ]
+  },
+  {
+   "id": "sqlfluff__sqlfluff.50a1c4b6.combine_file__94rvhh1o",
+   "tier": "medium",
+   "attempts": [
+    {
+     "model": "qwen3.5:4b",
+     "status": "apply-failed",
+     "err": "error: corrupt patch at line 9\nerror: corrupt patch at line 9\n"
+    },
+    {
+     "model": "gemma2:2b",
+     "status": "no-diff"
+    }
+   ]
+  },
+  {
+   "id": "getmoto__moto.694ce1f4.combine_module__qmlyvre7",
+   "tier": "medium",
+   "attempts": [
+    {
+     "model": "qwen3.5:4b",
+     "status": "tests-failed",
+     "passed": 0,
+     "failed": -1
+    },
+    {
+     "model": "gemma2:2b",
+     "status": "apply-failed",
+     "err": "error: corrupt patch at line 24\nerror: corrupt patch at line 24\n"
+    }
+   ]
+  },
+  {
+   "id": "pandas-dev__pandas-51987",
+   "tier": "medium",
+   "attempts": [
+    {
+     "model": "qwen3.5:4b",
+     "status": "apply-failed",
+     "err": "/arrow/array.py:432\nerror: pandas/core/arrays/arrow/array.py: patch does not apply\n_fix.patch:17: trailing whitespace.\n        \nerror: patch failed: pandas/core/arrays/arrow/array.py:432\nerror: pandas/core/arrays/arrow/array.py: patch does not apply\n"
+    },
+    {
+     "model": "gemma2:2b",
+     "status": "apply-failed",
+     "err": "/arrow/array.py:429\nerror: pandas/core/arrays/arrow/array.py: patch does not apply\n_fix.patch:34: trailing whitespace.\n        \nerror: patch failed: pandas/core/arrays/arrow/array.py:429\nerror: pandas/core/arrays/arrow/array.py: patch does not apply\n"
+    }
+   ]
+  },
+  {
+   "id": "fsspec__universal_pathlib-134",
+   "tier": "medium",
+   "attempts": [
+    {
+     "model": "qwen3.5:4b",
+     "status": "apply-failed",
+     "err": "espace.\n        \n_fix.patch:23: trailing whitespace.\n            implementation_path: Fully qualified Python path to the class \n_fix.patch:38: trailing whitespace.\n        \n_fix.patch:47: trailing whitespace.\n        \nerror: corrupt patch at line 52\n"
+    },
+    {
+     "model": "gemma2:2b",
+     "status": "apply-failed",
+     "err": "sary blob to perform 3-way merge.\nFalling back to direct application...\nerror: patch failed: upath/registry.py:23\nerror: upath/registry.py: patch does not apply\nerror: patch failed: upath/registry.py:23\nerror: upath/registry.py: patch does not apply\n"
+    }
+   ]
+  },
+  {
+   "id": "learningequality__studio-5156",
+   "tier": "medium",
+   "attempts": [
+    {
+     "model": "qwen3.5:4b",
+     "status": "apply-failed",
+     "err": " line 98\n_fix.patch:68: trailing whitespace.\n    \n_fix.patch:75: trailing whitespace.\n    \n_fix.patch:79: trailing whitespace.\n        \n_fix.patch:86: trailing whitespace.\n    \n_fix.patch:89: trailing whitespace.\n    \nerror: corrupt patch at line 98\n"
+    },
+    {
+     "model": "gemma2:2b",
+     "status": "apply-failed",
+     "err": "tentcuration/contentcuration/models.py:66\nerror: contentcuration/contentcuration/models.py: patch does not apply\nerror: patch failed: contentcuration/contentcuration/models.py:66\nerror: contentcuration/contentcuration/models.py: patch does not apply\n"
+    }
+   ]
+  },
+  {
+   "id": "stfc__psyclone-2609",
+   "tier": "medium",
+   "attempts": [
+    {
+     "model": "qwen3.5:4b",
+     "status": "apply-failed",
+     "err": "error: corrupt patch at line 54\nerror: corrupt patch at line 54\n"
+    },
+    {
+     "model": "gemma2:2b",
+     "status": "apply-failed",
+     "err": ".patch:30: trailing whitespace.\n \n_fix.patch:40: trailing whitespace.\n \n_fix.patch:50: trailing whitespace.\n \nerror: patch failed: src/psyclone/psyir/nodes/acc_directives.py:146\nerror: src/psyclone/psyir/nodes/acc_directives.py: patch does not apply\n"
+    }
+   ]
+  },
+  {
+   "id": "oauthlib__oauthlib.1fd52536.combine_module__03hv882r",
+   "tier": "medium",
+   "attempts": [
+    {
+     "model": "qwen3.5:4b",
+     "status": "apply-failed",
+     "err": "es/authorization_code.py: patch does not apply\nerror: patch failed: oauthlib/oauth2/rfc6749/grant_types/resource_owner_password_credentials.py:93\nerror: oauthlib/oauth2/rfc6749/grant_types/resource_owner_password_credentials.py: patch does not apply\n"
+    },
+    {
+     "model": "gemma2:2b",
+     "status": "apply-failed",
+     "err": "error: corrupt patch at line 1015\nerror: corrupt patch at line 1015\n"
+    }
+   ]
+  },
+  {
+   "id": "PyCQA__flake8.cf1542ce.pr_1849",
+   "tier": "medium",
+   "attempts": [
+    {
+     "model": "qwen3.5:4b",
+     "status": "tests-failed",
+     "passed": 0,
+     "failed": -1
+    },
+    {
+     "model": "gemma2:2b",
+     "status": "no-diff"
+    }
+   ]
+  },
+  {
+   "id": "tobikodata__sqlmesh-2604",
+   "tier": "medium",
+   "attempts": [
+    {
+     "model": "qwen3.5:4b",
+     "status": "no-diff"
+    },
+    {
+     "model": "gemma2:2b",
+     "status": "no-edit-hunks",
+     "diff": "--- a/docs/concepts/macros/sqlmesh_macros.md\n+++ b/docs/concepts/macros/sqlmesh_macros.md\n@@ -602,7 +602,7 @@\n 603: - `except` (optional): A list of columns to exclude\n 604: - `prefix` (optional): A string to use as a prefix for all selected column names\n 605: - `suffix` (optional): A string to use "
+    }
+   ]
+  },
+  {
+   "id": "python-cmd2__cmd2-781",
+   "tier": "hard",
+   "attempts": [
+    {
+     "model": "qwen3.5:4b",
+     "status": "no-diff"
+    },
+    {
+     "model": "gemma2:2b",
+     "status": "apply-failed",
+     "err": "ecessary blob to perform 3-way merge.\nFalling back to direct application...\nerror: patch failed: cmd2/__init__.py:14\nerror: cmd2/__init__.py: patch does not apply\nerror: patch failed: cmd2/__init__.py:14\nerror: cmd2/__init__.py: patch does not apply\n"
+    }
+   ]
+  },
+  {
+   "id": "mill1000__midea-msmart-181",
+   "tier": "hard",
+   "attempts": [
+    {
+     "model": "qwen3.5:4b",
+     "status": "no-diff"
+    },
+    {
+     "model": "gemma2:2b",
+     "status": "apply-failed",
+     "err": "error: corrupt patch at line 11\nerror: corrupt patch at line 11\n"
+    }
+   ]
+  },
+  {
+   "id": "openmdao__openmdao-3318",
+   "tier": "hard",
+   "attempts": [
+    {
+     "model": "qwen3.5:4b",
+     "status": "apply-failed",
+     "err": "he necessary blob to perform 3-way merge.\nFalling back to direct application...\nerror: patch failed: openmdao/api.py:63\nerror: openmdao/api.py: patch does not apply\nerror: patch failed: openmdao/api.py:63\nerror: openmdao/api.py: patch does not apply\n"
+    },
+    {
+     "model": "gemma2:2b",
+     "status": "apply-failed",
+     "err": "error: corrupt patch at line 332\nerror: corrupt patch at line 332\n"
+    }
+   ]
+  },
+  {
+   "id": "conan-io__conan.86f29e13.pr_13044",
+   "tier": "hard",
+   "attempts": [
+    {
+     "model": "qwen3.5:4b",
+     "status": "apply-failed",
+     "err": ":119\nerror: conan/api/subapi/new.py: patch does not apply\n_fix.patch:30: trailing whitespace.\n        \n_fix.patch:39: trailing whitespace.\n        \nerror: patch failed: conan/api/subapi/new.py:119\nerror: conan/api/subapi/new.py: patch does not apply\n"
+    },
+    {
+     "model": "gemma2:2b",
+     "status": "apply-failed",
+     "err": "error: corrupt patch at line 376\nerror: corrupt patch at line 376\n"
+    }
+   ]
+  },
+  {
+   "id": "cookiecutter__cookiecutter.b4451231.lm_rewrite__5eis1dv6",
+   "tier": "brutal",
+   "attempts": [
+    {
+     "model": "qwen3.5:4b",
+     "status": "apply-failed",
+     "err": " perform 3-way merge.\nFalling back to direct application...\nerror: patch failed: cookiecutter/main.py:82\nerror: cookiecutter/main.py: patch does not apply\nerror: patch failed: cookiecutter/main.py:82\nerror: cookiecutter/main.py: patch does not apply\n"
+    },
+    {
+     "model": "gemma2:2b",
+     "status": "no-edit-hunks",
+     "diff": "--- a/cookiecutter/main.py\n+++ b/cookiecutter/main.py\n@@ -89,7 +89,7 @@\n \n     # Run pre_prompt hook\n 100:     repo_dir = str(run_pre_prompt_hook(base_repo_dir)) if accept_hooks else repo_dir\n 101:     # Always remove temporary dir if it was created\n 102:     cleanup = repo_dir != base_repo_dir\n 103"
+    }
+   ]
+  },
+  {
+   "id": "pandas-dev__pandas.95280573.func_pm_class_rm_funcs__069qd7fn",
+   "tier": "brutal",
+   "attempts": [
+    {
+     "model": "qwen3.5:4b",
+     "status": "no-diff"
+    },
+    {
+     "model": "gemma2:2b",
+     "status": "no-edit-hunks",
+     "diff": "--- a/pandas/io/formats/html.py\n+++ b/pandas/io/formats/html.py\n@@ -180,7 +180,7 @@\n 181:         def _write_cell(\n 182:             self, s: Any, kind: str = \"td\", indent: int = 0, tags: str | None = None\n 183:     ) -> None:\n 184:         if tags is not None:\n 185:             start_tag = f\"<{kind"
+    }
+   ]
+  },
+  {
+   "id": "ross-rotordynamics__ross-822",
+   "tier": "brutal",
+   "attempts": [
+    {
+     "model": "qwen3.5:4b",
+     "status": "apply-failed",
+     "err": " to direct application...\nerror: patch failed: ross/bearing_seal_element.py:367\nerror: ross/bearing_seal_element.py: patch does not apply\nerror: patch failed: ross/bearing_seal_element.py:367\nerror: ross/bearing_seal_element.py: patch does not apply\n"
+    },
+    {
+     "model": "gemma2:2b",
+     "status": "apply-failed",
+     "err": " to direct application...\nerror: patch failed: ross/bearing_seal_element.py:120\nerror: ross/bearing_seal_element.py: patch does not apply\nerror: patch failed: ross/bearing_seal_element.py:120\nerror: ross/bearing_seal_element.py: patch does not apply\n"
+    }
+   ]
+  },
+  {
+   "id": "sqlfluff__sqlfluff.50a1c4b6.combine_file__bffh63g0",
+   "tier": "brutal",
+   "attempts": [
+    {
+     "model": "qwen3.5:4b",
+     "status": "no-diff"
+    },
+    {
+     "model": "gemma2:2b",
+     "status": "no-edit-hunks",
+     "diff": "--- a/src/sqlfluff/utils/reflow/elements.py\n+++ b/src/sqlfluff/utils/reflow/elements.py\n@@ -678,7 +678,7 @@\n \n 679:         # The buffer is used to create the new reflow point to return\n 680:         segment_buffer, last_whitespace, new_results = process_spacing(\n 681:             list(self.segments"
+    }
+   ]
+  },
+  {
+   "id": "sqlfluff__sqlfluff.50a1c4b6.combine_file__obgsrkyi",
+   "tier": "brutal",
+   "attempts": [
+    {
+     "model": "qwen3.5:4b",
+     "status": "apply-failed",
+     "err": "error: corrupt patch at line 19\nerror: corrupt patch at line 19\n"
+    },
+    {
+     "model": "gemma2:2b",
+     "status": "no-diff"
+    }
+   ]
+  },
+  {
+   "id": "spikeinterface__spikeinterface-3347",
+   "tier": "brutal",
+   "attempts": [
+    {
+     "model": "qwen3.5:4b",
+     "status": "apply-failed",
+     "err": "terface/core/sortinganalyzer.py:1875\nerror: src/spikeinterface/core/sortinganalyzer.py: patch does not apply\nerror: patch failed: src/spikeinterface/core/sortinganalyzer.py:1875\nerror: src/spikeinterface/core/sortinganalyzer.py: patch does not apply\n"
+    },
+    {
+     "model": "gemma2:2b",
+     "status": "no-diff"
+    }
+   ]
+  },
+  {
+   "id": "Project-MONAI__MONAI.a09c1f08.lm_rewrite__sul251l3",
+   "tier": "brutal",
+   "attempts": [
+    {
+     "model": "qwen3.5:4b",
+     "status": "tests-failed",
+     "passed": 0,
+     "failed": -1
+    },
+    {
+     "model": "gemma2:2b",
+     "status": "apply-failed",
+     "err": "error: corrupt patch at line 36\nerror: corrupt patch at line 36\n"
+    }
+   ]
+  },
+  {
+   "id": "oauthlib__oauthlib.1fd52536.lm_rewrite__90y8ho2d",
+   "tier": "brutal",
+   "attempts": [
+    {
+     "model": "qwen3.5:4b",
+     "status": "no-diff"
+    },
+    {
+     "model": "gemma2:2b",
+     "status": "apply-failed",
+     "err": "error: corrupt patch at line 36\nerror: corrupt patch at line 36\n"
+    }
+   ]
+  },
+  {
+   "id": "pygments__pygments.27649ebb.func_pm_class_rm_funcs__opjjltx8",
+   "tier": "brutal",
+   "attempts": [
+    {
+     "model": "qwen3.5:4b",
+     "status": "no-diff"
+    },
+    {
+     "model": "gemma2:2b",
+     "status": "no-edit-hunks",
+     "diff": "--- a/pygments/lexers/data.py\n+++ b/pygments/lexers/data.py\n@@ -466,7 +466,7 @@\n 467:     whitespaces = {'\\u0020', '\\u000a', '\\u000d', '\\u0009'}\n 468: \n 469:     def get_tokens_unprocessed(self, text):\n 470:         \"\"\"Parse JSON data.\"\"\"\n 471: \n 472:         in_string = False\n 473:         in_escap"
+    }
+   ]
+  },
+  {
+   "id": "getmoto__moto.694ce1f4.func_pm_class_rm_funcs__jo4hdv28",
+   "tier": "brutal",
+   "attempts": [
+    {
+     "model": "qwen3.5:4b",
+     "status": "apply-failed",
+     "err": "ed)?\n--- a/moto/elbv2/models.py?\n+++ b/moto/elbv2/models.py?\n@@ -1630,3 +1630,3 @@?\n     def delete_load_balancer(self, arn: str) -> None:?\n         self.load_balancers.pop(arn, None)?\n-    ?\n+    # Ensure method is properly exposed and accessible?\n\n"
+    },
+    {
+     "model": "gemma2:2b",
+     "status": "apply-failed",
+     "err": "_fix.patch:7: trailing whitespace.\n    \nerror: corrupt patch at line 9\n_fix.patch:7: trailing whitespace.\n    \nerror: corrupt patch at line 9\n"
+    }
+   ]
+  },
+  {
+   "id": "s-knibbs__dataclasses-jsonschema-105",
+   "tier": "brutal",
+   "attempts": [
+    {
+     "model": "qwen3.5:4b",
+     "status": "no-diff"
+    },
+    {
+     "model": "gemma2:2b",
+     "status": "apply-failed",
+     "err": "patch does not apply\n_fix.patch:8: trailing whitespace.\n            value = None  # Fix: Set the value to None if it's NULL. \nerror: patch failed: dataclasses_jsonschema/__init__.py:317\nerror: dataclasses_jsonschema/__init__.py: patch does not apply\n"
+    }
+   ]
+  },
+  {
+   "id": "sqlfluff__sqlfluff.50a1c4b6.combine_file__x2fvdkn0",
+   "tier": "brutal",
+   "attempts": [
+    {
+     "model": "qwen3.5:4b",
+     "status": "no-diff"
+    },
+    {
+     "model": "gemma2:2b",
+     "status": "apply-failed",
+     "err": "error: corrupt patch at line 16\nerror: corrupt patch at line 16\n"
+    }
+   ]
+  }
+ ],
+ "greens": 0
+}

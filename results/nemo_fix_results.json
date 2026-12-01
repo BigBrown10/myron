@@ -1,0 +1,29 @@
+{
+ "rows": {
+  "agronholm__exceptiongroup.0b4f4937.combine_module__lvq30r88": {
+   "status": "apply-failed",
+   "err": "error: corrupt patch at line 128\nerror: corrupt patch at line 128\n",
+   "sample": "--- a/src/exceptiongroup/_exceptions.py\n+++ b/src/exceptiongroup/_exceptions.py\n@@ -13,7 +13,7 @@\n \n \n class BaseExceptionGroup(BaseException, Generic[_BaseExceptionT_co]):\n     \"\"\"A combination of multiple unrelated exceptions.\"\"\"\n \n-    def __new__(\n+    def __new__(cls: type[_BaseExceptionGroupSelf],\n         __message: str,\n         __exceptions: Sequence[_BaseExceptionT_co],\n     ) -> _BaseEx"
+  },
+  "pandas-dev__pandas-49212": {
+   "status": "no-diff",
+   "sample": ""
+  },
+  "qiskit__qiskit-11432": {
+   "status": "apply-failed",
+   "err": "pplication...\nerror: patch failed: qiskit/circuit/quantumcircuit.py:1\nerror: qiskit/circuit/quantumcircuit.py: patch does not apply\nerror: patch failed: qiskit/circuit/quantumcircuit.py:1\nerror: qiskit/circuit/quantumcircuit.py: patch does not apply\n",
+   "sample": "--- a/qiskit/circuit/quantumcircuit.py\n+++ b/qiskit/circuit/quantumcircuit.py\n@@ -1,5 +1,5 @@\n # This code is part of Qiskit.\n #\n # (C) Copyright IBM 2017.\n #\n # This code is licensed under the Apache License, Version 2.0. You may\n # obtain a copy of this license in the LICENSE.txt file in the root directory\n # of this source tree or at https://www.apache.org/licenses/LICENSE-2.0.\n #\n # Any modifi"
+  },
+  "pallets__werkzeug-2995": {
+   "status": "apply-failed",
+   "err": "error: corrupt patch at line 939\nerror: corrupt patch at line 939\n",
+   "sample": "--- a/src/werkzeug/datastructures/structures.py\n+++ b/src/werkzeug/datastructures/structures.py\n@@ -1,5 +1,5 @@\n from __future__ import annotations\n \n+import collections.abc as cabc\n import re\n import typing as t\n from .mixins import ImmutableHeadersMixin\n@@ -100,7 +101,7 @@ class MultiDict(MutableMapping[str, t.Any]):\n     def __init__(\n         self,\n         init_data: (\n             MultiDict\n"
+  },
+  "Project-MONAI__MONAI.a09c1f08.lm_rewrite__sul251l3": {
+   "status": "apply-failed",
+   "err": "works/nets/spade_autoencoderkl.py:133\nerror: monai/networks/nets/spade_autoencoderkl.py: patch does not apply\nerror: patch failed: monai/networks/nets/spade_autoencoderkl.py:133\nerror: monai/networks/nets/spade_autoencoderkl.py: patch does not apply\n",
+   "sample": "--- a/monai/networks/nets/spade_autoencoderkl.py\n+++ b/monai/networks/nets/spade_autoencoderkl.py\n@@ -133,13 +133,13 @@ class SPADEDecoder(nn.Module):\n         self.in_channels = in_channels\n         self.out_channels = out_channels\n         self.num_res_blocks = num_res_blocks\n-        self.attention_levels = attention_levels\n+        self.attention_levels = list(attention_levels)\n         self.l"
+  }
+ },
+ "greens": 0
+}

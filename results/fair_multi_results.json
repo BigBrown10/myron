@@ -1,0 +1,123 @@
+{
+ "rows": [
+  {
+   "bug": "mozilla__bleach.73871d76.combine_file__zv61u1df",
+   "solved": false,
+   "attempts": [
+    {
+     "model": "z-ai/glm-5.3-flash",
+     "status": "call-failed: HTTP Error 504: Gateway Timeout"
+    },
+    {
+     "model": "minimaxai/minimax-m3.1-flash",
+     "status": "no-blocks",
+     "raw_len": 36525
+    },
+    {
+     "model": "mistralai/mistral-large-4-1t-a52b",
+     "status": "call-failed: Remote end closed connection without response"
+    },
+    {
+     "model": "nvidia/nemotron-3-ultra-550b-a55b",
+     "status": "no-blocks",
+     "raw_len": 31283
+    }
+   ],
+   "f2p_count": 183
+  },
+  {
+   "bug": "oauthlib__oauthlib.1fd52536.combine_module__03hv882r",
+   "solved": false,
+   "attempts": [
+    {
+     "model": "z-ai/glm-5.3-flash",
+     "status": "call-failed: HTTP Error 504: Gateway Timeout"
+    },
+    {
+     "model": "minimaxai/minimax-m3.1-flash",
+     "status": "no-blocks",
+     "raw_len": 38814
+    },
+    {
+     "model": "mistralai/mistral-large-4-1t-a52b",
+     "status": "no-blocks",
+     "raw_len": 227
+    },
+    {
+     "model": "nvidia/nemotron-3-ultra-550b-a55b",
+     "status": "no-blocks",
+     "raw_len": 35700
+    }
+   ],
+   "f2p_count": 109
+  },
+  {
+   "bug": "oauthlib__oauthlib.1fd52536.lm_rewrite__90y8ho2d",
+   "solved": true,
+   "attempts": [
+    {
+     "model": "z-ai/glm-5.3-flash",
+     "status": "call-failed: HTTP Error 504: Gateway Timeout"
+    },
+    {
+     "model": "minimaxai/minimax-m3.1-flash",
+     "status": "no-blocks",
+     "raw_len": 39125
+    },
+    {
+     "model": "mistralai/mistral-large-4-1t-a52b",
+     "status": "no-blocks",
+     "raw_len": 385
+    },
+    {
+     "model": "nvidia/nemotron-3-ultra-550b-a55b",
+     "status": "solved",
+     "grade": {
+      "rc": 0,
+      "passed": 10,
+      "failed": -1,
+      "fail_names": [],
+      "err_lines": [],
+      "tail": "..........                                                               [100%]\n10 passed in 0.15s\n"
+     },
+     "applied": 1
+    }
+   ],
+   "f2p_count": 88
+  },
+  {
+   "bug": "pygments__pygments.27649ebb.func_pm_class_rm_funcs__opjjltx8",
+   "solved": true,
+   "attempts": [
+    {
+     "model": "z-ai/glm-5.3-flash",
+     "status": "call-failed: HTTP Error 504: Gateway Timeout"
+    },
+    {
+     "model": "minimaxai/minimax-m3.1-flash",
+     "status": "no-blocks",
+     "raw_len": 32402
+    },
+    {
+     "model": "mistralai/mistral-large-4-1t-a52b",
+     "status": "call-failed: Remote end closed connection without response"
+    },
+    {
+     "model": "nvidia/nemotron-3-ultra-550b-a55b",
+     "status": "solved",
+     "grade": {
+      "rc": 0,
+      "passed": 3,
+      "failed": -1,
+      "fail_names": [],
+      "err_lines": [],
+      "tail": "e convert to a list or tuple.\n  See https://docs.pytest.org/en/stable/deprecations.html#parametrize-iterators\n    metafunc.parametrize(*marker.args, **marker.kwargs, _param_mark=marker)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n3 passed, 3 skipped, 3 warnings in 0.26s\n"
+     },
+     "applied": 2
+    }
+   ],
+   "f2p_count": 6
+  }
+ ],
+ "solved_bugs": 2
+}

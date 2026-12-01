@@ -1,0 +1,488 @@
+{
+ "rows": [
+  {
+   "bug": "PyCQA__flake8.cf1542ce.pr_1849",
+   "tier": "medium",
+   "files": [
+    "src/flake8/_compat.py",
+    "src/flake8/checker.py",
+    "src/flake8/processor.py"
+   ],
+   "fixes": [
+    "applied 1 edit(s) to src/flake8/_compat.py (330->330 chars)",
+    "applied 1 edit(s) to src/flake8/_compat.py (330->330 chars)"
+   ],
+   "verdict": "tests-failed",
+   "last_fail": "lake8.cf1542ce.pr_1849\\src\\flake8\\processor.py\", line 1\n    token.type == tokenize.STRING and \"\\n\" in token.string        else:        if token.type == FSTRING_END:  # pragma: >=3.12 cover\"\"\"Module co"
+  },
+  {
+   "bug": "conan-io__conan.86f29e13.pr_13044",
+   "tier": "hard",
+   "files": [
+    "conan/api/subapi/new.py",
+    "conan/cli/commands/new.py",
+    "conan/internal/api/new/basic.py",
+    "conan/internal/api/new/cmake_exe.py",
+    "conan/internal/api/new/cmake_lib.py"
+   ],
+   "fixes": [
+    "apply-failed: FIND block not found in conan/api/subapi/new.py: 'from conan.api.conan_app impor"
+   ],
+   "verdict": "tests-failed",
+   "last_fail": "Traceback (most recent call last):\n  File \"C:\\bugdata\\repos\\conan-io__conan.86f29e13.pr_13044\\_repro_test.py\", line 4, in <module>\n    from conan.api.conan_app import ConanApp\nModuleNotFoundError: No "
+  },
+  {
+   "bug": "agronholm__exceptiongroup.0b4f4937.combine_module__lvq30r88",
+   "tier": "medium",
+   "files": [
+    "src/exceptiongroup/_exceptions.py",
+    "src/exceptiongroup/_formatting.py"
+   ],
+   "verdict": "repro-passes-on-buggy"
+  },
+  {
+   "bug": "cookiecutter__cookiecutter.b4451231.lm_rewrite__5eis1dv6",
+   "tier": "brutal",
+   "files": [
+    "cookiecutter/main.py"
+   ],
+   "fixes": [
+    "applied 1 edit(s) to cookiecutter/main.py (8182->8182 chars)",
+    "no-blocks"
+   ],
+   "verdict": "tests-failed",
+   "last_fail": ", in <module>\n    from cookiecutter.main import determine_repo_dir\n  File \"C:\\bugdata\\repos\\cookiecutter__cookiecutter.b4451231.lm_rewrite__5eis1dv6\\cookiecutter\\main.py\", line 1\n    default_config: b"
+  },
+  {
+   "bug": "facelessuser__soupsieve.a8080d97.lm_rewrite__6l7btd8y",
+   "tier": "brutal",
+   "files": [
+    "soupsieve/css_parser.py"
+   ],
+   "fixes": [
+    "applied 1 edit(s) to soupsieve/css_parser.py (46912->46919 chars)",
+    "applied 1 edit(s) to soupsieve/css_parser.py (46919->46919 chars)"
+   ],
+   "verdict": "tests-failed",
+   "last_fail": "user__soupsieve.a8080d97.lm_rewrite__6l7btd8y\\soupsieve\\__init__.py\", line 30, in <module>\n    from . import css_parser as cp\n  File \"C:\\bugdata\\repos\\facelessuser__soupsieve.a8080d97.lm_rewrite__6l7b"
+  },
+  {
+   "bug": "fsspec__universal_pathlib-134",
+   "tier": "medium",
+   "files": [
+    "README.md",
+    "upath/registry.py"
+   ],
+   "verdict": "repro-passes-on-buggy"
+  },
+  {
+   "bug": "getmoto__moto.694ce1f4.combine_module__qmlyvre7",
+   "tier": "medium",
+   "files": [
+    "moto/ec2/models/key_pairs.py",
+    "moto/ec2/models/vpcs.py"
+   ],
+   "fixes": [
+    "applied 1 edit(s) to moto/ec2/models/key_pairs.py (3820->3822 chars)",
+    "applied 1 edit(s) to moto/ec2/models/key_pairs.py (3822->3749 chars)"
+   ],
+   "verdict": "tests-failed",
+   "last_fail": "repro-fail"
+  },
+  {
+   "bug": "getmoto__moto.694ce1f4.func_pm_class_rm_funcs__jo4hdv28",
+   "tier": "brutal",
+   "verdict": "inject-failed"
+  },
+  {
+   "bug": "learningequality__studio-5156",
+   "tier": "medium",
+   "verdict": "inject-failed"
+  },
+  {
+   "bug": "mill1000__midea-msmart-181",
+   "tier": "hard",
+   "files": [
+    "msmart/cli.py",
+    "msmart/cloud.py",
+    "msmart/const.py",
+    "msmart/device/AC/command.py",
+    "msmart/discover.py"
+   ],
+   "fixes": [
+    "no-blocks"
+   ],
+   "verdict": "tests-failed",
+   "last_fail": "k (most recent call last):\n  File \"C:\\bugdata\\repos\\mill1000__midea-msmart-181\\_repro_test.py\", line 4, in <module>\n    from msmart.cloud import CloudClient\n  File \"C:\\bugdata\\repos\\mill1000__midea-ms"
+  },
+  {
+   "bug": "mozilla__bleach.73871d76.combine_file__zv61u1df",
+   "tier": "brutal",
+   "verdict": "inject-failed"
+  },
+  {
+   "bug": "oauthlib__oauthlib.1fd52536.combine_module__03hv882r",
+   "tier": "medium",
+   "files": [
+    "oauthlib/oauth2/rfc6749/grant_types/authorization_code.py",
+    "oauthlib/oauth2/rfc6749/grant_types/resource_owner_password_credentials.py"
+   ],
+   "fixes": [
+    "applied 1 edit(s) to oauthlib/oauth2/rfc6749/grant_types/authorization_code.py (26046->26047 chars)",
+    "applied 1 edit(s) to oauthlib/oauth2/rfc6749/grant_types/authorization_code.py (26047->26049 chars)"
+   ],
+   "verdict": "tests-failed",
+   "last_fail": "data\\repos\\oauthlib__oauthlib.1fd52536.combine_module__03hv882r\\oauthlib\\oauth2\\rfc6749\\grant_types\\authorization_code.py\", line 393\n    if not self.request_validator.validate_response_type(request.cl"
+  },
+  {
+   "bug": "oauthlib__oauthlib.1fd52536.lm_rewrite__90y8ho2d",
+   "tier": "brutal",
+   "files": [
+    "oauthlib/oauth2/rfc6749/grant_types/authorization_code.py"
+   ],
+   "fixes": [
+    "applied 1 edit(s) to oauthlib/oauth2/rfc6749/grant_types/authorization_code.py (26305->26387 chars)",
+    "applied 1 edit(s) to oauthlib/oauth2/rfc6749/grant_types/authorization_code.py (26387->26401 chars)"
+   ],
+   "verdict": "tests-failed",
+   "last_fail": ">\n    from .authorization_code import AuthorizationCodeGrant\n  File \"C:\\bugdata\\repos\\oauthlib__oauthlib.1fd52536.lm_rewrite__90y8ho2d\\oauthlib\\oauth2\\rfc6749\\grant_types\\authorization_code.py\", line "
+  },
+  {
+   "bug": "openmdao__openmdao-3318",
+   "tier": "hard",
+   "files": [
+    "openmdao/api.py",
+    "openmdao/core/problem.py",
+    "openmdao/docs/openmdao_book/other_useful_docs/om_command.ipynb",
+    "openmdao/utils/file_utils.py",
+    "openmdao/utils/om.py"
+   ],
+   "fixes": [
+    "applied 1 edit(s) to openmdao/api.py (8159->8067 chars)",
+    "applied 1 edit(s) to openmdao/api.py (8067->8067 chars)"
+   ],
+   "verdict": "tests-failed",
+   "last_fail": "o__openmdao-3318\\openmdao\\utils\\coloring.py\", line 28, in <module>\n    from openmdao.utils.file_utils import _load_and_exec\n  File \"C:\\bugdata\\repos\\openmdao__openmdao-3318\\openmdao\\utils\\file_utils.p"
+  },
+  {
+   "bug": "pallets__werkzeug-2995",
+   "tier": "medium",
+   "files": [
+    "CHANGES.rst",
+    "src/werkzeug/datastructures/headers.py",
+    "src/werkzeug/datastructures/structures.py"
+   ],
+   "fixes": [
+    "applied 1 edit(s) to CHANGES.rst (144963->144989 chars)",
+    "applied 1 edit(s) to CHANGES.rst (144989->145012 chars)"
+   ],
+   "verdict": "tests-failed",
+   "last_fail": "95\\src\\werkzeug\\datastructures\\auth.py\", line 11, in <module>\n    from .structures import CallbackDict\n  File \"C:\\bugdata\\repos\\pallets__werkzeug-2995\\src\\werkzeug\\datastructures\\structures.py\", line "
+  },
+  {
+   "bug": "pandas-dev__pandas-49212",
+   "tier": "medium",
+   "files": [
+    "doc/source/whatsnew/v1.5.3.rst",
+    "pandas/io/formats/style.py",
+    "pandas/io/formats/style_render.py"
+   ],
+   "fixes": [
+    "no-blocks"
+   ],
+   "verdict": "tests-failed",
+   "last_fail": "epos\\pandas-dev__pandas-49212\\_repro_test.py\", line 5, in <module>\n    import pandas as pd\n  File \"C:\\bugdata\\repos\\pandas-dev__pandas-49212\\pandas\\__init__.py\", line 23, in <module>\n    raise ImportE"
+  },
+  {
+   "bug": "pandas-dev__pandas-51987",
+   "tier": "medium",
+   "files": [
+    "doc/source/whatsnew/v2.0.0.rst",
+    "pandas/core/arrays/arrow/array.py"
+   ],
+   "fixes": [
+    "apply-failed: FIND block not found in doc/source/whatsnew/v2.0.0.rst: 'The following lines fro"
+   ],
+   "verdict": "tests-failed",
+   "last_fail": "Traceback (most recent call last):\n  File \"C:\\bugdata\\repos\\pandas-dev__pandas-51987\\_repro_test.py\", line 5, in <module>\n    import pyarrow as pa\nModuleNotFoundError: No module named 'pyarrow'"
+  },
+  {
+   "bug": "pandas-dev__pandas-61876",
+   "tier": "medium",
+   "files": [
+    "doc/source/user_guide/io.rst",
+    "pandas/core/arrays/datetimelike.py"
+   ],
+   "fixes": [
+    "no-blocks"
+   ],
+   "verdict": "tests-failed",
+   "last_fail": "Traceback (most recent call last):\n  File \"C:\\bugdata\\repos\\pandas-dev__pandas-61876\\_repro_test.py\", line 5, in <module>\n    from dateutil.relativedelta import relativedelta as rd_rel\nModuleNotFoundE"
+  },
+  {
+   "bug": "pandas-dev__pandas.95280573.func_pm_class_rm_funcs__069qd7fn",
+   "tier": "brutal",
+   "verdict": "inject-failed"
+  },
+  {
+   "bug": "pennylaneai__pennylane-2096",
+   "tier": "hard",
+   "files": [
+    "doc/releases/changelog-dev.md",
+    "pennylane/devices/default_qubit.py",
+    "pennylane/math/is_independent.py",
+    "pennylane/math/multi_dispatch.py"
+   ],
+   "fixes": [
+    null
+   ],
+   "verdict": "tests-failed",
+   "last_fail": "Traceback (most recent call last):\n  File \"C:\\bugdata\\repos\\pennylaneai__pennylane-2096\\_repro_test.py\", line 4, in <module>\n    import qml.math\nModuleNotFoundError: No module named 'qml'"
+  },
+  {
+   "bug": "pyca__cryptography-12693",
+   "tier": "hard",
+   "files": [
+    "CHANGELOG.rst",
+    "docs/x509/ocsp.rst",
+    "src/cryptography/x509/ocsp.py",
+    "src/rust/src/x509/ocsp_resp.rs"
+   ],
+   "fixes": [
+    "no-blocks"
+   ],
+   "verdict": "tests-failed",
+   "last_fail": "ification\n  File \"C:\\bugdata\\repos\\pyca__cryptography-12693\\src\\cryptography\\x509\\certificate_transparency.py\", line 8, in <module>\n    from cryptography.hazmat.bindings._rust import x509 as rust_x509"
+  },
+  {
+   "bug": "pygments__pygments.27649ebb.func_pm_class_rm_funcs__opjjltx8",
+   "tier": "brutal",
+   "verdict": "inject-failed"
+  },
+  {
+   "bug": "pytest-dev__pytest-xdist-901",
+   "tier": "medium",
+   "files": [
+    "changelog/555.improvement.rst",
+    "src/xdist/dsession.py"
+   ],
+   "fixes": [
+    null
+   ],
+   "verdict": "tests-failed",
+   "last_fail": "onfig.option.verbose > 0:    def pytest_testnodeready(self, node):        if self.config.option.verbose > 0:            self.setstatus(spec, \"I\", show=False)        else:        self._status = {}    d"
+  },
+  {
+   "bug": "python-cmd2__cmd2-781",
+   "tier": "hard",
+   "files": [
+    "CHANGELOG.md",
+    "cmd2/__init__.py",
+    "cmd2/argparse_completer.py",
+    "cmd2/argparse_custom.py",
+    "cmd2/cmd2.py"
+   ],
+   "fixes": [
+    "no-blocks"
+   ],
+   "verdict": "tests-failed",
+   "last_fail": " <module>\n    from .parsing import Statement\n  File \"C:\\bugdata\\repos\\python-cmd2__cmd2-781\\cmd2\\parsing.py\", line 26, in <module>\n    from .exceptions import Cmd2ShlexError\n  File \"C:\\bugdata\\repos\\p"
+  },
+  {
+   "bug": "qiskit__qiskit-11432",
+   "tier": "medium",
+   "files": [
+    "qiskit/circuit/quantumcircuit.py",
+    "releasenotes/notes/assign-by-name-305f2bbf89099174.yaml",
+    "releasenotes/notes/fix-circuit-compose-duplicate-59de6c1c51f58e54.yaml"
+   ],
+   "fixes": [
+    "no-blocks"
+   ],
+   "verdict": "tests-failed",
+   "last_fail": "le \"C:\\bugdata\\repos\\qiskit__qiskit-11432\\qiskit\\__init__.py\", line 48, in <module>\n    from . import _accelerate\nImportError: cannot import name '_accelerate' from partially initialized module 'qiski"
+  },
+  {
+   "bug": "ross-rotordynamics__ross-822",
+   "tier": "brutal",
+   "files": [
+    "ross/bearing_seal_element.py"
+   ],
+   "fixes": [
+    "applied 1 edit(s) to ross/bearing_seal_element.py (117608->118372 chars)",
+    "applied 1 edit(s) to ross/bearing_seal_element.py (118372->118431 chars)"
+   ],
+   "verdict": "tests-failed",
+   "last_fail": "s-rotordynamics__ross-822\\_repro_test.py\", line 4, in <module>\n    from ross.bearing_seal_element import MagneticBearingElement\n  File \"C:\\bugdata\\repos\\ross-rotordynamics__ross-822\\ross\\__init__.py\","
+  },
+  {
+   "bug": "s-knibbs__dataclasses-jsonschema-105",
+   "tier": "brutal",
+   "files": [
+    "dataclasses_jsonschema/__init__.py"
+   ],
+   "fixes": [
+    "no-blocks"
+   ],
+   "verdict": "tests-failed",
+   "last_fail": "st):\n  File \"C:\\bugdata\\repos\\s-knibbs__dataclasses-jsonschema-105\\_repro_test.py\", line 30, in <module>\n    raise AssertionError(\"Bug reproduced: serialised_property functionality is missing or broke"
+  },
+  {
+   "bug": "seperman__deepdiff.ed252022.lm_rewrite__t8ij5nxa",
+   "tier": "brutal",
+   "files": [
+    "deepdiff/delta.py"
+   ],
+   "fixes": [
+    "applied 1 edit(s) to deepdiff/delta.py (56676->56660 chars)",
+    "applied 1 edit(s) to deepdiff/delta.py (56660->56660 chars)"
+   ],
+   "verdict": "tests-failed",
+   "last_fail": "pdiff.ed252022.lm_rewrite__t8ij5nxa\\deepdiff\\helper.py\", line 17, in <module>\n    from orderly_set import StableSetEq as SetOrderedBase  # median: 1.0867 s for cache test, 5.63s for all tests\n    ^^^^"
+  },
+  {
+   "bug": "slackapi__python-slack-sdk-1061",
+   "tier": "hard",
+   "files": [
+    ".gitignore",
+    "slack_sdk/web/async_client.py",
+    "slack_sdk/web/client.py",
+    "slack_sdk/web/internal_utils.py",
+    "slack_sdk/web/legacy_client.py",
+    "slack_sdk/web/slack_response.py"
+   ],
+   "fixes": [
+    "applied 1 edit(s) to .gitignore (373->371 chars)",
+    "applied 1 edit(s) to .gitignore (371->371 chars)"
+   ],
+   "verdict": "tests-failed",
+   "last_fail": "n-slack-sdk-1061\\slack_sdk\\web\\slack_response.py\", line 147\n    params.update({\"cursor\": self.data[\"response_metadata\"][\"next_cursor\"]})\"next_cursor\") or self.data.get(\"next_cursor\")\n                 "
+  },
+  {
+   "bug": "sopel-irc__sopel-2297",
+   "tier": "hard",
+   "files": [
+    "sopel/config/core_section.py",
+    "sopel/irc/__init__.py",
+    "sopel/irc/backends.py",
+    "sopel/plugins/rules.py"
+   ],
+   "verdict": "repro-synth-failed"
+  },
+  {
+   "bug": "spikeinterface__spikeinterface-3347",
+   "tier": "brutal",
+   "files": [
+    "src/spikeinterface/core/sortinganalyzer.py"
+   ],
+   "fixes": [
+    "applied 1 edit(s) to src/spikeinterface/core/sortinganalyzer.py (165752->165753 chars)",
+    "no-blocks"
+   ],
+   "verdict": "tests-failed",
+   "last_fail": "ce\\core\\__init__.py\", line 1, in <module>\n    from .baserecording import BaseRecording, BaseRecordingSegment\n  File \"C:\\bugdata\\repos\\spikeinterface__spikeinterface-3347\\src\\spikeinterface\\core\\basere"
+  },
+  {
+   "bug": "sqlfluff__sqlfluff.50a1c4b6.combine_file__94rvhh1o",
+   "tier": "medium",
+   "files": [
+    "src/sqlfluff/core/templaters/jinja.py"
+   ],
+   "verdict": "repro-synth-failed"
+  },
+  {
+   "bug": "sqlfluff__sqlfluff.50a1c4b6.combine_file__bffh63g0",
+   "tier": "brutal",
+   "files": [
+    "src/sqlfluff/utils/reflow/elements.py"
+   ],
+   "fixes": [
+    "no-blocks"
+   ],
+   "verdict": "tests-failed",
+   "last_fail": "fluff\\api\\info.py\", line 5, in <module>\n    from sqlfluff.core import Linter, dialect_readout\n  File \"C:\\bugdata\\repos\\sqlfluff__sqlfluff.50a1c4b6.combine_file__bffh63g0\\src\\sqlfluff\\core\\__init__.py\""
+  },
+  {
+   "bug": "sqlfluff__sqlfluff.50a1c4b6.combine_file__obgsrkyi",
+   "tier": "brutal",
+   "files": [
+    "src/sqlfluff/core/templaters/base.py"
+   ],
+   "fixes": [
+    "applied 1 edit(s) to src/sqlfluff/core/templaters/base.py (24989->25065 chars)",
+    "applied 1 edit(s) to src/sqlfluff/core/templaters/base.py (25065->25130 chars)"
+   ],
+   "verdict": "tests-failed",
+   "last_fail": "ated_slice.stop}\"h. Templated length does not match last slice stop index.\"\n                                                                                                                            "
+  },
+  {
+   "bug": "sqlfluff__sqlfluff.50a1c4b6.combine_file__x2fvdkn0",
+   "tier": "brutal",
+   "files": [
+    "src/sqlfluff/core/linter/patch.py"
+   ],
+   "verdict": "repro-synth-failed"
+  },
+  {
+   "bug": "stfc__psyclone-2609",
+   "tier": "medium",
+   "files": [
+    "changelog",
+    "src/psyclone/psyir/nodes/acc_directives.py",
+    "src/psyclone/transformations.py"
+   ],
+   "fixes": [
+    "applied 1 edit(s) to changelog (159022->159030 chars)",
+    "apply-failed: FIND block not found in changelog: '<exact lines copied from the current content"
+   ],
+   "verdict": "tests-failed",
+   "last_fail": "epos\\stfc__psyclone-2609\\src\\psyclone\\psyir\\nodes\\datanode.py\", line 12, in <module>\n    from psyclone.psyir.nodes.node import Node\n  File \"C:\\bugdata\\repos\\stfc__psyclone-2609\\src\\psyclone\\psyir\\node"
+  },
+  {
+   "bug": "tobikodata__sqlmesh-2604",
+   "tier": "medium",
+   "files": [
+    "docs/concepts/macros/sqlmesh_macros.md",
+    "sqlmesh/core/macros.py",
+    "sqlmesh/dbt/relation.py"
+   ],
+   "fixes": [
+    "no-blocks"
+   ],
+   "verdict": "tests-failed",
+   "last_fail": "finition.py\", line 13, in <module>\n    from sqlmesh.core.macros import MacroRegistry, macro\n  File \"C:\\bugdata\\repos\\tobikodata__sqlmesh-2604\\sqlmesh\\core\\macros.py\", line 1\n    new_args.extend(self._"
+  },
+  {
+   "bug": "tox-dev__sphinx-autodoc-typehints-171",
+   "tier": "hard",
+   "files": [
+    "CHANGELOG.md",
+    "README.md",
+    "setup.cfg",
+    "src/sphinx_autodoc_typehints/__init__.py",
+    "whitelist.txt"
+   ],
+   "fixes": [
+    null
+   ],
+   "verdict": "tests-failed",
+   "last_fail": "d:\n\nTraceback (most recent call last):\n  File \"C:\\bugdata\\repos\\tox-dev__sphinx-autodoc-typehints-171\\_repro_test.py\", line 27, in <module>\n    raise AssertionError(f\"Expected behavior not met or bug "
+  },
+  {
+   "bug": "wntrblm__nox-730",
+   "tier": "hard",
+   "files": [
+    "docs/config.rst",
+    "docs/usage.rst",
+    "nox/_options.py",
+    "nox/sessions.py"
+   ],
+   "fixes": [
+    "no-blocks"
+   ],
+   "verdict": "tests-failed",
+   "last_fail": "GNORED, Manifest\n  File \"C:\\bugdata\\repos\\wntrblm__nox-730\\nox\\manifest.py\", line 28, in <module>\n    from nox.sessions import Session, SessionRunner\n  File \"C:\\bugdata\\repos\\wntrblm__nox-730\\nox\\sess"
+  }
+ ],
+ "greens": 0
+}

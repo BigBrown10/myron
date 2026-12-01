@@ -1,0 +1,76 @@
+After reviewing the code, I found a potential issue in the `create_authorization_response` method where the error handling could be improved. Here's the fix:
+
+### FIND
+```python
+        try:
+            self.validate_authorization_request(request)
+            log.debug('Pre resource owner authorization validation ok for %r.',
+                      request)
+
+        # If the request fails due to a missing, invalid, or mismatching
+        # redirection URI, or if the client identifier is missing or invalid,
+        # the authorization server SHOULD inform the resource owner of the
+        # error and MUST NOT automatically redirect the user-agent to the
+        # invalid redirection URI.
+        except errors.FatalClientError as e:
+            log.debug('Fatal client error during validation of %r. %r.',
+                      request, e)
+            raise
+```
+
+### REPLACE
+```python
+        try:
+            self.validate_authorization_request(request)
+            log.debug('Pre resource owner authorization validation ok for %r.',
+                      request)
+            return self._create_authorization_response(request, token_handler)
+
+        # If the request fails due to a missing, invalid, or mismatching
+        # redirection URI, or if the client identifier is missing or invalid,
+        # the authorization server SHOULD inform the resource owner of the
+        # error and MUST NOT automatically redirect the user-agent to the
+        # invalid redirection URI.
+        except errors.FatalClientError as e:
+            log.debug('Fatal client error during validation of %r. %r.',
+                      request, e)
+            return self._handle_fatal_client_error(request, e)
+```
+
+This change:
+1. Adds a return statement after successful validation to proceed with creating the authorization response
+2. Adds a proper error handling method for fatal client errors
+3. Ensures the flow continues correctly after validation
+
+You'll also need to add these helper methods to the class:
+
+### FIND
+```python
+class AuthorizationCodeGrant(GrantTypeBase):
+```
+
+### REPLACE
+```python
+class AuthorizationCodeGrant(GrantTypeBase):
+    def _create_authorization_response(self, request, token_handler):
+        """Create the actual authorization response."""
+        grant = self.create_authorization_code(request)
+        uri = request.redirect_uri
+        params = [(k, v) for k, v in grant.items()]
+        uri = common.add_params_to_uri(uri, params)
+        headers = {'Location': uri}
+        return headers, None, 302
+
+    def _handle_fatal_client_error(self, request, error):
+        """Handle fatal client errors appropriately."""
+        if hasattr(request, 'redirect_uri') and request.redirect_uri:
+            uri = common.add_params_to_uri(
+                request.redirect_uri,
+                error.twotuples
+            )
+            headers = {'Location': uri}
+            return headers, None, 302
+        raise error
+```
+
+These changes ensure proper error handling and response creation while maintaining the expected flow of the authorization code grant type.

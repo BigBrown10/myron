@@ -1,0 +1,69 @@
+{
+ "rows": [
+  {
+   "bug": "mozilla__bleach.73871d76.combine_file__zv61u1df",
+   "verdict": "solved",
+   "buggy_grade": {
+    "rc": 1,
+    "passed": 0,
+    "failed": 10,
+    "out": "ftp - AttributeError: 'list' object h...\nFAILED tests/test_clean.py::test_character_entities_handling[&nbsp;-&nbsp;]\nFAILED tests/test_linkify.py::test_url_re_arg - AttributeError: 'list' object...\nFAILED tests/test_linkify.py::test_ports[http://foo.com:8000-http://foo.com:8000-]\n10 failed in 0.41s\n"
+   },
+   "fixed_grade": {
+    "rc": 0,
+    "passed": 10,
+    "failed": -1,
+    "out": "..........                                                               [100%]\n10 passed in 0.09s\n"
+   }
+  },
+  {
+   "bug": "oauthlib__oauthlib.1fd52536.combine_module__03hv882r",
+   "verdict": "solved",
+   "buggy_grade": {
+    "rc": 1,
+    "passed": 0,
+    "failed": 10,
+    "out": "test_create_authorization_grant_state\nFAILED tests/openid/connect/core/grant_types/test_authorization_code.py::OpenIDAuthCodeInterferenceTest::test_pkce_wrong_method\nFAILED tests/openid/connect/core/grant_types/test_hybrid.py::OpenIDHybridCodeIdTokenTokenTest::test_required_nonce\n10 failed in 0.65s\n"
+   },
+   "fixed_grade": {
+    "rc": 0,
+    "passed": 10,
+    "failed": -1,
+    "out": "..........                                                               [100%]\n10 passed in 0.23s\n"
+   }
+  },
+  {
+   "bug": "oauthlib__oauthlib.1fd52536.lm_rewrite__90y8ho2d",
+   "verdict": "solved",
+   "buggy_grade": {
+    "rc": 1,
+    "passed": 0,
+    "failed": 10,
+    "out": "/openid/connect/core/grant_types/test_hybrid.py::AuthorizationCodeGrantTest::test_pkce_required_verifier_missing_challenge_missing\nFAILED tests/openid/connect/core/grant_types/test_authorization_code.py::AuthorizationCodeGrantTest::test_create_token_response_without_refresh_token\n10 failed in 0.76s\n"
+   },
+   "fixed_grade": {
+    "rc": 0,
+    "passed": 10,
+    "failed": -1,
+    "out": "..........                                                               [100%]\n10 passed in 0.19s\n"
+   }
+  },
+  {
+   "bug": "pygments__pygments.27649ebb.func_pm_class_rm_funcs__opjjltx8",
+   "verdict": "solved",
+   "buggy_grade": {
+    "rc": 1,
+    "passed": 0,
+    "failed": 6,
+    "out": "nLexer] - NotImplemente...\nFAILED tests/test_basic_api.py::test_random_input[JsonLdLexer] - NotImplement...\nFAILED tests/test_basic_api.py::test_lexer_options[JsonLdLexer] - NotImplemen...\nFAILED tests/test_basic_api.py::test_lexer_options[JsonBareObjectLexer] - Not...\n6 failed, 3 warnings in 0.66s\n"
+   },
+   "fixed_grade": {
+    "rc": 0,
+    "passed": 6,
+    "failed": -1,
+    "out": "tor\n  Please convert to a list or tuple.\n  See https://docs.pytest.org/en/stable/deprecations.html#parametrize-iterators\n    metafunc.parametrize(*marker.args, **marker.kwargs, _param_mark=marker)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n6 passed, 3 warnings in 0.40s\n"
+   }
+  }
+ ],
+ "greens": 4
+}

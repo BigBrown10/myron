@@ -1,0 +1,26 @@
+{
+ "mozilla__bleach.73871d76.combine_file__zv61u1df": {
+  "done": true,
+  "verdict": "find-miss: FIND block not found in bleach/_vendor/html5lib/serializer.py: '_quoteAttributeS",
+  "solved": false,
+  "had_card": false
+ },
+ "oauthlib__oauthlib.1fd52536.combine_module__03hv882r": {
+  "done": true,
+  "verdict": "tests-failed",
+  "solved": false,
+  "had_card": false
+ },
+ "oauthlib__oauthlib.1fd52536.lm_rewrite__90y8ho2d": {
+  "done": true,
+  "verdict": "no-blocks",
+  "solved": false,
+  "had_card": false
+ },
+ "pygments__pygments.27649ebb.func_pm_class_rm_funcs__opjjltx8": {
+  "done": true,
+  "verdict": "no-blocks",
+  "solved": false,
+  "had_card": false
+ }
+}

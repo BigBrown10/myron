@@ -1,0 +1,212 @@
+{
+ "rows": [
+  {
+   "bug": "PyCQA__flake8.cf1542ce.pr_1849",
+   "verdict": "not-solved",
+   "injected_hunks": 999
+  },
+  {
+   "bug": "agronholm__exceptiongroup.0b4f4937.combine_module__lvq30r88",
+   "verdict": "not-solved",
+   "injected_hunks": 999
+  },
+  {
+   "bug": "conan-io__conan.86f29e13.pr_13044",
+   "verdict": "not-solved",
+   "injected_hunks": 999
+  },
+  {
+   "bug": "cookiecutter__cookiecutter.b4451231.lm_rewrite__5eis1dv6",
+   "verdict": "not-solved",
+   "injected_hunks": 999
+  },
+  {
+   "bug": "facelessuser__soupsieve.a8080d97.lm_rewrite__6l7btd8y",
+   "verdict": "not-solved",
+   "injected_hunks": 999
+  },
+  {
+   "bug": "fsspec__universal_pathlib-134",
+   "verdict": "inject-failed",
+   "misses": [
+    "README.md: all-tiers-failed",
+    "registry.py: all-tiers-failed"
+   ]
+  },
+  {
+   "bug": "getmoto__moto.694ce1f4.combine_module__qmlyvre7",
+   "verdict": "not-solved",
+   "injected_hunks": 999
+  },
+  {
+   "bug": "getmoto__moto.694ce1f4.func_pm_class_rm_funcs__jo4hdv28",
+   "verdict": "not-solved",
+   "injected_hunks": 999
+  },
+  {
+   "bug": "learningequality__studio-5156",
+   "verdict": "not-solved",
+   "injected_hunks": 3
+  },
+  {
+   "bug": "mill1000__midea-msmart-181",
+   "verdict": "not-solved",
+   "injected_hunks": 3
+  },
+  {
+   "bug": "mozilla__bleach.73871d76.combine_file__zv61u1df",
+   "verdict": "not-solved",
+   "injected_hunks": 999
+  },
+  {
+   "bug": "oauthlib__oauthlib.1fd52536.combine_module__03hv882r",
+   "verdict": "not-solved",
+   "injected_hunks": 999
+  },
+  {
+   "bug": "oauthlib__oauthlib.1fd52536.lm_rewrite__90y8ho2d",
+   "verdict": "not-solved",
+   "injected_hunks": 999
+  },
+  {
+   "bug": "openmdao__openmdao-3318",
+   "verdict": "not-solved",
+   "injected_hunks": 1
+  },
+  {
+   "bug": "pallets__werkzeug-2995",
+   "verdict": "not-solved",
+   "injected_hunks": 10
+  },
+  {
+   "bug": "pandas-dev__pandas-49212",
+   "verdict": "not-solved",
+   "injected_hunks": 3
+  },
+  {
+   "bug": "pandas-dev__pandas-51987",
+   "verdict": "inject-failed",
+   "misses": [
+    "v2.0.0.rst: all-tiers-failed",
+    "array.py: all-tiers-failed"
+   ]
+  },
+  {
+   "bug": "pandas-dev__pandas-61876",
+   "verdict": "not-solved",
+   "injected_hunks": 3
+  },
+  {
+   "bug": "pandas-dev__pandas.95280573.func_pm_class_rm_funcs__069qd7fn",
+   "verdict": "not-solved",
+   "injected_hunks": 999
+  },
+  {
+   "bug": "pennylaneai__pennylane-2096",
+   "verdict": "not-solved",
+   "injected_hunks": 4
+  },
+  {
+   "bug": "pyca__cryptography-12693",
+   "verdict": "not-solved",
+   "injected_hunks": 11
+  },
+  {
+   "bug": "pygments__pygments.27649ebb.func_pm_class_rm_funcs__opjjltx8",
+   "verdict": "not-solved",
+   "injected_hunks": 999
+  },
+  {
+   "bug": "pytest-dev__pytest-xdist-901",
+   "verdict": "inject-failed",
+   "misses": [
+    "555.improvement.rst: no-file",
+    "dsession.py: all-tiers-failed"
+   ]
+  },
+  {
+   "bug": "python-cmd2__cmd2-781",
+   "verdict": "inject-failed",
+   "misses": [
+    "CHANGELOG.md: all-tiers-failed",
+    "__init__.py: all-tiers-failed"
+   ]
+  },
+  {
+   "bug": "qiskit__qiskit-11432",
+   "verdict": "not-solved",
+   "injected_hunks": 2
+  },
+  {
+   "bug": "ross-rotordynamics__ross-822",
+   "verdict": "inject-failed",
+   "misses": [
+    "bearing_seal_element.py: all-tiers-failed",
+    "bearing_seal_element.py: all-tiers-failed"
+   ]
+  },
+  {
+   "bug": "s-knibbs__dataclasses-jsonschema-105",
+   "verdict": "not-solved",
+   "injected_hunks": 1
+  },
+  {
+   "bug": "seperman__deepdiff.ed252022.lm_rewrite__t8ij5nxa",
+   "verdict": "not-solved",
+   "injected_hunks": 999
+  },
+  {
+   "bug": "slackapi__python-slack-sdk-1061",
+   "verdict": "not-solved",
+   "injected_hunks": 1
+  },
+  {
+   "bug": "sopel-irc__sopel-2297",
+   "verdict": "not-solved",
+   "injected_hunks": 1
+  },
+  {
+   "bug": "spikeinterface__spikeinterface-3347",
+   "verdict": "not-solved",
+   "injected_hunks": 1
+  },
+  {
+   "bug": "sqlfluff__sqlfluff.50a1c4b6.combine_file__94rvhh1o",
+   "verdict": "not-solved",
+   "injected_hunks": 999
+  },
+  {
+   "bug": "sqlfluff__sqlfluff.50a1c4b6.combine_file__bffh63g0",
+   "verdict": "not-solved",
+   "injected_hunks": 999
+  },
+  {
+   "bug": "sqlfluff__sqlfluff.50a1c4b6.combine_file__obgsrkyi",
+   "verdict": "not-solved",
+   "injected_hunks": 999
+  },
+  {
+   "bug": "sqlfluff__sqlfluff.50a1c4b6.combine_file__x2fvdkn0",
+   "verdict": "not-solved",
+   "injected_hunks": 999
+  },
+  {
+   "bug": "stfc__psyclone-2609",
+   "verdict": "inject-failed",
+   "misses": [
+    "changelog: all-tiers-failed",
+    "acc_directives.py: all-tiers-failed"
+   ]
+  },
+  {
+   "bug": "tobikodata__sqlmesh-2604",
+   "verdict": "not-solved",
+   "injected_hunks": 1
+  },
+  {
+   "bug": "wntrblm__nox-730",
+   "verdict": "not-solved",
+   "injected_hunks": 3
+  }
+ ]
+}

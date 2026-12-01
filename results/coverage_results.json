@@ -1,0 +1,98 @@
+{
+ "bugs": {
+  "oauthlib__oauthlib.1fd52536.combine_module__03hv882r": {
+   "done": true,
+   "f2p_count": 109,
+   "oracle_hit": false,
+   "samples": [
+    {
+     "model": "qwen3.5:4b",
+     "temp": 0.2,
+     "status": "no-blocks"
+    },
+    {
+     "model": "qwen3.5:4b",
+     "temp": 0.8,
+     "status": "no-blocks"
+    },
+    {
+     "model": "gemma2:2b",
+     "temp": 0.2,
+     "status": "no-blocks"
+    },
+    {
+     "model": "gemma2:2b",
+     "temp": 0.8,
+     "status": "no-blocks"
+    },
+    {
+     "model": "qwen3.5:4b",
+     "temp": 0.2,
+     "status": "no-blocks"
+    },
+    {
+     "model": "qwen3.5:4b",
+     "temp": 0.8,
+     "status": "no-blocks"
+    },
+    {
+     "model": "gemma2:2b",
+     "temp": 0.2,
+     "status": "no-blocks"
+    },
+    {
+     "model": "gemma2:2b",
+     "temp": 0.8,
+     "status": "no-blocks"
+    }
+   ]
+  },
+  "oauthlib__oauthlib.1fd52536.lm_rewrite__90y8ho2d": {
+   "done": true,
+   "f2p_count": 88,
+   "oracle_hit": false,
+   "samples": [
+    {
+     "model": "qwen3.5:4b",
+     "temp": 0.2,
+     "status": "no-blocks"
+    },
+    {
+     "model": "qwen3.5:4b",
+     "temp": 0.8,
+     "status": "no-blocks"
+    },
+    {
+     "model": "gemma2:2b",
+     "temp": 0.2,
+     "status": "no-blocks"
+    },
+    {
+     "model": "gemma2:2b",
+     "temp": 0.8,
+     "status": "no-blocks"
+    },
+    {
+     "model": "qwen3.5:4b",
+     "temp": 0.2,
+     "status": "no-blocks"
+    },
+    {
+     "model": "qwen3.5:4b",
+     "temp": 0.8,
+     "status": "no-blocks"
+    },
+    {
+     "model": "gemma2:2b",
+     "temp": 0.2,
+     "status": "no-blocks"
+    },
+    {
+     "model": "gemma2:2b",
+     "temp": 0.8,
+     "status": "no-blocks"
+    }
+   ]
+  }
+ }
+}

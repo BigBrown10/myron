@@ -1,0 +1,15 @@
+The bug is in the `render()` method where a lambda function `as_iterable` is added to the `definitions` dict. This causes Jinja2 to not properly render the templates since it's getting a callable instead of plain values.
+
+Here's the fix:
+
+### FIND
+        definitions["package_name"] = as_package_name(name).replace(".", "_")
+        definitions["as_iterable"] = lambda x: [x] if isinstance(x, str) else x
+        definitions["as_name"] = as_name
+        definitions["names"] = lambda x: ", ".join(r.split("/", 1)[0] for r in x)
+
+### REPLACE
+        definitions["package_name"] = as_package_name(name).replace(".", "_")
+        definitions["as_name"] = as_name
+
+The fix removes the lambda functions from the definitions dict since they shouldn't be part of the template context. The template should work with plain values only. The `as_iterable` and `names` functions were causing the raw Jinja syntax to appear in the output since they were being treated as template variables rather than being called.

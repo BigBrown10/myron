@@ -1,0 +1,20 @@
+{
+ "mozilla__bleach.73871d76.combine_file__zv61u1df": {
+  "done": true,
+  "verdict": "find-miss: FIND block not found in bleach/_vendor/html5lib/serializer.p",
+  "solved": false,
+  "had_card": true
+ },
+ "oauthlib__oauthlib.1fd52536.combine_module__03hv882r": {
+  "done": true,
+  "verdict": "find-miss: FIND block not found in oauthlib/oauth2/rfc6749/grant_types/",
+  "solved": false,
+  "had_card": true
+ },
+ "oauthlib__oauthlib.1fd52536.lm_rewrite__90y8ho2d": {
+  "done": true,
+  "verdict": "find-miss: FIND block not found in oauthlib/oauth2/rfc6749/grant_types/",
+  "solved": false,
+  "had_card": true
+ }
+}

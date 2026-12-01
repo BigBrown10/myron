@@ -1,0 +1,12 @@
+[
+ {
+  "model": "nemotron-lightning-30b",
+  "status": "call-failed: HTTP Error 404: Not Found"
+ },
+ {
+  "model": "deepseek-chat",
+  "status": "tests-failed",
+  "passed": 0,
+  "failed": -1
+ }
+]

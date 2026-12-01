@@ -1,0 +1,173 @@
+{
+ "rows": [
+  {
+   "bug": "PyCQA__flake8.cf1542ce.pr_1849",
+   "tier": "medium",
+   "status": "no-diff",
+   "sample": ""
+  },
+  {
+   "bug": "conan-io__conan.86f29e13.pr_13044",
+   "tier": "hard",
+   "status": "no-diff",
+   "sample": ""
+  },
+  {
+   "bug": "cookiecutter__cookiecutter.b4451231.lm_rewrite__5eis1dv6",
+   "tier": "brutal",
+   "status": "no-diff",
+   "sample": ""
+  },
+  {
+   "bug": "facelessuser__soupsieve.a8080d97.lm_rewrite__6l7btd8y",
+   "tier": "brutal",
+   "status": "no-diff",
+   "sample": ""
+  },
+  {
+   "bug": "getmoto__moto.694ce1f4.combine_module__qmlyvre7",
+   "tier": "medium",
+   "status": "no-diff",
+   "sample": ""
+  },
+  {
+   "bug": "mill1000__midea-msmart-181",
+   "tier": "hard",
+   "status": "no-diff",
+   "sample": ""
+  },
+  {
+   "bug": "oauthlib__oauthlib.1fd52536.combine_module__03hv882r",
+   "tier": "medium",
+   "status": "no-diff",
+   "sample": ""
+  },
+  {
+   "bug": "oauthlib__oauthlib.1fd52536.lm_rewrite__90y8ho2d",
+   "tier": "brutal",
+   "status": "no-diff",
+   "sample": ""
+  },
+  {
+   "bug": "openmdao__openmdao-3318",
+   "tier": "hard",
+   "status": "no-diff",
+   "sample": ""
+  },
+  {
+   "bug": "pallets__werkzeug-2995",
+   "tier": "medium",
+   "status": "no-diff",
+   "sample": ""
+  },
+  {
+   "bug": "pandas-dev__pandas-49212",
+   "tier": "medium",
+   "status": "no-diff",
+   "sample": ""
+  },
+  {
+   "bug": "pandas-dev__pandas-51987",
+   "tier": "medium",
+   "status": "no-diff",
+   "sample": ""
+  },
+  {
+   "bug": "pandas-dev__pandas-61876",
+   "tier": "medium",
+   "status": "no-diff",
+   "sample": ""
+  },
+  {
+   "bug": "pennylaneai__pennylane-2096",
+   "tier": "hard",
+   "status": "no-diff",
+   "sample": ""
+  },
+  {
+   "bug": "pyca__cryptography-12693",
+   "tier": "hard",
+   "status": "no-diff",
+   "sample": ""
+  },
+  {
+   "bug": "pytest-dev__pytest-xdist-901",
+   "tier": "medium",
+   "status": "no-diff",
+   "sample": ""
+  },
+  {
+   "bug": "python-cmd2__cmd2-781",
+   "tier": "hard",
+   "status": "no-diff",
+   "sample": ""
+  },
+  {
+   "bug": "qiskit__qiskit-11432",
+   "tier": "medium",
+   "status": "no-diff",
+   "sample": ""
+  },
+  {
+   "bug": "ross-rotordynamics__ross-822",
+   "tier": "brutal",
+   "status": "no-diff",
+   "sample": ""
+  },
+  {
+   "bug": "s-knibbs__dataclasses-jsonschema-105",
+   "tier": "brutal",
+   "status": "no-diff",
+   "sample": ""
+  },
+  {
+   "bug": "seperman__deepdiff.ed252022.lm_rewrite__t8ij5nxa",
+   "tier": "brutal",
+   "status": "no-diff",
+   "sample": ""
+  },
+  {
+   "bug": "slackapi__python-slack-sdk-1061",
+   "tier": "hard",
+   "status": "no-diff",
+   "sample": ""
+  },
+  {
+   "bug": "spikeinterface__spikeinterface-3347",
+   "tier": "brutal",
+   "status": "no-diff",
+   "sample": ""
+  },
+  {
+   "bug": "sqlfluff__sqlfluff.50a1c4b6.combine_file__bffh63g0",
+   "tier": "brutal",
+   "status": "no-diff",
+   "sample": ""
+  },
+  {
+   "bug": "sqlfluff__sqlfluff.50a1c4b6.combine_file__obgsrkyi",
+   "tier": "brutal",
+   "status": "no-diff",
+   "sample": ""
+  },
+  {
+   "bug": "stfc__psyclone-2609",
+   "tier": "medium",
+   "status": "no-diff",
+   "sample": ""
+  },
+  {
+   "bug": "tobikodata__sqlmesh-2604",
+   "tier": "medium",
+   "status": "no-diff",
+   "sample": ""
+  },
+  {
+   "bug": "wntrblm__nox-730",
+   "tier": "hard",
+   "status": "no-diff",
+   "sample": ""
+  }
+ ],
+ "greens": 0
+}

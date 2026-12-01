@@ -4,3 +4,4 @@ __pycache__/
 .env.*
 *.safetensors
 secrets.env
+code/swebench_proxy/repos/

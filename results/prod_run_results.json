@@ -1,0 +1,298 @@
+{
+ "rows": [
+  {
+   "bug": "PyCQA__flake8.cf1542ce.pr_1849",
+   "verdict": "not-solved",
+   "solved_by": "none",
+   "attempts": [
+    {
+     "eye": "gemma2:2b",
+     "status": "find-miss"
+    },
+    {
+     "eye": "qwen3.5:4b",
+     "status": "tests-failed",
+     "grade": {
+      "rc": 1,
+      "solved_via": "repro"
+     }
+    },
+    {
+     "eye": "teacher",
+     "status": "teacher-failed"
+    }
+   ],
+   "injection": "git-apply"
+  },
+  {
+   "bug": "agronholm__exceptiongroup.0b4f4937.combine_module__lvq30r88",
+   "verdict": "solved",
+   "solved_by": "gemma2:2b",
+   "attempts": [
+    {
+     "eye": "gemma2:2b",
+     "status": "solved",
+     "grade": {
+      "rc": 0,
+      "solved_via": "repro"
+     }
+    }
+   ],
+   "injection": "git-apply"
+  },
+  {
+   "bug": "conan-io__conan.86f29e13.pr_13044",
+   "verdict": "not-solved",
+   "solved_by": "none",
+   "attempts": [
+    {
+     "eye": "gemma2:2b",
+     "status": "tests-failed",
+     "grade": {
+      "rc": 1,
+      "solved_via": "repro"
+     }
+    },
+    {
+     "eye": "qwen3.5:4b",
+     "status": "tests-failed",
+     "grade": {
+      "note": "no-targets"
+     }
+    },
+    {
+     "eye": "teacher",
+     "status": "teacher-failed"
+    }
+   ],
+   "injection": "git-apply"
+  },
+  {
+   "bug": "facelessuser__soupsieve.a8080d97.lm_rewrite__6l7btd8y",
+   "verdict": "not-solved",
+   "solved_by": "none",
+   "attempts": [
+    {
+     "eye": "gemma2:2b",
+     "status": "no-blocks"
+    },
+    {
+     "eye": "qwen3.5:4b",
+     "status": "tests-failed",
+     "grade": {
+      "rc": 1,
+      "solved_via": "repro"
+     }
+    },
+    {
+     "eye": "teacher",
+     "status": "teacher-failed"
+    }
+   ],
+   "injection": "git-apply"
+  },
+  {
+   "bug": "getmoto__moto.694ce1f4.combine_module__qmlyvre7",
+   "verdict": "not-solved",
+   "solved_by": "none",
+   "attempts": [
+    {
+     "eye": "gemma2:2b",
+     "status": "tests-failed",
+     "grade": {
+      "rc": 1,
+      "solved_via": "repro"
+     }
+    },
+    {
+     "eye": "qwen3.5:4b",
+     "status": "tests-failed",
+     "grade": {
+      "note": "no-targets"
+     }
+    },
+    {
+     "eye": "teacher",
+     "status": "teacher-failed"
+    }
+   ],
+   "injection": "git-apply"
+  },
+  {
+   "bug": "getmoto__moto.694ce1f4.func_pm_class_rm_funcs__jo4hdv28",
+   "verdict": "not-solved",
+   "solved_by": "none",
+   "attempts": [
+    {
+     "eye": "gemma2:2b",
+     "status": "tests-failed",
+     "grade": {
+      "rc": 1,
+      "solved_via": "repro"
+     }
+    },
+    {
+     "eye": "qwen3.5:4b",
+     "status": "tests-failed",
+     "grade": {
+      "note": "no-targets"
+     }
+    },
+    {
+     "eye": "teacher",
+     "status": "teacher-failed"
+    }
+   ],
+   "injection": "git-apply"
+  },
+  {
+   "bug": "mozilla__bleach.73871d76.combine_file__zv61u1df",
+   "verdict": "not-solved",
+   "solved_by": "none",
+   "attempts": [
+    {
+     "eye": "gemma2:2b",
+     "status": "tests-failed",
+     "grade": {
+      "rc": 4,
+      "passed": 0
+     }
+    },
+    {
+     "eye": "qwen3.5:4b",
+     "status": "find-miss"
+    },
+    {
+     "eye": "teacher",
+     "status": "teacher-failed"
+    }
+   ],
+   "injection": "git-apply"
+  },
+  {
+   "bug": "oauthlib__oauthlib.1fd52536.combine_module__03hv882r",
+   "verdict": "not-solved",
+   "solved_by": "none",
+   "attempts": [
+    {
+     "eye": "gemma2:2b",
+     "status": "tests-failed",
+     "grade": {
+      "rc": 4,
+      "passed": 0
+     }
+    },
+    {
+     "eye": "qwen3.5:4b",
+     "status": "find-miss"
+    },
+    {
+     "eye": "teacher",
+     "status": "teacher-failed"
+    }
+   ],
+   "injection": "git-apply"
+  },
+  {
+   "bug": "oauthlib__oauthlib.1fd52536.lm_rewrite__90y8ho2d",
+   "verdict": "not-solved",
+   "solved_by": "none",
+   "attempts": [
+    {
+     "eye": "gemma2:2b",
+     "status": "find-miss"
+    },
+    {
+     "eye": "qwen3.5:4b",
+     "status": "tests-failed",
+     "grade": {
+      "rc": 4,
+      "passed": 0
+     }
+    },
+    {
+     "eye": "teacher",
+     "status": "teacher-failed"
+    }
+   ],
+   "injection": "git-apply"
+  },
+  {
+   "bug": "pandas-dev__pandas.95280573.func_pm_class_rm_funcs__069qd7fn",
+   "verdict": "not-solved",
+   "solved_by": "none",
+   "attempts": [
+    {
+     "eye": "gemma2:2b",
+     "status": "find-miss"
+    },
+    {
+     "eye": "qwen3.5:4b",
+     "status": "tests-failed",
+     "grade": {
+      "rc": 1,
+      "solved_via": "repro"
+     }
+    },
+    {
+     "eye": "teacher",
+     "status": "teacher-failed"
+    }
+   ],
+   "injection": "git-apply"
+  },
+  {
+   "bug": "pygments__pygments.27649ebb.func_pm_class_rm_funcs__opjjltx8",
+   "verdict": "not-solved",
+   "solved_by": "none",
+   "attempts": [
+    {
+     "eye": "gemma2:2b",
+     "status": "tests-failed",
+     "grade": {
+      "rc": 4,
+      "passed": 0
+     }
+    },
+    {
+     "eye": "qwen3.5:4b",
+     "status": "find-miss"
+    },
+    {
+     "eye": "teacher",
+     "status": "teacher-failed"
+    }
+   ],
+   "injection": "git-apply"
+  },
+  {
+   "bug": "seperman__deepdiff.ed252022.lm_rewrite__t8ij5nxa",
+   "verdict": "not-solved",
+   "solved_by": "none",
+   "attempts": [
+    {
+     "eye": "gemma2:2b",
+     "status": "find-miss"
+    },
+    {
+     "eye": "qwen3.5:4b",
+     "status": "tests-failed",
+     "grade": {
+      "rc": 1,
+      "solved_via": "repro"
+     }
+    },
+    {
+     "eye": "teacher",
+     "status": "teacher-failed"
+    }
+   ],
+   "injection": "git-apply"
+  },
+  {
+   "bug": "tox-dev__sphinx-autodoc-typehints-171",
+   "verdict": "no-valid-targets"
+  }
+ ],
+ "greens": 1
+}

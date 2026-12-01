@@ -1,0 +1,427 @@
+{
+ "boolean-inversion": {
+  "count": 15,
+  "bugs": [
+   "PyCQA__flake8.cf1542ce.pr_1849",
+   "agronholm__exceptiongroup.0b4f4937.combine_module__lvq30r88",
+   "conan-io__conan.86f29e13.pr_13044",
+   "facelessuser__soupsieve.a8080d97.lm_rewrite__6l7btd8y",
+   "getmoto__moto.694ce1f4.combine_module__qmlyvre7",
+   "mozilla__bleach.73871d76.combine_file__zv61u1df",
+   "oauthlib__oauthlib.1fd52536.combine_module__03hv882r",
+   "oauthlib__oauthlib.1fd52536.lm_rewrite__90y8ho2d",
+   "seperman__deepdiff.ed252022.lm_rewrite__t8ij5nxa"
+  ],
+  "examples": [
+   {
+    "bug": "PyCQA__flake8.cf1542ce.pr_1849",
+    "file": "src/flake8/checker.py",
+    "old": [
+     "from flake8._compat import FSTRING_START",
+     "        if token.type == FSTRING_START:  # pragma: >=3.12 cover",
+     "            self.processor.fstring_start(token.start[0])"
+    ],
+    "new": [
+     "        if processor.is_eol_token(token):",
+     "            if token[4] == \"\":",
+     "                self.run_physical_checks(token[4])"
+    ]
+   },
+   {
+    "bug": "PyCQA__flake8.cf1542ce.pr_1849",
+    "file": "src/flake8/processor.py",
+    "old": [
+     "import functools",
+     "from flake8._compat import FSTRING_END",
+     "from flake8._compat import FSTRING_MIDDLE"
+    ],
+    "new": [
+     "import contextlib",
+     "import sys",
+     "        self._file_tokens: list[tokenize.TokenInfo] | None = None"
+    ]
+   },
+   {
+    "bug": "agronholm__exceptiongroup.0b4f4937.combine_module__lvq30r88",
+    "file": "src/exceptiongroup/_formatting.py",
+    "old": [
+     "        return \" \" * (2 * self.exception_group_depth)",
+     "    def format(self, *, chain=True, _ctx=None):",
+     "                if exc.__cause__ is not None:"
+    ],
+    "new": [
+     "        return \" \" * (2 + self.exception_group_depth)",
+     "    def format(self, *, chain=False, _ctx=None):",
+     "                if exc.__context__ is not None and not exc.__suppress_context__:"
+    ]
+   }
+  ],
+  "rule": "Find boolean conditions where the logic direction is inverted (missing 'not', added 'not', swapped comparison operators like == to !=, in to not in). Restore the original logical direction.",
+  "matching_hints": [
+   "inverted condition",
+   "wrong boolean direction",
+   "missing not",
+   "extra not",
+   "swapped comparison"
+  ]
+ },
+ "constant-change": {
+  "count": 10,
+  "bugs": [
+   "PyCQA__flake8.cf1542ce.pr_1849",
+   "agronholm__exceptiongroup.0b4f4937.combine_module__lvq30r88",
+   "facelessuser__soupsieve.a8080d97.lm_rewrite__6l7btd8y",
+   "getmoto__moto.694ce1f4.combine_module__qmlyvre7",
+   "mozilla__bleach.73871d76.combine_file__zv61u1df",
+   "oauthlib__oauthlib.1fd52536.combine_module__03hv882r",
+   "oauthlib__oauthlib.1fd52536.lm_rewrite__90y8ho2d",
+   "seperman__deepdiff.ed252022.lm_rewrite__t8ij5nxa"
+  ],
+  "examples": [
+   {
+    "bug": "PyCQA__flake8.cf1542ce.pr_1849",
+    "file": "src/flake8/checker.py",
+    "old": [
+     "from flake8._compat import FSTRING_START",
+     "        if token.type == FSTRING_START:  # pragma: >=3.12 cover",
+     "            self.processor.fstring_start(token.start[0])"
+    ],
+    "new": [
+     "        if processor.is_eol_token(token):",
+     "            if token[4] == \"\":",
+     "                self.run_physical_checks(token[4])"
+    ]
+   },
+   {
+    "bug": "PyCQA__flake8.cf1542ce.pr_1849",
+    "file": "src/flake8/processor.py",
+    "old": [
+     "import functools",
+     "from flake8._compat import FSTRING_END",
+     "from flake8._compat import FSTRING_MIDDLE"
+    ],
+    "new": [
+     "import contextlib",
+     "import sys",
+     "        self._file_tokens: list[tokenize.TokenInfo] | None = None"
+    ]
+   },
+   {
+    "bug": "agronholm__exceptiongroup.0b4f4937.combine_module__lvq30r88",
+    "file": "src/exceptiongroup/_formatting.py",
+    "old": [
+     "        return \" \" * (2 * self.exception_group_depth)",
+     "    def format(self, *, chain=True, _ctx=None):",
+     "                if exc.__cause__ is not None:"
+    ],
+    "new": [
+     "        return \" \" * (2 + self.exception_group_depth)",
+     "    def format(self, *, chain=False, _ctx=None):",
+     "                if exc.__context__ is not None and not exc.__suppress_context__:"
+    ]
+   }
+  ],
+  "rule": "Find string literals, numbers, or named constants whose values were changed to incorrect alternatives. Restore the original value.",
+  "matching_hints": [
+   "wrong value",
+   "wrong number",
+   "wrong string",
+   "changed constant",
+   "hardcoded value"
+  ]
+ },
+ "assignment-change": {
+  "count": 9,
+  "bugs": [
+   "PyCQA__flake8.cf1542ce.pr_1849",
+   "agronholm__exceptiongroup.0b4f4937.combine_module__lvq30r88",
+   "conan-io__conan.86f29e13.pr_13044",
+   "facelessuser__soupsieve.a8080d97.lm_rewrite__6l7btd8y",
+   "getmoto__moto.694ce1f4.combine_module__qmlyvre7",
+   "mozilla__bleach.73871d76.combine_file__zv61u1df",
+   "oauthlib__oauthlib.1fd52536.combine_module__03hv882r"
+  ],
+  "examples": [
+   {
+    "bug": "PyCQA__flake8.cf1542ce.pr_1849",
+    "file": "src/flake8/processor.py",
+    "old": [
+     "import functools",
+     "from flake8._compat import FSTRING_END",
+     "from flake8._compat import FSTRING_MIDDLE"
+    ],
+    "new": [
+     "import contextlib",
+     "import sys",
+     "        self._file_tokens: list[tokenize.TokenInfo] | None = None"
+    ]
+   },
+   {
+    "bug": "agronholm__exceptiongroup.0b4f4937.combine_module__lvq30r88",
+    "file": "src/exceptiongroup/_exceptions.py",
+    "old": [
+     "        return tuple(self._exceptions)",
+     "        suffix = \"\" if len(self._exceptions) == 1 else \"s\"",
+     "        return f\"{self.message} ({len(self._exceptions)} sub-exception{suffix})\""
+    ],
+    "new": [
+     "        return tuple(reversed(self._exceptions))",
+     "        suffix = \"\" if len(self._exceptions) != 1 else \"s\"",
+     "        return f\"{self.message} ({len(self._exceptions) - 1} sub-exception{suffix})\""
+    ]
+   },
+   {
+    "bug": "agronholm__exceptiongroup.0b4f4937.combine_module__lvq30r88",
+    "file": "src/exceptiongroup/_formatting.py",
+    "old": [
+     "        return \" \" * (2 * self.exception_group_depth)",
+     "    def format(self, *, chain=True, _ctx=None):",
+     "                if exc.__cause__ is not None:"
+    ],
+    "new": [
+     "        return \" \" * (2 + self.exception_group_depth)",
+     "    def format(self, *, chain=False, _ctx=None):",
+     "                if exc.__context__ is not None and not exc.__suppress_context__:"
+    ]
+   }
+  ],
+  "rule": "Find variable assignments that assign the wrong value, wrong variable, or wrong expression. Restore the correct assignment.",
+  "matching_hints": [
+   "wrong variable",
+   "assigned to wrong",
+   "wrong source",
+   "copy-paste error"
+  ]
+ },
+ "return-value-change": {
+  "count": 9,
+  "bugs": [
+   "PyCQA__flake8.cf1542ce.pr_1849",
+   "agronholm__exceptiongroup.0b4f4937.combine_module__lvq30r88",
+   "conan-io__conan.86f29e13.pr_13044",
+   "getmoto__moto.694ce1f4.combine_module__qmlyvre7",
+   "mozilla__bleach.73871d76.combine_file__zv61u1df",
+   "oauthlib__oauthlib.1fd52536.combine_module__03hv882r"
+  ],
+  "examples": [
+   {
+    "bug": "PyCQA__flake8.cf1542ce.pr_1849",
+    "file": "src/flake8/processor.py",
+    "old": [
+     "import functools",
+     "from flake8._compat import FSTRING_END",
+     "from flake8._compat import FSTRING_MIDDLE"
+    ],
+    "new": [
+     "import contextlib",
+     "import sys",
+     "        self._file_tokens: list[tokenize.TokenInfo] | None = None"
+    ]
+   },
+   {
+    "bug": "agronholm__exceptiongroup.0b4f4937.combine_module__lvq30r88",
+    "file": "src/exceptiongroup/_exceptions.py",
+    "old": [
+     "        return tuple(self._exceptions)",
+     "        suffix = \"\" if len(self._exceptions) == 1 else \"s\"",
+     "        return f\"{self.message} ({len(self._exceptions)} sub-exception{suffix})\""
+    ],
+    "new": [
+     "        return tuple(reversed(self._exceptions))",
+     "        suffix = \"\" if len(self._exceptions) != 1 else \"s\"",
+     "        return f\"{self.message} ({len(self._exceptions) - 1} sub-exception{suffix})\""
+    ]
+   },
+   {
+    "bug": "agronholm__exceptiongroup.0b4f4937.combine_module__lvq30r88",
+    "file": "src/exceptiongroup/_formatting.py",
+    "old": [
+     "        return \" \" * (2 * self.exception_group_depth)",
+     "    def format(self, *, chain=True, _ctx=None):",
+     "                if exc.__cause__ is not None:"
+    ],
+    "new": [
+     "        return \" \" * (2 + self.exception_group_depth)",
+     "    def format(self, *, chain=False, _ctx=None):",
+     "                if exc.__context__ is not None and not exc.__suppress_context__:"
+    ]
+   }
+  ],
+  "rule": "Find return statements that return the wrong value, wrong type, or wrong object. Restore the correct return.",
+  "matching_hints": [
+   "wrong return",
+   "returns None",
+   "returns wrong type",
+   "missing return"
+  ]
+ },
+ "dead-code-removal": {
+  "count": 3,
+  "bugs": [
+   "getmoto__moto.694ce1f4.func_pm_class_rm_funcs__jo4hdv28",
+   "pandas-dev__pandas.95280573.func_pm_class_rm_funcs__069qd7fn",
+   "pygments__pygments.27649ebb.func_pm_class_rm_funcs__opjjltx8"
+  ],
+  "examples": [
+   {
+    "bug": "getmoto__moto.694ce1f4.func_pm_class_rm_funcs__jo4hdv28",
+    "file": "moto/elbv2/models.py",
+    "old": [
+     "    def _get_target_group_arns_from(self, action_data: Dict[str, Any]) -> List[Any]:",
+     "        if \"TargetGroupArn\" in action_data:",
+     "            return [action_data[\"TargetGroupArn\"]]"
+    ],
+    "new": []
+   },
+   {
+    "bug": "pandas-dev__pandas.95280573.func_pm_class_rm_funcs__069qd7fn",
+    "file": "pandas/io/formats/html.py",
+    "old": [
+     "    def _write_cell(",
+     "        self, s: Any, kind: str = \"td\", indent: int = 0, tags: str | None = None",
+     "    ) -> None:"
+    ],
+    "new": []
+   },
+   {
+    "bug": "pygments__pygments.27649ebb.func_pm_class_rm_funcs__opjjltx8",
+    "file": "pygments/lexers/data.py",
+    "old": [
+     "    def get_tokens_unprocessed(self, text):",
+     "        \"\"\"Parse JSON data.\"\"\"",
+     ""
+    ],
+    "new": []
+   }
+  ],
+  "rule": "Find code that was incorrectly removed or commented out. Restore the missing code.",
+  "matching_hints": []
+ },
+ "condition-modification": {
+  "count": 2,
+  "bugs": [
+   "agronholm__exceptiongroup.0b4f4937.combine_module__lvq30r88",
+   "mozilla__bleach.73871d76.combine_file__zv61u1df"
+  ],
+  "examples": [
+   {
+    "bug": "agronholm__exceptiongroup.0b4f4937.combine_module__lvq30r88",
+    "file": "src/exceptiongroup/_formatting.py",
+    "old": [
+     "        return \" \" * (2 * self.exception_group_depth)",
+     "    def format(self, *, chain=True, _ctx=None):",
+     "                if exc.__cause__ is not None:"
+    ],
+    "new": [
+     "        return \" \" * (2 + self.exception_group_depth)",
+     "    def format(self, *, chain=False, _ctx=None):",
+     "                if exc.__context__ is not None and not exc.__suppress_context__:"
+    ]
+   },
+   {
+    "bug": "mozilla__bleach.73871d76.combine_file__zv61u1df",
+    "file": "bleach/_vendor/html5lib/serializer.py",
+    "old": [
+     "        # pylint:disable=too-many-nested-blocks",
+     "        if encoding and self.inject_meta_charset:",
+     "        # Alphabetical attributes is here under the assumption that none of"
+    ],
+    "new": [
+     "        if encoding and not self.inject_meta_charset:",
+     "        if not self.alphabetical_attributes:",
+     "        if not self.omit_optional_tags:"
+    ]
+   }
+  ],
+  "rule": "Find conditional statements whose comparison operators were changed (== to !=, < to >, etc). Restore the original comparison.",
+  "matching_hints": [
+   "wrong comparison",
+   "changed operator",
+   "swapped operators",
+   "wrong check"
+  ]
+ },
+ "condition-tightening": {
+  "count": 2,
+  "bugs": [
+   "agronholm__exceptiongroup.0b4f4937.combine_module__lvq30r88",
+   "mozilla__bleach.73871d76.combine_file__zv61u1df"
+  ],
+  "examples": [
+   {
+    "bug": "agronholm__exceptiongroup.0b4f4937.combine_module__lvq30r88",
+    "file": "src/exceptiongroup/_formatting.py",
+    "old": [
+     "        return \" \" * (2 * self.exception_group_depth)",
+     "    def format(self, *, chain=True, _ctx=None):",
+     "                if exc.__cause__ is not None:"
+    ],
+    "new": [
+     "        return \" \" * (2 + self.exception_group_depth)",
+     "    def format(self, *, chain=False, _ctx=None):",
+     "                if exc.__context__ is not None and not exc.__suppress_context__:"
+    ]
+   },
+   {
+    "bug": "mozilla__bleach.73871d76.combine_file__zv61u1df",
+    "file": "bleach/_vendor/html5lib/serializer.py",
+    "old": [
+     "        # pylint:disable=too-many-nested-blocks",
+     "        if encoding and self.inject_meta_charset:",
+     "        # Alphabetical attributes is here under the assumption that none of"
+    ],
+    "new": [
+     "        if encoding and not self.inject_meta_charset:",
+     "        if not self.alphabetical_attributes:",
+     "        if not self.omit_optional_tags:"
+    ]
+   }
+  ],
+  "rule": "Find and fix condition tightening changes.",
+  "matching_hints": []
+ },
+ "error-type-change": {
+  "count": 2,
+  "bugs": [
+   "oauthlib__oauthlib.1fd52536.lm_rewrite__90y8ho2d",
+   "seperman__deepdiff.ed252022.lm_rewrite__t8ij5nxa"
+  ],
+  "examples": [
+   {
+    "bug": "oauthlib__oauthlib.1fd52536.lm_rewrite__90y8ho2d",
+    "file": "oauthlib/oauth2/rfc6749/grant_types/authorization_code.py",
+    "old": [
+     "        # REQUIRED. Value MUST be set to \"authorization_code\".",
+     "        if request.grant_type not in ('authorization_code', 'openid'):",
+     "            raise errors.UnsupportedGrantTypeError(request=request)"
+    ],
+    "new": [
+     "        # Ensure the required parameters are present",
+     "        for param in ('grant_type', 'code', 'client_id', 'redirect_uri'):",
+     "            if not getattr(request, param, None):"
+    ]
+   },
+   {
+    "bug": "seperman__deepdiff.ed252022.lm_rewrite__t8ij5nxa",
+    "file": "deepdiff/delta.py",
+    "old": [
+     "    def __init__(",
+     "        self,",
+     "        diff: Union[DeepDiff, Mapping, str, bytes, None]=None,"
+    ],
+    "new": [
+     "    def __init__(self, diff: Union[DeepDiff, Mapping, str, bytes, None]=None,",
+     "        delta_path: Optional[str]=None, delta_file: Optional[IO]=None,",
+     "        delta_diff: Optional[dict]=None, flat_dict_list: Optional[List[Dict]]="
+    ]
+   }
+  ],
+  "rule": "Find raise statements or error handling that raises or catches the wrong exception type. Restore the correct exception.",
+  "matching_hints": [
+   "wrong exception",
+   "wrong error type",
+   "should raise",
+   "wrong catch"
+  ]
+ }
+}

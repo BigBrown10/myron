@@ -1,0 +1,211 @@
+{
+ "rows": {
+  "PyCQA__flake8.cf1542ce.pr_1849": {
+   "verdict": "needs-repro",
+   "f2p": [],
+   "f2p_count": 0,
+   "base_pass": 0,
+   "buggy_fail": 0
+  },
+  "agronholm__exceptiongroup.0b4f4937.combine_module__lvq30r88": {
+   "verdict": "needs-repro",
+   "f2p": [],
+   "f2p_count": 0,
+   "base_pass": 33,
+   "buggy_fail": 0
+  },
+  "conan-io__conan.86f29e13.pr_13044": {
+   "verdict": "needs-repro",
+   "f2p": [],
+   "f2p_count": 0,
+   "base_pass": 0,
+   "buggy_fail": 0
+  },
+  "cookiecutter__cookiecutter.b4451231.lm_rewrite__5eis1dv6": {
+   "verdict": "inject-failed"
+  },
+  "facelessuser__soupsieve.a8080d97.lm_rewrite__6l7btd8y": {
+   "verdict": "needs-repro",
+   "f2p": [],
+   "f2p_count": 0,
+   "base_pass": 0,
+   "buggy_fail": 0
+  },
+  "fsspec__universal_pathlib-134": {
+   "verdict": "inject-failed"
+  },
+  "getmoto__moto.694ce1f4.combine_module__qmlyvre7": {
+   "verdict": "needs-repro",
+   "f2p": [],
+   "f2p_count": 0,
+   "base_pass": 0,
+   "buggy_fail": 0
+  },
+  "getmoto__moto.694ce1f4.func_pm_class_rm_funcs__jo4hdv28": {
+   "verdict": "needs-repro",
+   "f2p": [],
+   "f2p_count": 0,
+   "base_pass": 0,
+   "buggy_fail": 0
+  },
+  "learningequality__studio-5156": {
+   "verdict": "inject-failed"
+  },
+  "mill1000__midea-msmart-181": {
+   "verdict": "inject-failed"
+  },
+  "mozilla__bleach.73871d76.combine_file__zv61u1df": {
+   "verdict": "validated",
+   "f2p": [
+    "tests/test_linkify.py::test_link_emails_and_urls",
+    "tests/test_clean.py::test_stripping_tags[</sarcasm>-kwargs9-]",
+    "tests/test_clean.py::test_character_entities_handling[&#39;-&#39;]",
+    "tests/test_linkify.py::test_nofollow_off",
+    "tests/test_clean.py::test_regressions[5.test]",
+    "tests/test_linkify.py::test_ports[http://foo.com:\\U0001d7e0\\U0001d7d8/-http://foo.com-:\\U0001d7e0\\U0001d7d8/]",
+    "tests/test_linkify.py::test_link_ftp",
+    "tests/test_clean.py::test_character_entities_handling[&nbsp;-&nbsp;]",
+    "tests/test_linkify.py::test_url_re_arg",
+    "tests/test_linkify.py::test_ports[http://foo.com:8000-http://foo.com:8000-]"
+   ],
+   "f2p_count": 183,
+   "base_pass": 183,
+   "buggy_fail": 183
+  },
+  "oauthlib__oauthlib.1fd52536.combine_module__03hv882r": {
+   "verdict": "validated",
+   "f2p": [
+    "tests/oauth2/rfc6749/grant_types/test_authorization_code.py::AuthorizationCodeGrantTest::test_create_authorization_response",
+    "tests/openid/connect/core/grant_types/test_hybrid.py::OpenIDHybridInterferenceTest::test_create_authorization_grant_state",
+    "tests/oauth2/rfc6749/endpoints/test_error_responses.py::ErrorResponseTest::test_missing_redirect_uri",
+    "tests/oauth2/rfc6749/grant_types/test_authorization_code.py::AuthorizationCodeGrantTest::test_code_modifier_called",
+    "tests/openid/connect/core/grant_types/test_hybrid.py::OpenIDHybridCodeIdTokenTokenTest::test_none_multi_prompt",
+    "tests/openid/connect/core/grant_types/test_hybrid.py::AuthorizationCodeGrantTest::test_custom_auth_validators",
+    "tests/openid/connect/core/endpoints/test_openid_connect_params_handling.py::OpenIDConnectEndpointTest::test_oidc_params_preservation",
+    "tests/oauth2/rfc6749/grant_types/test_authorization_code.py::AuthorizationCodeGrantTest::test_create_authorization_grant_state",
+    "tests/openid/connect/core/grant_types/test_authorization_code.py::OpenIDAuthCodeInterferenceTest::test_pkce_wrong_method",
+    "tests/openid/connect/core/grant_types/test_hybrid.py::OpenIDHybridCodeIdTokenTokenTest::test_required_nonce"
+   ],
+   "f2p_count": 109,
+   "base_pass": 109,
+   "buggy_fail": 109
+  },
+  "oauthlib__oauthlib.1fd52536.lm_rewrite__90y8ho2d": {
+   "verdict": "validated",
+   "f2p": [
+    "tests/oauth2/rfc6749/test_server.py::TokenEndpointTest::test_authorization_grant",
+    "tests/oauth2/rfc6749/grant_types/test_authorization_code.py::AuthorizationCodeGrantTest::test_pkce_verifier_missing",
+    "tests/openid/connect/core/grant_types/test_authorization_code.py::OpenIDAuthCodeInterferenceTest::test_pkce_verifier_valid_challenge_valid_method_missing",
+    "tests/oauth2/rfc6749/endpoints/test_error_responses.py::ErrorResponseTest::test_invalid_grant",
+    "tests/openid/connect/core/grant_types/test_authorization_code.py::OpenIDAuthCodeInterferenceTest::test_invalid_redirect_uri",
+    "tests/openid/connect/core/grant_types/test_hybrid.py::OpenIDHybridInterferenceTest::test_pkce_verifier_missing",
+    "tests/openid/connect/core/grant_types/test_hybrid.py::OpenIDHybridInterferenceTest::test_authentication_required",
+    "tests/openid/connect/core/grant_types/test_hybrid.py::AuthorizationCodeGrantTest::test_create_token_response_without_refresh_token",
+    "tests/openid/connect/core/grant_types/test_hybrid.py::AuthorizationCodeGrantTest::test_pkce_required_verifier_missing_challenge_missing",
+    "tests/openid/connect/core/grant_types/test_authorization_code.py::AuthorizationCodeGrantTest::test_create_token_response_without_refresh_token"
+   ],
+   "f2p_count": 88,
+   "base_pass": 88,
+   "buggy_fail": 88
+  },
+  "openmdao__openmdao-3318": {
+   "verdict": "inject-failed"
+  },
+  "pallets__werkzeug-2995": {
+   "verdict": "inject-failed"
+  },
+  "pandas-dev__pandas-49212": {
+   "verdict": "inject-failed"
+  },
+  "pandas-dev__pandas-51987": {
+   "verdict": "inject-failed"
+  },
+  "pandas-dev__pandas-61876": {
+   "verdict": "inject-failed"
+  },
+  "pandas-dev__pandas.95280573.func_pm_class_rm_funcs__069qd7fn": {
+   "verdict": "needs-repro",
+   "f2p": [],
+   "f2p_count": 0,
+   "base_pass": 0,
+   "buggy_fail": 0
+  },
+  "pennylaneai__pennylane-2096": {
+   "verdict": "inject-failed"
+  },
+  "pyca__cryptography-12693": {
+   "verdict": "inject-failed"
+  },
+  "pygments__pygments.27649ebb.func_pm_class_rm_funcs__opjjltx8": {
+   "verdict": "validated",
+   "f2p": [
+    "tests/test_basic_api.py::test_random_input[JsonLexer]",
+    "tests/test_basic_api.py::test_random_input[JsonBareObjectLexer]",
+    "tests/test_basic_api.py::test_lexer_options[JsonLexer]",
+    "tests/test_basic_api.py::test_random_input[JsonLdLexer]",
+    "tests/test_basic_api.py::test_lexer_options[JsonLdLexer]",
+    "tests/test_basic_api.py::test_lexer_options[JsonBareObjectLexer]"
+   ],
+   "f2p_count": 6,
+   "base_pass": 6,
+   "buggy_fail": 6
+  },
+  "pytest-dev__pytest-xdist-901": {
+   "verdict": "inject-failed"
+  },
+  "python-cmd2__cmd2-781": {
+   "verdict": "inject-failed"
+  },
+  "qiskit__qiskit-11432": {
+   "verdict": "inject-failed"
+  },
+  "ross-rotordynamics__ross-822": {
+   "verdict": "inject-failed"
+  },
+  "s-knibbs__dataclasses-jsonschema-105": {
+   "verdict": "inject-failed"
+  },
+  "seperman__deepdiff.ed252022.lm_rewrite__t8ij5nxa": {
+   "verdict": "needs-repro",
+   "f2p": [],
+   "f2p_count": 0,
+   "base_pass": 0,
+   "buggy_fail": 0
+  },
+  "slackapi__python-slack-sdk-1061": {
+   "verdict": "inject-failed"
+  },
+  "sopel-irc__sopel-2297": {
+   "verdict": "inject-failed"
+  },
+  "spikeinterface__spikeinterface-3347": {
+   "verdict": "inject-failed"
+  },
+  "sqlfluff__sqlfluff.50a1c4b6.combine_file__94rvhh1o": {
+   "verdict": "inject-failed"
+  },
+  "sqlfluff__sqlfluff.50a1c4b6.combine_file__bffh63g0": {
+   "verdict": "inject-failed"
+  },
+  "sqlfluff__sqlfluff.50a1c4b6.combine_file__obgsrkyi": {
+   "verdict": "inject-failed"
+  },
+  "sqlfluff__sqlfluff.50a1c4b6.combine_file__x2fvdkn0": {
+   "verdict": "inject-failed"
+  },
+  "stfc__psyclone-2609": {
+   "verdict": "inject-failed"
+  },
+  "tobikodata__sqlmesh-2604": {
+   "verdict": "inject-failed"
+  },
+  "tox-dev__sphinx-autodoc-typehints-171": {
+   "verdict": "no-runnable-tests",
+   "note": "listed test files missing / no tests dir"
+  },
+  "wntrblm__nox-730": {
+   "verdict": "inject-failed"
+  }
+ },
+ "stats": {}
+}

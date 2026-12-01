@@ -1,0 +1,161 @@
+{
+ "PyCQA__flake8.cf1542ce.pr_1849": {
+  "abstract_rule": "Find and restore inverted boolean conditions (add/remove \"not\" where the logic was flipped).",
+  "pattern_kinds": [
+   "boolean-inversion",
+   "constant-change",
+   "return-value-change",
+   "unknown"
+  ],
+  "diff_tokens": [
+   ". -> [",
+   "from -> #",
+   "from -> if",
+   "from -> import",
+   "from -> self"
+  ],
+  "f2p_count": 0
+ },
+ "agronholm__exceptiongroup.0b4f4937.combine_module__lvq30r88": {
+  "abstract_rule": "Find and restore inverted boolean conditions (add/remove \"not\" where the logic was flipped).",
+  "pattern_kinds": [
+   "assignment-change",
+   "boolean-inversion",
+   "condition-modification",
+   "constant-change",
+   "return-value-change",
+   "unknown"
+  ],
+  "diff_tokens": [
+   "* -> +",
+   "= -> !",
+   "True -> False",
+   "__cause__ -> __context__",
+   "self -> reversed"
+  ],
+  "f2p_count": 0
+ },
+ "conan-io__conan.86f29e13.pr_13044": {
+  "abstract_rule": "Find and restore inverted boolean conditions (add/remove \"not\" where the logic was flipped).",
+  "pattern_kinds": [
+   "assignment-change",
+   "boolean-inversion",
+   "unknown"
+  ],
+  "diff_tokens": [
+   "conanfile_sources_v2 -> def",
+   "from -> {",
+   "line-length 0 -> 11",
+   "line-length 0 -> 12",
+   "requires -> as_iterable"
+  ],
+  "f2p_count": 0
+ },
+ "facelessuser__soupsieve.a8080d97.lm_rewrite__6l7btd8y": {
+  "abstract_rule": "Find and restore inverted boolean conditions (add/remove \"not\" where the logic was flipped).",
+  "pattern_kinds": [
+   "assignment-change",
+   "boolean-inversion",
+   "constant-change"
+  ],
+  "diff_tokens": [
+   "line-length 3 -> 18",
+   "sel -> bool",
+   "self -> bool"
+  ],
+  "f2p_count": 0
+ },
+ "getmoto__moto.694ce1f4.combine_module__qmlyvre7": {
+  "abstract_rule": "Find and restore inverted boolean conditions (add/remove \"not\" where the logic was flipped).",
+  "pattern_kinds": [
+   "assignment-change",
+   "boolean-inversion",
+   "constant-change",
+   "return-value-change"
+  ],
+  "diff_tokens": [
+   ") -> \"",
+   "line-length 3 -> 15",
+   "self -> Dict",
+   "self -> Optional",
+   "vpc_id -> str"
+  ],
+  "f2p_count": 0
+ },
+ "getmoto__moto.694ce1f4.func_pm_class_rm_funcs__jo4hdv28": {
+  "abstract_rule": "Find and restore the structural changes described by the diff tokens.",
+  "pattern_kinds": [],
+  "diff_tokens": [],
+  "f2p_count": 0
+ },
+ "mozilla__bleach.73871d76.combine_file__zv61u1df": {
+  "abstract_rule": "Find and restore inverted boolean conditions (add/remove \"not\" where the logic was flipped).",
+  "pattern_kinds": [
+   "boolean-inversion",
+   "condition-modification",
+   "constant-change"
+  ],
+  "diff_tokens": [
+   "# -> if",
+   "encoding -> not"
+  ],
+  "f2p_count": 183
+ },
+ "oauthlib__oauthlib.1fd52536.combine_module__03hv882r": {
+  "abstract_rule": "Find and restore inverted boolean conditions (add/remove \"not\" where the logic was flipped).",
+  "pattern_kinds": [
+   "boolean-inversion",
+   "constant-change",
+   "return-value-change",
+   "unknown"
+  ],
+  "diff_tokens": [
+   "# -> duplicate_params",
+   "# -> if",
+   "200 -> 201",
+   "InvalidClientError -> InvalidGrantError",
+   "e -> 500"
+  ],
+  "f2p_count": 109
+ },
+ "oauthlib__oauthlib.1fd52536.lm_rewrite__90y8ho2d": {
+  "abstract_rule": "Find and restore inverted boolean conditions (add/remove \"not\" where the logic was flipped).",
+  "pattern_kinds": [
+   "boolean-inversion",
+   "constant-change",
+   "error-type-change"
+  ],
+  "diff_tokens": [
+   "REQUIRED -> Ensure",
+   "if -> for",
+   "raise -> if"
+  ],
+  "f2p_count": 88
+ },
+ "pandas-dev__pandas.95280573.func_pm_class_rm_funcs__069qd7fn": {
+  "abstract_rule": "Find and restore the structural changes described by the diff tokens.",
+  "pattern_kinds": [],
+  "diff_tokens": [],
+  "f2p_count": 0
+ },
+ "pygments__pygments.27649ebb.func_pm_class_rm_funcs__opjjltx8": {
+  "abstract_rule": "Find and restore the structural changes described by the diff tokens.",
+  "pattern_kinds": [],
+  "diff_tokens": [],
+  "f2p_count": 6
+ },
+ "seperman__deepdiff.ed252022.lm_rewrite__t8ij5nxa": {
+  "abstract_rule": "Find and restore inverted boolean conditions (add/remove \"not\" where the logic was flipped).",
+  "pattern_kinds": [
+   "boolean-inversion",
+   "constant-change",
+   "error-type-change"
+  ],
+  "diff_tokens": [
+   "diff -> delta_diff",
+   "line-length 3 -> 22",
+   "self -> delta_path"
+  ],
+  "f2p_count": 0
+ }
+}

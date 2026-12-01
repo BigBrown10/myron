@@ -1,0 +1,5 @@
+{
+ "bug": "pallets__werkzeug-2995",
+ "verdict": "stale-targets",
+ "clean_out": "\nno tests ran in 0.00s\nERROR: file or directory not found: 'tests/test_datastructures.py::test_iter_multi_data[value2-expect2]'\n\n"
+}

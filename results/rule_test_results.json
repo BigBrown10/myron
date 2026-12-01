@@ -1,0 +1,20 @@
+{
+ "rows": [
+  {
+   "bug": "mozilla__bleach.73871d76.combine_file__zv61u1df",
+   "verdict": "no-blocks",
+   "rule": "boolean-inversion"
+  },
+  {
+   "bug": "oauthlib__oauthlib.1fd52536.combine_module__03hv882r",
+   "verdict": "no-blocks",
+   "rule": "boolean-inversion"
+  },
+  {
+   "bug": "oauthlib__oauthlib.1fd52536.lm_rewrite__90y8ho2d",
+   "verdict": "no-blocks",
+   "rule": "boolean-inversion"
+  }
+ ],
+ "greens": 0
+}

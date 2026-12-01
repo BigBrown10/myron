@@ -1,0 +1,478 @@
+{
+ "patterns": {
+  "PyCQA__flake8.cf1542ce.pr_1849": {
+   "patterns": [
+    {
+     "file": "src/flake8/_compat.py",
+     "kind": "unknown",
+     "diff_token": "from -> #",
+     "old_shape": "from __future__ import annotations",
+     "new_shape": "# The source code is unchanged as the diff patch indicates the creation of a new file.",
+     "indent": 0,
+     "rule": "When you see a line matching the unknown pattern, apply the from -> # change."
+    },
+    {
+     "file": "src/flake8/checker.py",
+     "kind": "constant-change",
+     "diff_token": "from -> if",
+     "old_shape": "from flake8._compat import FSTRING_START",
+     "new_shape": "if processor.is_eol_token(token):",
+     "indent": 0,
+     "rule": "When you see a line matching the constant-change pattern, apply the from -> if change."
+    },
+    {
+     "file": "src/flake8/checker.py",
+     "kind": "boolean-inversion",
+     "diff_token": ". -> [",
+     "old_shape": "if token.type == FSTRING_START:  # pragma: >=3.12 cover",
+     "new_shape": "if token[4] == \"\":",
+     "indent": 8,
+     "rule": "When you see a line matching the boolean-inversion pattern, apply the . -> [ change."
+    },
+    {
+     "file": "src/flake8/checker.py",
+     "kind": "unknown",
+     "diff_token": "processor -> run_physical_checks",
+     "old_shape": "self.processor.fstring_start(token.start[0])",
+     "new_shape": "self.run_physical_checks(token[4])",
+     "indent": 12,
+     "rule": "When you see a line matching the unknown pattern, apply the processor -> run_physical_checks change."
+    },
+    {
+     "file": "src/flake8/processor.py",
+     "kind": "constant-change",
+     "diff_token": "functools -> contextlib",
+     "old_shape": "import functools",
+     "new_shape": "import contextlib",
+     "indent": 0,
+     "rule": "When you see a line matching the constant-change pattern, apply the functools -> contextlib change."
+    },
+    {
+     "file": "src/flake8/processor.py",
+     "kind": "boolean-inversion",
+     "diff_token": "from -> import",
+     "old_shape": "from flake8._compat import FSTRING_END",
+     "new_shape": "import sys",
+     "indent": 0,
+     "rule": "When you see a line matching the boolean-inversion pattern, apply the from -> import change."
+    },
+    {
+     "file": "src/flake8/processor.py",
+     "kind": "return-value-change",
+     "diff_token": "from -> self",
+     "old_shape": "from flake8._compat import FSTRING_MIDDLE",
+     "new_shape": "self._file_tokens: list[tokenize.TokenInfo] | None = None",
+     "indent": 0,
+     "rule": "When you see a line matching the return-value-change pattern, apply the from -> self change."
+    }
+   ],
+   "f2p_count": 0,
+   "tier": "medium"
+  },
+  "agronholm__exceptiongroup.0b4f4937.combine_module__lvq30r88": {
+   "patterns": [
+    {
+     "file": "src/exceptiongroup/_exceptions.py",
+     "kind": "return-value-change",
+     "diff_token": "self -> reversed",
+     "old_shape": "return tuple(self._exceptions)",
+     "new_shape": "return tuple(reversed(self._exceptions))",
+     "indent": 8,
+     "rule": "When you see a line matching the return-value-change pattern, apply the self -> reversed change."
+    },
+    {
+     "file": "src/exceptiongroup/_exceptions.py",
+     "kind": "assignment-change",
+     "diff_token": "= -> !",
+     "old_shape": "suffix = \"\" if len(self._exceptions) == 1 else \"s\"",
+     "new_shape": "suffix = \"\" if len(self._exceptions) != 1 else \"s\"",
+     "indent": 8,
+     "rule": "When you see a line matching the assignment-change pattern, apply the = -> ! change."
+    },
+    {
+     "file": "src/exceptiongroup/_exceptions.py",
+     "kind": "unknown",
+     "diff_token": "} -> -",
+     "old_shape": "return f\"{self.message} ({len(self._exceptions)} sub-exception{suffix})\"",
+     "new_shape": "return f\"{self.message} ({len(self._exceptions) - 1} sub-exception{suffix})\"",
+     "indent": 8,
+     "rule": "When you see a line matching the unknown pattern, apply the } -> - change."
+    },
+    {
+     "file": "src/exceptiongroup/_formatting.py",
+     "kind": "boolean-inversion",
+     "diff_token": "* -> +",
+     "old_shape": "return \" \" * (2 * self.exception_group_depth)",
+     "new_shape": "return \" \" * (2 + self.exception_group_depth)",
+     "indent": 8,
+     "rule": "When you see a line matching the boolean-inversion pattern, apply the * -> + change."
+    },
+    {
+     "file": "src/exceptiongroup/_formatting.py",
+     "kind": "constant-change",
+     "diff_token": "True -> False",
+     "old_shape": "def format(self, *, chain=True, _ctx=None):",
+     "new_shape": "def format(self, *, chain=False, _ctx=None):",
+     "indent": 4,
+     "rule": "When you see a line matching the constant-change pattern, apply the True -> False change."
+    },
+    {
+     "file": "src/exceptiongroup/_formatting.py",
+     "kind": "condition-modification",
+     "diff_token": "__cause__ -> __context__",
+     "old_shape": "if exc.__cause__ is not None:",
+     "new_shape": "if exc.__context__ is not None and not exc.__suppress_context__:",
+     "indent": 16,
+     "rule": "When you see a line matching the condition-modification pattern, apply the __cause__ -> __context__ change."
+    }
+   ],
+   "f2p_count": 0,
+   "tier": "medium"
+  },
+  "conan-io__conan.86f29e13.pr_13044": {
+   "patterns": [
+    {
+     "file": "conan/api/subapi/new.py",
+     "kind": "boolean-inversion",
+     "diff_token": "return -> definitions",
+     "old_shape": "return result",
+     "new_shape": "definitions[\"as_iterable\"] = lambda x: [x] if isinstance(x, str) else x",
+     "indent": 8,
+     "rule": "When you see a line matching the boolean-inversion pattern, apply the return -> definitions change."
+    },
+    {
+     "file": "conan/cli/commands/new.py",
+     "kind": "boolean-inversion",
+     "diff_token": "structural",
+     "old_shape": "output.success(\"File saved: %s\" % f)",
+     "new_shape": "output.success(\"File saved: %s\" % f)",
+     "indent": 8,
+     "rule": "When you see a line matching the boolean-inversion pattern, apply the structural change."
+    },
+    {
+     "file": "conan/internal/api/new/basic.py",
+     "kind": "boolean-inversion",
+     "diff_token": "requires -> as_iterable",
+     "old_shape": "{% for require in requires -%}",
+     "new_shape": "{% for require in as_iterable(requires) -%}",
+     "indent": 8,
+     "rule": "When you see a line matching the boolean-inversion pattern, apply the requires -> as_iterable change."
+    },
+    {
+     "file": "conan/internal/api/new/basic.py",
+     "kind": "assignment-change",
+     "diff_token": "line-length 0 -> 11",
+     "old_shape": "",
+     "new_shape": "basic_file = {\"conanfile.py\": _conanfile}",
+     "indent": 0,
+     "rule": "When you see a line matching the assignment-change pattern, apply the line-length 0 -> 11 change."
+    },
+    {
+     "file": "conan/internal/api/new/cmake_exe.py",
+     "kind": "boolean-inversion",
+     "diff_token": "structural",
+     "old_shape": "}",
+     "new_shape": "}",
+     "indent": 19,
+     "rule": "When you see a line matching the boolean-inversion pattern, apply the structural change."
+    },
+    {
+     "file": "conan/internal/api/new/cmake_lib.py",
+     "kind": "boolean-inversion",
+     "diff_token": "conanfile_sources_v2 -> def",
+     "old_shape": "conanfile_sources_v2 = '''from conan import ConanFile",
+     "new_shape": "def package_info(self):",
+     "indent": 0,
+     "rule": "When you see a line matching the boolean-inversion pattern, apply the conanfile_sources_v2 -> def change."
+    },
+    {
+     "file": "conan/internal/api/new/cmake_lib.py",
+     "kind": "unknown",
+     "diff_token": "from -> {",
+     "old_shape": "from conan.tools.cmake import CMakeToolchain, CMake, cmake_layout, CMakeDeps",
+     "new_shape": "{% if requires is defined -%}",
+     "indent": 0,
+     "rule": "When you see a line matching the unknown pattern, apply the from -> { change."
+    },
+    {
+     "file": "conan/internal/api/new/cmake_lib.py",
+     "kind": "unknown",
+     "diff_token": "line-length 0 -> 12",
+     "old_shape": "",
+     "new_shape": "{% for require in as_iterable(requires) -%}",
+     "indent": 0,
+     "rule": "When you see a line matching the unknown pattern, apply the line-length 0 -> 12 change."
+    }
+   ],
+   "f2p_count": 0,
+   "tier": "hard"
+  },
+  "facelessuser__soupsieve.a8080d97.lm_rewrite__6l7btd8y": {
+   "patterns": [
+    {
+     "file": "soupsieve/css_parser.py",
+     "kind": "constant-change",
+     "diff_token": "line-length 3 -> 18",
+     "old_shape": "def parse_pseudo_class(",
+     "new_shape": "def parse_pseudo_class(self, sel: _Selector, m: Match[str], has_selector:",
+     "indent": 4,
+     "rule": "When you see a line matching the constant-change pattern, apply the line-length 3 -> 18 change."
+    },
+    {
+     "file": "soupsieve/css_parser.py",
+     "kind": "boolean-inversion",
+     "diff_token": "self -> bool",
+     "old_shape": "self,",
+     "new_shape": "bool, iselector: Iterator[tuple[str, Match[str]]], is_html: bool) -> tuple[",
+     "indent": 8,
+     "rule": "When you see a line matching the boolean-inversion pattern, apply the self -> bool change."
+    },
+    {
+     "file": "soupsieve/css_parser.py",
+     "kind": "assignment-change",
+     "diff_token": "sel -> bool",
+     "old_shape": "sel: _Selector,",
+     "new_shape": "bool, bool]:",
+     "indent": 8,
+     "rule": "When you see a line matching the assignment-change pattern, apply the sel -> bool change."
+    }
+   ],
+   "f2p_count": 0,
+   "tier": "brutal"
+  },
+  "getmoto__moto.694ce1f4.combine_module__qmlyvre7": {
+   "patterns": [
+    {
+     "file": "moto/ec2/models/key_pairs.py",
+     "kind": "boolean-inversion",
+     "diff_token": "line-length 3 -> 15",
+     "old_shape": "def import_key_pair(",
+     "new_shape": "def import_key_pair(self, key_name: str, public_key_material: str, tags:",
+     "indent": 4,
+     "rule": "When you see a line matching the boolean-inversion pattern, apply the line-length 3 -> 15 change."
+    },
+    {
+     "file": "moto/ec2/models/key_pairs.py",
+     "kind": "return-value-change",
+     "diff_token": "self -> Dict",
+     "old_shape": "self, key_name: str, public_key_material: str, tags: Dict[str, str]",
+     "new_shape": "Dict[str, str]) -> KeyPair:",
+     "indent": 8,
+     "rule": "When you see a line matching the return-value-change pattern, apply the self -> Dict change."
+    },
+    {
+     "file": "moto/ec2/models/key_pairs.py",
+     "kind": "assignment-change",
+     "diff_token": ") -> \"",
+     "old_shape": ") -> KeyPair:",
+     "new_shape": "\"\"\"Import a key pair by providing the public key material.\"\"\"",
+     "indent": 4,
+     "rule": "When you see a line matching the assignment-change pattern, apply the ) -> \" change."
+    },
+    {
+     "file": "moto/ec2/models/vpcs.py",
+     "kind": "constant-change",
+     "diff_token": "line-length 3 -> 15",
+     "old_shape": "def create_vpc_endpoint(",
+     "new_shape": "def create_vpc_endpoint(self, vpc_id: str, service_name: str, endpoint_type:",
+     "indent": 4,
+     "rule": "When you see a line matching the constant-change pattern, apply the line-length 3 -> 15 change."
+    },
+    {
+     "file": "moto/ec2/models/vpcs.py",
+     "kind": "boolean-inversion",
+     "diff_token": "self -> Optional",
+     "old_shape": "self,",
+     "new_shape": "Optional[str], policy_document: Optional[str], route_table_ids: List[",
+     "indent": 8,
+     "rule": "When you see a line matching the boolean-inversion pattern, apply the self -> Optional change."
+    },
+    {
+     "file": "moto/ec2/models/vpcs.py",
+     "kind": "return-value-change",
+     "diff_token": "vpc_id -> str",
+     "old_shape": "vpc_id: str,",
+     "new_shape": "str], subnet_ids: Optional[List[str]]=None, network_interface_ids:",
+     "indent": 8,
+     "rule": "When you see a line matching the return-value-change pattern, apply the vpc_id -> str change."
+    }
+   ],
+   "f2p_count": 0,
+   "tier": "medium"
+  },
+  "getmoto__moto.694ce1f4.func_pm_class_rm_funcs__jo4hdv28": {
+   "patterns": [],
+   "f2p_count": 0,
+   "tier": "brutal"
+  },
+  "mozilla__bleach.73871d76.combine_file__zv61u1df": {
+   "patterns": [
+    {
+     "file": "bleach/_vendor/html5lib/serializer.py",
+     "kind": "boolean-inversion",
+     "diff_token": "# -> if",
+     "old_shape": "# pylint:disable=too-many-nested-blocks",
+     "new_shape": "if encoding and not self.inject_meta_charset:",
+     "indent": 8,
+     "rule": "When you see a line matching the boolean-inversion pattern, apply the # -> if change."
+    },
+    {
+     "file": "bleach/_vendor/html5lib/serializer.py",
+     "kind": "constant-change",
+     "diff_token": "encoding -> not",
+     "old_shape": "if encoding and self.inject_meta_charset:",
+     "new_shape": "if not self.alphabetical_attributes:",
+     "indent": 8,
+     "rule": "When you see a line matching the constant-change pattern, apply the encoding -> not change."
+    },
+    {
+     "file": "bleach/_vendor/html5lib/serializer.py",
+     "kind": "condition-modification",
+     "diff_token": "# -> if",
+     "old_shape": "# Alphabetical attributes is here under the assumption that none of",
+     "new_shape": "if not self.omit_optional_tags:",
+     "indent": 8,
+     "rule": "When you see a line matching the condition-modification pattern, apply the # -> if change."
+    }
+   ],
+   "f2p_count": 183,
+   "tier": "brutal"
+  },
+  "oauthlib__oauthlib.1fd52536.combine_module__03hv882r": {
+   "patterns": [
+    {
+     "file": "oauthlib/oauth2/rfc6749/grant_types/authorization_code.py",
+     "kind": "constant-change",
+     "diff_token": "# -> duplicate_params",
+     "old_shape": "# First check for fatal errors",
+     "new_shape": "duplicate_params = []",
+     "indent": 8,
+     "rule": "When you see a line matching the constant-change pattern, apply the # -> duplicate_params change."
+    },
+    {
+     "file": "oauthlib/oauth2/rfc6749/grant_types/authorization_code.py",
+     "kind": "boolean-inversion",
+     "diff_token": "line-length 0 -> 6",
+     "old_shape": "",
+     "new_shape": "if param not in duplicate_params:",
+     "indent": 0,
+     "rule": "When you see a line matching the boolean-inversion pattern, apply the line-length 0 -> 6 change."
+    },
+    {
+     "file": "oauthlib/oauth2/rfc6749/grant_types/authorization_code.py",
+     "kind": "return-value-change",
+     "diff_token": "# -> if",
+     "old_shape": "# If the request fails due to a missing, invalid, or mismatching",
+     "new_shape": "if request.client_id:",
+     "indent": 8,
+     "rule": "When you see a line matching the return-value-change pattern, apply the # -> if change."
+    },
+    {
+     "file": "oauthlib/oauth2/rfc6749/grant_types/resource_owner_password_credentials.py",
+     "kind": "constant-change",
+     "diff_token": "InvalidClientError -> InvalidGrantError",
+     "old_shape": "raise errors.InvalidClientError(request=request)",
+     "new_shape": "raise errors.InvalidGrantError(request=request)  # Changed error type here",
+     "indent": 16,
+     "rule": "When you see a line matching the constant-change pattern, apply the InvalidClientError -> InvalidGrantError change."
+    },
+    {
+     "file": "oauthlib/oauth2/rfc6749/grant_types/resource_owner_password_credentials.py",
+     "kind": "return-value-change",
+     "diff_token": "e -> 500",
+     "old_shape": "return headers, e.json, e.status_code",
+     "new_shape": "return headers, e.json, 500  # Changed status code here",
+     "indent": 12,
+     "rule": "When you see a line matching the return-value-change pattern, apply the e -> 500 change."
+    },
+    {
+     "file": "oauthlib/oauth2/rfc6749/grant_types/resource_owner_password_credentials.py",
+     "kind": "unknown",
+     "diff_token": "200 -> 201",
+     "old_shape": "return headers, json.dumps(token), 200",
+     "new_shape": "return headers, json.dumps(token), 201  # Changed status code here",
+     "indent": 8,
+     "rule": "When you see a line matching the unknown pattern, apply the 200 -> 201 change."
+    }
+   ],
+   "f2p_count": 109,
+   "tier": "medium"
+  },
+  "oauthlib__oauthlib.1fd52536.lm_rewrite__90y8ho2d": {
+   "patterns": [
+    {
+     "file": "oauthlib/oauth2/rfc6749/grant_types/authorization_code.py",
+     "kind": "error-type-change",
+     "diff_token": "REQUIRED -> Ensure",
+     "old_shape": "# REQUIRED. Value MUST be set to \"authorization_code\".",
+     "new_shape": "# Ensure the required parameters are present",
+     "indent": 8,
+     "rule": "When you see a line matching the error-type-change pattern, apply the REQUIRED -> Ensure change."
+    },
+    {
+     "file": "oauthlib/oauth2/rfc6749/grant_types/authorization_code.py",
+     "kind": "boolean-inversion",
+     "diff_token": "if -> for",
+     "old_shape": "if request.grant_type not in ('authorization_code', 'openid'):",
+     "new_shape": "for param in ('grant_type', 'code', 'client_id', 'redirect_uri'):",
+     "indent": 8,
+     "rule": "When you see a line matching the boolean-inversion pattern, apply the if -> for change."
+    },
+    {
+     "file": "oauthlib/oauth2/rfc6749/grant_types/authorization_code.py",
+     "kind": "constant-change",
+     "diff_token": "raise -> if",
+     "old_shape": "raise errors.UnsupportedGrantTypeError(request=request)",
+     "new_shape": "if not getattr(request, param, None):",
+     "indent": 12,
+     "rule": "When you see a line matching the constant-change pattern, apply the raise -> if change."
+    }
+   ],
+   "f2p_count": 88,
+   "tier": "brutal"
+  },
+  "pandas-dev__pandas.95280573.func_pm_class_rm_funcs__069qd7fn": {
+   "patterns": [],
+   "f2p_count": 0,
+   "tier": "brutal"
+  },
+  "pygments__pygments.27649ebb.func_pm_class_rm_funcs__opjjltx8": {
+   "patterns": [],
+   "f2p_count": 6,
+   "tier": "brutal"
+  },
+  "seperman__deepdiff.ed252022.lm_rewrite__t8ij5nxa": {
+   "patterns": [
+    {
+     "file": "deepdiff/delta.py",
+     "kind": "error-type-change",
+     "diff_token": "line-length 3 -> 22",
+     "old_shape": "def __init__(",
+     "new_shape": "def __init__(self, diff: Union[DeepDiff, Mapping, str, bytes, None]=None,",
+     "indent": 4,
+     "rule": "When you see a line matching the error-type-change pattern, apply the line-length 3 -> 22 change."
+    },
+    {
+     "file": "deepdiff/delta.py",
+     "kind": "boolean-inversion",
+     "diff_token": "self -> delta_path",
+     "old_shape": "self,",
+     "new_shape": "delta_path: Optional[str]=None, delta_file: Optional[IO]=None,",
+     "indent": 8,
+     "rule": "When you see a line matching the boolean-inversion pattern, apply the self -> delta_path change."
+    },
+    {
+     "file": "deepdiff/delta.py",
+     "kind": "constant-change",
+     "diff_token": "diff -> delta_diff",
+     "old_shape": "diff: Union[DeepDiff, Mapping, str, bytes, None]=None,",
+     "new_shape": "delta_diff: Optional[dict]=None, flat_dict_list: Optional[List[Dict]]=",
+     "indent": 8,
+     "rule": "When you see a line matching the constant-change pattern, apply the diff -> delta_diff change."
+    }
+   ],
+   "f2p_count": 0,
+   "tier": "brutal"
+  }
+ }
+}

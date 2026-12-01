@@ -1,0 +1,65 @@
+{
+ "bug": "sqlfluff__sqlfluff.50a1c4b6.combine_file__94rvhh1o",
+ "edits": [
+  {
+   "path": "src/sqlfluff/core/templaters/jinja.py",
+   "find": "        Derived classes can provide their own analyzers (e.g. to support custom Jinja\n        tags).\n        \"\"\"\n        return JinjaAnalyzer(env, raw_str)\n\n    def _apply_dbt_builtins(self, config: Optional[FluffConfig]) -> bool:\n        \"\"\"Check if dbt builtins should be applied from the provided config object.",
+   "replace": "        Derived classes can provide their own analyzers (e.g. to support custom Jinja\n        tags).\n        \"\"\"\n        return JinjaAnalyzer(raw_str, env)\n\n    def _apply_dbt_builtins(self, config: Optional[FluffConfig]) -> bool:\n        \"\"\"Check if dbt builtins should be applied from the provided config object."
+  },
+  {
+   "path": "src/sqlfluff/core/templaters/jinja.py",
+   "find": "        NOTE: This works by mutating the `live_context` which\n        is being used by the environment.\n        \"\"\"\n        undefined_variables: Set[str] = set()\n\n        for val in potentially_undefined_variables:\n            if val in live_context:\n                if not ignore_templating:\n                    live_context[val] = DummyUndefined.create(val)\n                else:\n                    live_context[val] = UndefinedRecorder(val, undefined_variables)\n\n        return set()\n\n    @large_file_check\n    def process(",
+   "replace": "        NOTE: This works by mutating the `live_context` which\n        is being used by the environment.\n        \"\"\"\n        # NOTE: This set is modified by the `UndefinedRecorder` when run.\n        undefined_variables: Set[str] = set()\n\n        for val in potentially_undefined_variables:\n            if val not in live_context:\n                if ignore_templating:\n                    live_context[val] = DummyUndefined.create(val)\n                else:\n                    live_context[val] = UndefinedRecorder(val, undefined_variables)\n\n        return undefined_variables\n\n    @large_file_check\n    def process("
+  },
+  {
+   "path": "src/sqlfluff/core/templaters/jinja.py",
+   "find": "        config: Optional[FluffConfig] = None,\n        formatter: Optional[FormatterInterface] = None,\n    ) -> Tuple[TemplatedFile, List[SQLTemplaterError]]:\n        if config is None:  # pragma: no cover\n            raise SQLTemplaterError(\n                \"A config object must be provided to process the template.\"\n            )\n\n        env, live_context, render_func = self.construct_render_func(\n            fname=fname, config=config\n        )\n\n        try:\n            syntax_tree = env.parse(in_str)\n            potentially_undefined_variables = meta.find_undeclared_variables(",
+   "replace": "        config: Optional[FluffConfig] = None,\n        formatter: Optional[FormatterInterface] = None,\n    ) -> Tuple[TemplatedFile, List[SQLTemplaterError]]:\n        \"\"\"Process a string and return the new string.\n\n        Note that the arguments are enforced as keywords\n        because Templaters can have differences in their `process`\n        method signature. A Templater that only supports reading\n        from a file would need the following signature:\n            process(*, fname, in_str=None, config=None)\n            (arguments are swapped)\n\n        Args:\n            in_str (str): The input string.\n            fname (str, optional): The filename of this string. This is\n                mostly for loading config files at runtime.\n            config (FluffConfig): A specific config to use for this\n                templating operation. Only necessary for some templaters.\n            formatter (CallbackFormatter): Optional object for output.\n\n        Raises:\n            ValueError: If the 'config' argument is not provided.\n            SQLTemplaterError: If templating fails fatally, then this method\n                should raise a :obj:`SQLTemplaterError` instead which will be\n                caught and displayed appropriately.\n\n        Returns:\n            Tuple[TemplatedFile, List[SQLTemplaterError]]: A tuple containing the\n            templated file and a list of violations.\n        \"\"\"\n        if not config:  # pragma: no cover\n            raise ValueError(\n                \"For the jinja templater, the `process()` method requires a config \"\n                \"object.\"\n            )\n\n        env, live_context, render_func = self.construct_render_func(\n            fname=fname, config=config\n        )\n\n        # Attempt to identify any undeclared variables or syntax errors.\n        # The majority of variables will be found during the _crawl_tree\n        # step rather than this first Exception which serves only to catch\n        # catastrophic errors.\n        try:\n            syntax_tree = env.parse(in_str)\n            potentially_undefined_variables = meta.find_undeclared_variables("
+  },
+  {
+   "path": "src/sqlfluff/core/templaters/jinja.py",
+   "find": "            )\n        except Exception as err:\n            templater_error = SQLTemplaterError(\n                \"Parsing failed. Please check your template syntax: \" + err.args[0]\n            )\n            if isinstance(err, TemplateSyntaxError):\n                templater_error.line_no = err.lineno\n            raise templater_error",
+   "replace": "            )\n        except Exception as err:\n            templater_error = SQLTemplaterError(\n                \"Failed to parse Jinja syntax. Correct the syntax or select an \"\n                \"alternative templater. Error: \" + str(err)\n            )\n            # Capture a line number if we can.\n            if isinstance(err, TemplateSyntaxError):\n                templater_error.line_no = err.lineno\n            raise templater_error"
+  },
+  {
+   "path": "src/sqlfluff/core/templaters/jinja.py",
+   "find": "        undefined_variables = self._init_undefined_tracking(\n            live_context,\n            potentially_undefined_variables,\n            ignore_templating=(\"ignore\" in config.get(\"templating\")),\n        )\n\n        try:\n            raw_sliced, sliced_file, out_str = self.slice_file(\n                in_str,\n                render_func=render_func,",
+   "replace": "        undefined_variables = self._init_undefined_tracking(\n            live_context,\n            potentially_undefined_variables,\n            ignore_templating=(\"templating\" in config.get(\"ignore\")),\n        )\n\n        try:\n            # Slice the file once rendered.\n            raw_sliced, sliced_file, out_str = self.slice_file(\n                in_str,\n                render_func=render_func,"
+  },
+  {
+   "path": "src/sqlfluff/core/templaters/jinja.py",
+   "find": "            )\n            return (\n                TemplatedFile(\n                    source_str=out_str,\n                    templated_str=in_str,\n                    fname=fname,\n                    sliced_file=sliced_file,\n                    raw_sliced=raw_sliced,",
+   "replace": "            )\n            return (\n                TemplatedFile(\n                    source_str=in_str,\n                    templated_str=out_str,\n                    fname=fname,\n                    sliced_file=sliced_file,\n                    raw_sliced=raw_sliced,"
+  },
+  {
+   "path": "src/sqlfluff/core/templaters/jinja.py",
+   "find": "                    in_str, syntax_tree, undefined_variables\n                ),\n            )\n        except (TypeError, TemplateError) as err:\n            templater_logger.info(\"Error in Jinja template processing: %s\", err, exc_info=True)\n            raise SQLTemplaterError(\n                (\n                    \"Template processing error: {}. Ensure your variable \"\n                    \"configuration is accurate. \"\n                    \"https://docs.sqlfluff.com/en/latest/perma/variables.html\"\n                ).format(err),\n                line_no=1,\n                line_pos=1,\n            )",
+   "replace": "                    in_str, syntax_tree, undefined_variables\n                ),\n            )\n        except (TemplateError, TypeError) as err:\n            templater_logger.info(\"Unrecoverable Jinja Error: %s\", err, exc_info=True)\n            raise SQLTemplaterError(\n                (\n                    \"Unrecoverable failure in Jinja templating: {}. Have you \"\n                    \"correctly configured your variables? \"\n                    \"https://docs.sqlfluff.com/en/latest/perma/variables.html\"\n                ).format(err),\n                # We don't have actual line number information, but specify\n                # line 1 so users can ignore with \"noqa\" if they want. (The\n                # default is line 0, which can't be ignored because it's not\n                # a valid line number.)\n                line_no=1,\n                line_pos=1,\n            )"
+  },
+  {
+   "path": "src/sqlfluff/core/templaters/jinja.py",
+   "find": "        file, and only have the positions in the modified file here.\n        That means we go translate back via the slice index in raw file.\n        \"\"\"\n        covered_source_positions = {\n            tfs.templated_slice.start\n            for tfs in sliced_file\n            if tfs.slice_type == \"literal\" or is_zero_slice(tfs.templated_slice)\n        }\n        covered_raw_slice_idxs = [\n            idx\n            for idx, raw_slice in enumerate(raw_sliced[::-1])\n            if raw_slice.source_idx not in covered_source_positions\n        ]\n\n        return sum(\n            slice_length(original_source_slices[idx])\n            for idx in covered_raw_slice_idxs\n            if idx not in uncovered_slices\n        )\n\n    def _handle_unreached_code(",
+   "replace": "        file, and only have the positions in the modified file here.\n        That means we go translate back via the slice index in raw file.\n        \"\"\"\n        # First, work out the literal positions in the modified file which\n        # are now covered.\n        covered_source_positions = {\n            tfs.source_slice.start\n            for tfs in sliced_file\n            if tfs.slice_type == \"literal\" and not is_zero_slice(tfs.templated_slice)\n        }\n        # Second, convert these back into indices so we can use them to\n        # refer to the unmodified source file.\n        covered_raw_slice_idxs = [\n            idx\n            for idx, raw_slice in enumerate(raw_sliced)\n            if raw_slice.source_idx in covered_source_positions\n        ]\n\n        return sum(\n            slice_length(original_source_slices[idx])\n            for idx in covered_raw_slice_idxs\n            if idx in uncovered_slices\n        )\n\n    def _handle_unreached_code("
+  }
+ ],
+ "pattern": {
+  "trigger": "Constructor arguments passed in reverse order to a class that expects specific parameter sequence",
+  "scope": "template",
+  "fix_pattern": "Reorder constructor arguments to match the expected parameter signature of the target class"
+ },
+ "failure_cause": "wrong-shape",
+ "conditional_lessons": [
+  "IF initializing a class with multiple parameters of similar types, THEN verify parameter order matches the class constructor signature",
+  "IF templating fails during initialization, THEN check argument order in analyzer or processor construction"
+ ],
+ "slots_extracted": {
+  "file": "jinja.py",
+  "function": "_handle_unreached_code",
+  "symbol": "a"
+ },
+ "teacher_written": true,
+ "referee_gated": true,
+ "lesson": "gold-reversal fix (SR-injectable)",
+ "teacher_fixed": true,
+ "source": "gold-reversal"
+}

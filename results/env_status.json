@@ -1,0 +1,162 @@
+{
+ "Project-MONAI__MONAI.a09c1f08.lm_rewrite__sul251l3": {
+  "ok": false,
+  "msg": "pip -e failed: un successfully.\n\u00e2\u201d\u201a exit code: 1\n\u00e2\u2022\u00b0\u00e2\u201d\u20ac> See above for output.\n\nnote: This error originates from a subprocess, and is likely not a problem with pip.\n | test-extra: tice] To update, run: C:\\bugdata\\repos\\Project-MONAI__MONAI.a09c1f08.lm_rewrite__sul251l3\\.venv-rival\\Scripts\\python.exe -m pip install --upgrade pip\n"
+ },
+ "PyCQA__flake8.cf1542ce.pr_1849": {
+  "ok": true,
+  "msg": "ok"
+ },
+ "agronholm__exceptiongroup.0b4f4937.combine_module__lvq30r88": {
+  "ok": true,
+  "msg": "ok"
+ },
+ "conan-io__conan.86f29e13.pr_13044": {
+  "ok": true,
+  "msg": "ok"
+ },
+ "cookiecutter__cookiecutter.b4451231.lm_rewrite__5eis1dv6": {
+  "ok": true,
+  "msg": "ok"
+ },
+ "facelessuser__soupsieve.a8080d97.lm_rewrite__6l7btd8y": {
+  "ok": true,
+  "msg": "ok"
+ },
+ "fsspec__universal_pathlib-134": {
+  "ok": true,
+  "msg": "ok"
+ },
+ "getmoto__moto.694ce1f4.combine_module__qmlyvre7": {
+  "ok": true,
+  "msg": "ok"
+ },
+ "getmoto__moto.694ce1f4.func_pm_class_rm_funcs__jo4hdv28": {
+  "ok": true,
+  "msg": "ok"
+ },
+ "learningequality__studio-5156": {
+  "ok": false,
+  "msg": "pip -e failed: ERROR: file:///C:/bugdata/repos/learningequality__studio-5156 does not appear to be a Python project: neither 'setup.py' nor 'pyproject.toml' found.\n | test-extra: ERROR: file:///C:/bugdata/repos/learningequality__studio-5156 does not appear to be a Python project: neither 'setup.py' nor 'pyproject.toml' found.\n"
+ },
+ "mill1000__midea-msmart-181": {
+  "ok": true,
+  "msg": "ok"
+ },
+ "mozilla__bleach.73871d76.combine_file__zv61u1df": {
+  "ok": false,
+  "msg": "pip -e failed: __bleach.73871d76.combine_file__zv61u1df\\.venv-rival\\Scripts\\python.exe -m pip install --upgrade pip\nERROR: No matching distribution found for pytest\n | test-extra: ch.73871d76.combine_file__zv61u1df\\.venv-rival\\Scripts\\python.exe -m pip install --upgrade pip\nERROR: No matching distribution found for webencodings\n"
+ },
+ "oauthlib__oauthlib.1fd52536.combine_module__03hv882r": {
+  "ok": true,
+  "msg": "ok"
+ },
+ "oauthlib__oauthlib.1fd52536.lm_rewrite__90y8ho2d": {
+  "ok": true,
+  "msg": "ok"
+ },
+ "openmdao__openmdao-3318": {
+  "ok": false,
+  "msg": "pip -e failed: otocolError('Connection aborted.', ConnectionResetError(10054, 'An existing connection was forcibly closed by the remote host', None, 10054, None)))\n\n | test-extra: un successfully.\n\u00e2\u201d\u201a exit code: 1\n\u00e2\u2022\u00b0\u00e2\u201d\u20ac> See above for output.\n\nnote: This error originates from a subprocess, and is likely not a problem with pip.\n"
+ },
+ "pallets__werkzeug-2995": {
+  "ok": true,
+  "msg": "ok"
+ },
+ "pandas-dev__pandas-49212": {
+  "ok": false,
+  "msg": "pip -e failed: un successfully.\n\u00e2\u201d\u201a exit code: 1\n\u00e2\u2022\u00b0\u00e2\u201d\u20ac> See above for output.\n\nnote: This error originates from a subprocess, and is likely not a problem with pip.\n | test-extra: un successfully.\n\u00e2\u201d\u201a exit code: 1\n\u00e2\u2022\u00b0\u00e2\u201d\u20ac> See above for output.\n\nnote: This error originates from a subprocess, and is likely not a problem with pip.\n"
+ },
+ "pandas-dev__pandas-51987": {
+  "ok": false,
+  "msg": "pip -e failed: un successfully.\n\u00e2\u201d\u201a exit code: 1\n\u00e2\u2022\u00b0\u00e2\u201d\u20ac> See above for output.\n\nnote: This error originates from a subprocess, and is likely not a problem with pip.\n | test-extra: un successfully.\n\u00e2\u201d\u201a exit code: 1\n\u00e2\u2022\u00b0\u00e2\u201d\u20ac> See above for output.\n\nnote: This error originates from a subprocess, and is likely not a problem with pip.\n"
+ },
+ "pandas-dev__pandas-61876": {
+  "ok": false,
+  "msg": "pip -e failed: un successfully.\n\u00e2\u201d\u201a exit code: 1\n\u00e2\u2022\u00b0\u00e2\u201d\u20ac> See above for output.\n\nnote: This error originates from a subprocess, and is likely not a problem with pip.\n | test-extra: un successfully.\n\u00e2\u201d\u201a exit code: 1\n\u00e2\u2022\u00b0\u00e2\u201d\u20ac> See above for output.\n\nnote: This error originates from a subprocess, and is likely not a problem with pip.\n"
+ },
+ "pandas-dev__pandas.95280573.func_pm_class_rm_funcs__069qd7fn": {
+  "ok": false,
+  "msg": "pip -e failed: un successfully.\n\u00e2\u201d\u201a exit code: 1\n\u00e2\u2022\u00b0\u00e2\u201d\u20ac> See above for output.\n\nnote: This error originates from a subprocess, and is likely not a problem with pip.\n | test-extra: ating package metadata.\n\u00e2\u2022\u00b0\u00e2\u201d\u20ac> See above for output.\n\nnote: This is an issue with the package mentioned above, not pip.\nhint: See above for details.\n"
+ },
+ "pennylaneai__pennylane-2096": {
+  "ok": true,
+  "msg": "ok"
+ },
+ "pyca__cryptography-12693": {
+  "ok": false,
+  "msg": "pip -e failed: un successfully.\n\u00e2\u201d\u201a exit code: 1\n\u00e2\u2022\u00b0\u00e2\u201d\u20ac> See above for output.\n\nnote: This error originates from a subprocess, and is likely not a problem with pip.\n | test-extra: un successfully.\n\u00e2\u201d\u201a exit code: 1\n\u00e2\u2022\u00b0\u00e2\u201d\u20ac> See above for output.\n\nnote: This error originates from a subprocess, and is likely not a problem with pip.\n"
+ },
+ "pygments__pygments.27649ebb.func_pm_class_rm_funcs__opjjltx8": {
+  "ok": true,
+  "msg": "ok"
+ },
+ "pytest-dev__pytest-xdist-901": {
+  "ok": true,
+  "msg": "ok"
+ },
+ "python-cmd2__cmd2-781": {
+  "ok": false,
+  "msg": "pip -e failed: /pytest/\nERROR: Could not find a version that satisfies the requirement pytest (from versions: none)\nERROR: No matching distribution found for pytest\n | test-extra: otocolError('Connection aborted.', ConnectionResetError(10054, 'An existing connection was forcibly closed by the remote host', None, 10054, None)))\n\n"
+ },
+ "qiskit__qiskit-11432": {
+  "ok": false,
+  "msg": "pip -e failed: blem with pip.\n  ERROR: Failed building editable for qiskit\nERROR: Failed to build installable wheels for some pyproject.toml based projects (qiskit)\n | test-extra: un successfully.\n\u00e2\u201d\u201a exit code: 1\n\u00e2\u2022\u00b0\u00e2\u201d\u20ac> See above for output.\n\nnote: This error originates from a subprocess, and is likely not a problem with pip.\n"
+ },
+ "ross-rotordynamics__ross-822": {
+  "ok": false,
+  "msg": "pip -e failed: otocolError('Connection aborted.', ConnectionResetError(10054, 'An existing connection was forcibly closed by the remote host', None, 10054, None)))\n\n | test-extra: un successfully.\n\u00e2\u201d\u201a exit code: 1\n\u00e2\u2022\u00b0\u00e2\u201d\u20ac> See above for output.\n\nnote: This error originates from a subprocess, and is likely not a problem with pip.\n"
+ },
+ "s-knibbs__dataclasses-jsonschema-105": {
+  "ok": false,
+  "msg": "pip -e failed: un successfully.\n\u00e2\u201d\u201a exit code: 1\n\u00e2\u2022\u00b0\u00e2\u201d\u20ac> See above for output.\n\nnote: This error originates from a subprocess, and is likely not a problem with pip.\n | test-extra: tisfies the requirement python-dateutil (from dataclasses-jsonschema) (from versions: none)\nERROR: No matching distribution found for python-dateutil\n"
+ },
+ "seperman__deepdiff.ed252022.lm_rewrite__t8ij5nxa": {
+  "ok": false,
+  "msg": "pip -e failed: un successfully.\n\u00e2\u201d\u201a exit code: 1\n\u00e2\u2022\u00b0\u00e2\u201d\u20ac> See above for output.\n\nnote: This error originates from a subprocess, and is likely not a problem with pip.\n | test-extra: un successfully.\n\u00e2\u201d\u201a exit code: 1\n\u00e2\u2022\u00b0\u00e2\u201d\u20ac> See above for output.\n\nnote: This error originates from a subprocess, and is likely not a problem with pip.\n"
+ },
+ "slackapi__python-slack-sdk-1061": {
+  "ok": true,
+  "msg": "ok"
+ },
+ "sopel-irc__sopel-2297": {
+  "ok": false,
+  "msg": "pip -e failed: un successfully.\n\u00e2\u201d\u201a exit code: 1\n\u00e2\u2022\u00b0\u00e2\u201d\u20ac> See above for output.\n\nnote: This error originates from a subprocess, and is likely not a problem with pip.\n | test-extra: un successfully.\n\u00e2\u201d\u201a exit code: 1\n\u00e2\u2022\u00b0\u00e2\u201d\u20ac> See above for output.\n\nnote: This error originates from a subprocess, and is likely not a problem with pip.\n"
+ },
+ "spikeinterface__spikeinterface-3347": {
+  "ok": true,
+  "msg": "ok"
+ },
+ "sqlfluff__sqlfluff.50a1c4b6.combine_file__94rvhh1o": {
+  "ok": true,
+  "msg": "ok"
+ },
+ "sqlfluff__sqlfluff.50a1c4b6.combine_file__bffh63g0": {
+  "ok": false,
+  "msg": "pip -e failed: un successfully.\n\u00e2\u201d\u201a exit code: 1\n\u00e2\u2022\u00b0\u00e2\u201d\u20ac> See above for output.\n\nnote: This error originates from a subprocess, and is likely not a problem with pip.\n | test-extra: un successfully.\n\u00e2\u201d\u201a exit code: 1\n\u00e2\u2022\u00b0\u00e2\u201d\u20ac> See above for output.\n\nnote: This error originates from a subprocess, and is likely not a problem with pip.\n"
+ },
+ "sqlfluff__sqlfluff.50a1c4b6.combine_file__obgsrkyi": {
+  "ok": true,
+  "msg": "ok"
+ },
+ "sqlfluff__sqlfluff.50a1c4b6.combine_file__x2fvdkn0": {
+  "ok": true,
+  "msg": "ok"
+ },
+ "stfc__psyclone-2609": {
+  "ok": true,
+  "msg": "ok"
+ },
+ "tobikodata__sqlmesh-2604": {
+  "ok": true,
+  "msg": "ok"
+ },
+ "tox-dev__sphinx-autodoc-typehints-171": {
+  "ok": true,
+  "msg": "ok"
+ },
+ "wntrblm__nox-730": {
+  "ok": true,
+  "msg": "ok"
+ }
+}

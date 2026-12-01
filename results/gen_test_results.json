@@ -1,0 +1,105 @@
+{
+ "mozilla__bleach.73871d76.combine_file__zv61u1df": {
+  "type": "combine_file",
+  "attempts": [
+   {
+    "label": "baseline",
+    "status": "tests-failed",
+    "tail": "no-target"
+   },
+   {
+    "label": "type-xfer",
+    "status": "tests-failed",
+    "tail": "no-target"
+   },
+   {
+    "label": "control",
+    "status": "find-miss"
+   }
+  ],
+  "solved_labels": []
+ },
+ "oauthlib__oauthlib.1fd52536.combine_module__03hv882r": {
+  "type": "combine_module",
+  "attempts": [
+   {
+    "label": "baseline",
+    "status": "tests-failed",
+    "tail": "no-target"
+   },
+   {
+    "label": "control",
+    "status": "tests-failed",
+    "tail": "no-target"
+   }
+  ],
+  "solved_labels": []
+ },
+ "oauthlib__oauthlib.1fd52536.lm_rewrite__90y8ho2d": {
+  "type": "lm_rewrite",
+  "attempts": [
+   {
+    "label": "baseline",
+    "status": "find-miss"
+   },
+   {
+    "label": "type-xfer",
+    "status": "tests-failed",
+    "tail": "no-target"
+   },
+   {
+    "label": "control",
+    "status": "find-miss"
+   }
+  ],
+  "solved_labels": []
+ },
+ "pygments__pygments.27649ebb.func_pm_class_rm_funcs__opjjltx8": {
+  "type": "func_pm_class_rm_funcs__opjjltx8",
+  "attempts": [
+   {
+    "label": "baseline",
+    "status": "tests-failed",
+    "tail": "no-target"
+   },
+   {
+    "label": "control",
+    "status": "tests-failed",
+    "tail": "no-target"
+   }
+  ],
+  "solved_labels": []
+ },
+ "PyCQA__flake8.cf1542ce.pr_1849": {
+  "type": "other",
+  "attempts": [
+   {
+    "label": "baseline",
+    "status": "tests-failed",
+    "tail": "no-target"
+   },
+   {
+    "label": "control",
+    "status": "tests-failed",
+    "tail": "no-target"
+   }
+  ],
+  "solved_labels": []
+ },
+ "conan-io__conan.86f29e13.pr_13044": {
+  "type": "other",
+  "attempts": [
+   {
+    "label": "baseline",
+    "status": "tests-failed",
+    "tail": "no-target"
+   },
+   {
+    "label": "control",
+    "status": "tests-failed",
+    "tail": "no-target"
+   }
+  ],
+  "solved_labels": []
+ }
+}

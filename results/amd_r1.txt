@@ -1,0 +1,8 @@
+### FIND
+        if not self.request_validator.validate_code_challenge_method(
+                request.client_id, request.code_challenge_method splash):
+            raise errors.UnsupportedCodeChallengeMethodError(request=request)
+### REPLACE
+        if not self.request_validator.validate_code_challenge_method(
+                request.client_id, request.code_challenge_method):
+            raise errors.UnsupportedCodeChallengeMethodError(request=request)

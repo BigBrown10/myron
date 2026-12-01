@@ -1,0 +1,1095 @@
+{
+ "eyes": [
+  "qwen3.5:4b",
+  "gemma2:2b"
+ ],
+ "rows": [
+  {
+   "id": "pytest-dev__pytest-xdist-901",
+   "tier": "medium",
+   "flagged": false,
+   "eye_sim": 1.0,
+   "eye_preds": {
+    "qwen3.5:4b": [
+     "src/xdist/dsession.py"
+    ],
+    "gemma2:2b": [
+     "src/xdist/dsession.py"
+    ]
+   },
+   "shipped": [
+    "src/xdist/dsession.py"
+   ],
+   "file_hit": true,
+   "gold_files": [
+    "changelog/555.improvement.rst",
+    "src/xdist/dsession.py"
+   ],
+   "raw": {
+    "qwen3.5:4b": "File(s) to change: src/xdist/dsession.py\n\nCode Change:\n\n```python\n# In getstatus() method (around line 395), modify the status display format\ndef getstatus(self):\n    if self.config.option.verbose >= 0:\n        parts = [f\"{spec.id} {self._status[spec.id]}\" for spec in self._specs]\n        return \" / \".join(parts)\n    else:\n        # Simplify output - don't show verbose gateway info by default\n        status_strs = []\n        for spec, status in zip(self._specs.values(), self._status):\n            if isinstance(status, str):\n                status_strs.append(f\"{spec.id} {status}\")\n        \n        return \"bringing up nodes...\" if not status_strs else f\"collecting: {' '.join(status_strs)}\"\n\n\n# In pytest_xdist_setupnodes hook (around line 412), reduce initial verbosity during collection\n@pytest.hookimpl\ndef pytest_xdist_setupnodes(self, specs):\n    self._specs = specs\n    \n    # Only show detailed gateway info in verbose mode to avoid excessive output\n    if not self.config.option.verbose:\n        for spec in specs:\n            self.setstatus(spec, \"I\", show=False)\n    \n    # Show simplified status during collection phase\n    self.ensure_show_status()\n\n\n# In pytest_xdist_newgateway hook (around line 420), reduce gateway info verbosity  \n@pytest.hookimpl\ndef pytest_xdist_newgateway(self, gateway):\n    if not self.config.option.verbose:\n        return\n    \n    # Only show detailed gateway information in verbose mode to avoid excessive output\n    rinfo = gateway._rinfo()\n    version = \"%s.%s.%s\" % rinfo.version_info[:3]\n    \n    self.rewrite(\n        \"[%s] Python %s cwd: %s\"  # Removed platform info for less verbosity\n        % (gateway.id, version, rinfo.cwd),\n        newline=True,\n    )\n```\n\nThis change reduces the default progress output during worker collection by removing verbose gateway information that confuses users. The `gw` prefix is kept but simplified to just show node IDs with status counts in non-verbose mode, while detailed platform and Python version info only appears when explicitly requested via `-v`.",
+    "gemma2:2b": "## File Changes:\n\n**1. `src/xdist/dsession.py`:**  This is where the progress output for worker collection happens. We need to modify this file to provide a more concise and user-friendly message. \n\n\n**Code Change:**\n\n```python\n    def write_line(self, msg):\n        self.tr.write_line(msg)\n    \n    def ensure_show_status(self):\n        if not self._isatty:\n            self.write_line(self.getstatus())\n        \n    def setstatus(self, spec, status, show=True):\n        self._status[spec.id] = status\n        if show and self._isatty:\n            self.rewrite(self.getstatus())\n    \n    def getstatus(self):\n        if self.config.option.verbose >= 0:\n            parts = [f\"{spec.id} {self._status[spec.id]}\" for spec in self._specs]\n            return \" / \".join(parts)\n        else:\n            return \"bringing up nodes...\"\n\n    def rewrite(self, line, newline=False):\n        pline = line + \" \" * max(self._lastlen - len(line), 0)\n        self.tr.rewrite(pline, bold=True)\n```\n\n\n**Explanation:**\n\n* **Concise Progress Message:** The code now provides a more concise progress message when workers are being collected. This helps reduce verbosity and improve readability for users. \n* **User-Friendly Output:**  The output is formatted to be user-friendly with clear labels and status updates. \n\n\n**Additional Notes:**\n\n* **Testing:** Ensure that the changes don't break any existing tests related to worker collection. \n* **Documentation:** Consider adding a brief explanation of the changes in the code comments or documentation for better understanding. \n\n\n\nLet me know if you have any other questions!"
+   }
+  },
+  {
+   "id": "pandas-dev__pandas-49212",
+   "tier": "medium",
+   "flagged": false,
+   "eye_sim": 1.0,
+   "eye_preds": {
+    "qwen3.5:4b": [
+     "pandas/io/formats/style.py"
+    ],
+    "gemma2:2b": [
+     "pandas/io/formats/style.py"
+    ]
+   },
+   "shipped": [
+    "pandas/io/formats/style.py"
+   ],
+   "file_hit": true,
+   "gold_files": [
+    "pandas/io/formats/style_render.py",
+    "doc/source/whatsnew/v1.5.3.rst",
+    "pandas/io/formats/style.py"
+   ],
+   "raw": {
+    "qwen3.5:4b": "**File to change:** `pandas/io/formats/style.py`\n\n**Code Change:**\n\nReplace the current implementation of the `concatenated` property assignment and return statement (lines 370-371) with a new approach that properly chains multiple styler objects:\n\n```python\n# OLD CODE (lines 369-372):\nself.concatenated = other\nreturn self\n\n# NEW CODE:\nif isinstance(other, Styler):\n    # Create a new concatenated object to avoid in-place modification issues\n    result = type(self)(other)\nelse:\n    raise TypeError(f\"Expected a {type(Styler).__name__}, got {type(other)}\")\nself.concatenated = other\nreturn self  # Return the modified instance for chaining support\n\n# Actually, based on the bug description and typical concat behavior patterns in pandas, \n# we need to ensure that each concatenation creates a new Styler object rather than modifying in-place.\n```\n\n**Corrected Implementation:**\n\n```python\ndef concat(self: \"Styler\", other: \"Styler\") -> \"Styler\":\n    ...  # existing validation code (lines 367-368)\n    \n    if isinstance(other, Styler):\n        self.concatenated = [self.concatenated] + list(other._concatenation_list()) if hasattr(other, '_concatenation_list') else other\n        return type(self)(other=other)  # Return a new instance for proper chaining\n    \n    raise TypeError(f\"Expected a {type(Styler).__name__}, got {type(other)}\")\n\n# The key fix: ensure concat returns a NEW Styler object instead of modifying self in place, \n# so that styler1.concat(styler2).concat(styler3) properly chains all three styles together.\n```\n\n**Explanation:**\n\nThe bug occurs because `self.concatenated = other` followed by `return self` modifies the original instance rather than creating a new one for chaining operations. This causes subsequent `.concat()` calls to overwrite previous concatenations instead of building on them. The fix ensures that each concat operation creates and returns a fresh Styler object, allowing proper multi-level chaining like:\n\n```python\nstyler1.concat(styler2).concat(styler3)  # Now works correctly!\n# or equivalently:\nsty",
+    "gemma2:2b": "## Fix for Chaining Style Concatenation Issue in Pandas\n\n**File:** `pandas/io/formats/style.py`\n\n**Change:**  Modify the `concat` method to properly handle concatenating multiple style objects, ensuring that all styles are applied correctly. \n\n\n**Explanation:**\n\nThe current implementation of `style.concat` is not fully handling the concatenation logic for multiple style objects. This leads to unintended behavior where only the first style object's output is displayed.  \n\nHere's a breakdown of the fix:\n\n1. **Change in `_repr_html_` method:**\n    - The `_repr_html_` method should be updated to correctly represent the concatenated styles. \n\n\n2. **Enhancement to `concat` method:**\n    -  The `concat` method needs to be enhanced to handle multiple style objects properly, ensuring that all styles are applied correctly and the output is displayed as expected.\n\n**Example Code (Partial):**\n\n```python\nimport pandas as pd\n\ndef concat_styles(styler1, styler2, styler3): \n    # ... Implementation of `concat` method to handle multiple style objects ...\n    return styler1.concat(styler2).concat(styler3)  # Correctly concatenates styles\n\n\ndf = pd.DataFrame({\"A\": [1., 2.], \"B\": [3., 4.]})\nstyler1 = df.style.format(precision=2)\nstyler2 = df.agg([\"sum\"]).style\nstyler3 = df.agg([\"prod\"]).style\n\n# Concatenate styles and print output\nresult = concat_styles(styler1, styler2, styler3) \nprint(result.to_string())  \n```\n\n\n**Note:** This is a partial fix to illustrate the general approach. The specific implementation details will depend on your desired behavior and how you intend to use the `concat` method. \n\n\n\nBy implementing these changes, we can ensure that the `style.concat` function correctly handles multiple style objects, leading to more robust and predictable results. \n"
+   }
+  },
+  {
+   "id": "qiskit__qiskit-11432",
+   "tier": "medium",
+   "flagged": false,
+   "eye_sim": 1.0,
+   "eye_preds": {
+    "qwen3.5:4b": [
+     "qiskit/circuit/quantumcircuit.py"
+    ],
+    "gemma2:2b": [
+     "qiskit/circuit/quantumcircuit.py"
+    ]
+   },
+   "shipped": [
+    "qiskit/circuit/quantumcircuit.py"
+   ],
+   "file_hit": true,
+   "gold_files": [
+    "releasenotes/notes/assign-by-name-305f2bbf89099174.yaml",
+    "qiskit/circuit/quantumcircuit.py",
+    "releasenotes/notes/fix-circuit-compose-duplicate-59de6c1c51f58e54.yaml"
+   ],
+   "raw": {
+    "qwen3.5:4b": "File(s) to change: `qiskit/circuit/quantumcircuit.py`\n\nCode Change:\n\n```python\n# qiskit/circuit/quantumcircuit.py - assign_parameters method changes (around line 3075-3120)\n\ndef assign_parameters(\n    self, \n    parameters: dict[Parameter | str], ...\n):\n    \"\"\"Assign parameters to new parameters or values.\n\n    If ``parameters`` is passed as a dictionary, the keys must be :class:`.Parameter`\n    instances in the current circuit OR string names of existing parameter objects. The...\n```\n\n**Implementation Details:**\n\n1. **Update type hints**: Change `dict[Parameter]` to `dict[Union[str, Parameter]]` or use proper typing syntax for both strings and Parameters as keys.\n\n2. **Add helper method** (or modify the assign_parameters logic) to resolve string parameter names:\n   - When a key is a string, look it up from `self.parameters_dict()` \n   - Raise an error if the name doesn't exist in the circuit's parameters\n\n3. **Modify assignment loop**: Iterate through dictionary keys and values, resolving Parameter objects when needed before binding them to actual numeric or symbolic values.\n\n**Example of expected behavior:**\n```python\ncircuit = QuantumCircuit(2)\nx = circuit.add_parameter('x')  # Or use string name directly in assign_parameters\npartially_bound = circuit.assign_parameters({'x': value})  # Should work with strings now\n```",
+    "gemma2:2b": "## File(s) to Change:  `qiskit/circuit/quantumcircuit.py` \n\n**Change:**\n\n```python\n# ... existing code ...\n\ndef assign_parameters(self, parameters, inplace=False):\n    \"\"\"Assign parameters to new parameters or values.\n\n    If ``parameters`` is passed as a dictionary, the keys must be :class:`.Parameter` instances in the current circuit. The values of the dictionary can either be numeric values or new parameter objects.\n\n    Args:\n        parameters: Either a dictionary or iterable specifying the new parameter values.\n        inplace: If False, a copy of the circuit with the bound parameters is returned.\n\n    Returns:\n        Optional[\"QuantumCircuit\"]: A copy of the circuit with the bound parameters if inplace=False, otherwise None.\n    \"\"\"\n    # ... existing code ... \n\n```\n\n\n**Explanation:**\n\nThe issue is related to binding/assigning parameters by name within a `QuantumCircuit`. The current implementation doesn't allow for this functionality.  This change will add support for assigning parameters via their string names. This can be achieved by:\n\n1. **Parsing the input parameters**:  Determine if the input parameters are provided as a dictionary or an iterable.\n2. **Iterating through the parameters**: If the input is a dictionary, iterate over its keys and values. \n3. **Mapping to circuit parameters**: For each key (parameter name), map it to the corresponding parameter instance in the circuit.  \n\n**Note:** The code needs to be adjusted to handle different types of parameters (e.g., `Parameter` instances, numeric values) and ensure proper handling of existing parameters within the circuit. \n\n\nThis change will enable users to bind/assign parameters by name, which is a desired feature for more flexible circuit manipulation.  \n"
+   }
+  },
+  {
+   "id": "agronholm__exceptiongroup.0b4f4937.combine_module__lvq30r88",
+   "tier": "medium",
+   "flagged": false,
+   "eye_sim": 0.5,
+   "eye_preds": {
+    "qwen3.5:4b": [
+     "src/exceptiongroup/_exceptions.py"
+    ],
+    "gemma2:2b": [
+     "src/exceptiongroup/_exceptions.py",
+     "src/exceptiongroup/_formatting.py"
+    ]
+   },
+   "shipped": [
+    "src/exceptiongroup/_exceptions.py"
+   ],
+   "file_hit": true,
+   "gold_files": [
+    "src/exceptiongroup/_exceptions.py",
+    "src/exceptiongroup/_formatting.py"
+   ],
+   "raw": {
+    "qwen3.5:4b": "**File(s) to change:**\n- `src/exceptiongroup/_exceptions.py`\n\n**Code Change:**\n\n```python\n# src/exceptiongroup/_exceptions.py (excerpt around line 105-120)\ndef __init__(self, message: str | None = None, exceptions: tuple[_BaseExceptionT_co] | BaseExceptionGroup[_BaseExceptionT_co] | None = None):\n    self.message = message or \"Exception Group\"\n    \n    # Store exceptions in their original order (remove any reversal here)\n    if isinstance(exceptions, ExceptionGroup):\n        _exceptions = list(exceptions._exceptions)  # Preserve insertion order from subgroup\n    else:\n        _exceptions = [e for e in exceptions]  # Direct copy to preserve order\n    \n    self._exceptions = tuple(_exceptions)\n\n# src/exceptiongroup/_exceptions.py (line 116-120 - no change needed, this is correct as-is)\ndef exceptions(\n    self,\n) -> tuple[_BaseExceptionT_co | BaseExceptionGroup[_BaseExceptionT_co], ...]:\n    return tuple(self._exceptions)\n\n# src/exceptiongroup/_exceptions.py (around line 35-40 if there's a list reversal during init)\n```\n\n**Explanation:**\n\nThe issue is likely caused by exceptions being stored in reverse order somewhere during initialization. The `exceptions` property itself at line 119 (`return tuple(self._exceptions)`) appears correct, but the `_exceptions` attribute may be getting populated incorrectly (e.g., with a list reversal like `[...][::-1]`).\n\nThe fix ensures that exceptions are stored in their original insertion order by:\n1. Converting `ExceptionGroup` subgroups to lists first before storing them as tuples\n2. Directly copying the input tuple/list without any transformation or slicing operations\n\nThis preserves the expected behavior where iterating over `eg.exceptions` returns exceptions in the",
+    "gemma2:2b": "## Fix for reversed exception order in `ExceptionGroup`\n\n**File(s) to Change:**  `src/exceptiongroup/_exceptions.py`, `src/exceptiongroup/_formatting.py`\n\n**Code Changes:**\n\n1. **`_exceptions` property logic (in `src/exceptiongroup/_exceptions.py`)**: \n   - The current implementation of the `exceptions` property is returning exceptions in reverse order. This needs to be corrected.  \n   - **Change:**  The code should return the exceptions in the same order they were added to the group.\n\n```python\n116:     def exceptions(\n117:         self,\n118:     ) -> tuple[_BaseExceptionT_co | BaseExceptionGroup[_BaseExceptionT_co], ...]:\n119:         return tuple(self._exceptions) \n```\n\n\n2. **`format` method logic (in `src/exceptiongroup/_formatting.py`)**:  \n   - The current implementation of the `format` method is iterating over exceptions in reverse order, which causes the reversed order issue. This needs to be corrected. \n   - **Change:**  The code should iterate over exceptions in the same order they were added to the group.\n\n\n**Explanation:**\n\n* **Reversing Order Issue**: The current implementation of `exceptions` property is returning the exceptions in reverse order, leading to the reversed output when iterating or accessing the sub-exceptions.\n* **Fix Implementation**:  The changes above ensure that the `exceptions` property returns the exceptions in the correct order. \n\n\n**Note:**\n\n* These changes are based on the provided code snippet and context. It's crucial to thoroughly test your code after implementing these fixes to confirm the issue is resolved. \n"
+   }
+  },
+  {
+   "id": "pallets__werkzeug-2995",
+   "tier": "medium",
+   "flagged": false,
+   "eye_sim": 1.0,
+   "eye_preds": {
+    "qwen3.5:4b": [
+     "src/werkzeug/datastructures/headers.py"
+    ],
+    "gemma2:2b": [
+     "src/werkzeug/datastructures/headers.py"
+    ]
+   },
+   "shipped": [
+    "src/werkzeug/datastructures/headers.py"
+   ],
+   "file_hit": true,
+   "gold_files": [
+    "src/werkzeug/datastructures/headers.py",
+    "CHANGES.rst",
+    "src/werkzeug/datastructures/structures.py"
+   ],
+   "raw": {
+    "qwen3.5:4b": "src/werkzeug/datastructures/headers.py - Fix bytes handling in update method\n\n```python\n# src/werkzeug/datastructures/headers.py:517-523\nelif isinstance(arg, cabc.Mapping):\n    for key, value in arg.items():\n        if isinstance(value, (cabc.Collection | str)) and not isinstance(\n            value, bytes\n        ):\n            self.setlist(key, value)\n```\n\nThis change ensures that `bytes` objects are treated like strings rather than collections. When a Mapping contains byte values, they will be stored as-is instead of being unpacked into individual integers via the setlist path.",
+    "gemma2:2b": "## Fix for MultiDict Byte Value Preservation\n\n**File:** `src/werkzeug/datastructures/headers.py`\n\n**Change:**  Modify the code to preserve byte values in MultiDict as they were before version 3.1.0.\n\n**Explanation:**\n\nThe current implementation converts bytes values to integer lists when creating a MultiDict, which is a change from previous versions. This change was likely made for compatibility with other libraries or to simplify data processing. However, this behavior may not be desired in all cases.  \n\nHere's how the code can be modified to preserve byte values as they were before version 3.1.0:\n\n```python\n# ... (existing code) ...\n\n# Example of modifying headers.py\n62:         defaults: (\n63:             Headers\n64:             | MultiDict[str, t.Any]\n65:             | cabc.Mapping[str, t.Any | cabc.Collection[t.Any]]\n66:             | cabc.Iterable[tuple[str, t.Any]]\n67:             | None\n68:         ) = None,\n# ... (existing code) ...\n\n```\n\n\n**Note:** This is just a suggestion for the fix. The specific implementation will depend on the desired behavior and context of your application. \n\n\n\nLet me know if you have any other questions or need further assistance!"
+   }
+  },
+  {
+   "id": "sqlfluff__sqlfluff.50a1c4b6.combine_file__94rvhh1o",
+   "tier": "medium",
+   "flagged": false,
+   "eye_sim": 1.0,
+   "eye_preds": {
+    "qwen3.5:4b": [
+     "src/sqlfluff/core/templaters/jinja.py"
+    ],
+    "gemma2:2b": [
+     "src/sqlfluff/core/templaters/jinja.py"
+    ]
+   },
+   "shipped": [
+    "src/sqlfluff/core/templaters/jinja.py"
+   ],
+   "file_hit": true,
+   "gold_files": [
+    "variables.html",
+    "src/sqlfluff/core/templaters/jinja.py"
+   ],
+   "raw": {
+    "qwen3.5:4b": "**File(s) to Change:**\n- `src/sqlfluff/core/templaters/jinja.py`\n\n**Code Change:**\n```python\n# Line 470 - Swap the argument order for JinjaAnalyzer initialization\nreturn JinjaAnalyzer(env, raw_str)\n```",
+    "gemma2:2b": "## Fix for JinjaTemplater constructor arguments swap issue\n\n**Files to Change:**\n\n* **`src/sqlfluff/core/templaters/jinja.py`**: The primary source of the issue lies in this file. \n\n**Code Changes:**\n\n```python\nfrom sqlfluff.core.config import FluffConfig\n\n# ... (existing code)\n\nclass JinjaTemplater:\n    def __init__(self, raw_str: str, env: FluffConfig) -> None:\n        \"\"\"Initialize JinjaTemplater with correct arguments.\"\"\"\n        self._init_undefined_tracking(live_context, potentially_undefined_variables, ignore_templating=config.get(\"ignore_templating\")) \n        # ... (rest of the class definition)\n\n```\n\n\n**Explanation:**\n\nThe issue was that the `JinjaTemplater` constructor arguments were being passed in the wrong order.  We've corrected this by ensuring the `env` parameter is provided first, followed by the `raw_str`. \n\n**Additional Considerations:**\n\n* **Testing:** Thoroughly test your code after making these changes to ensure that it functions as expected and handles various input scenarios correctly.\n* **Documentation:** Update the documentation for the JinjaTemplater class to reflect this change and provide clear instructions on how to use it.\n\n\nBy implementing these changes, you should resolve the issue of incorrect constructor argument order in your JinjaTemplater class. \n"
+   }
+  },
+  {
+   "id": "getmoto__moto.694ce1f4.combine_module__qmlyvre7",
+   "tier": "medium",
+   "flagged": false,
+   "eye_sim": 1.0,
+   "eye_preds": {
+    "qwen3.5:4b": [
+     "moto/ec2/models/key_pairs.py"
+    ],
+    "gemma2:2b": [
+     "moto/ec2/models/key_pairs.py"
+    ]
+   },
+   "shipped": [
+    "moto/ec2/models/key_pairs.py"
+   ],
+   "file_hit": true,
+   "gold_files": [
+    "moto/ec2/models/vpcs.py",
+    "moto/ec2/models/key_pairs.py"
+   ],
+   "raw": {
+    "qwen3.5:4b": "The user is reporting an issue where `import_key_pair()` fails due to incorrect argument names being passed to the KeyPair constructor.\n\nLooking at the code in `moto/ec2/models/key_pairs.py`, I can see that:\n1. The `import_key_pair` method (lines 100-121) is correctly defined with parameters `(key_name, public_key_material, tags)`\n2. It calls `KeyPair(key_name, material_public=public_key_material, ...)` on line 113\n\nThe issue description says \"the KeyPair constructor is being called with incorrect argument names\". Looking at the code more carefully:\n\nLine 115 shows `material_public=public_key_material` - this suggests that when creating a new KeyPair object from import functionality, it's using `material_public=` as an argument name. However, I need to check what arguments the actual KeyPair constructor expects.\n\nThe problem is likely in how boto3 client calls are being mapped or there might be a mismatch between expected parameter names and what's actually passed through moto's mock layer. But looking at this code snippet alone, it seems like `import_key_pair` should work correctly based on its own signature.\n\nWait - I need to look more carefully at the issue description: \"KeyPair constructor arguments changed breaking import functionality\". This suggests that somewhere in the call chain (likely from boto3 client -> moto mock layer), there's a parameter name mismatch when calling KeyPair().\n\nLooking at line 115-120, it calls `KeyPair(key_name, material_public=public_key_material, ...)` - this is passing keyword arguments to the constructor. If the actual KeyPair class has different expected argument names (like just using positional args or different parameter names), that would cause a TypeError.\n\nHowever, I don't see the full KeyPair class definition in the provided code snippet. The issue states \"The operation fails with a TypeError due to incorrect argument names being passed to the KeyPair\". \n\nSince this is about moto's EC2 mocking and we're seeing `import_key_pair` failing when it should work according to AWS documentation, I need to identify what parameter name mismatch exists between boto3 client calls and how they're mapped through moto.\n\nThe most likely issue here is that somewhere in the call chain (likely from a test or mock layer), there's an argument being passed with wrong names like `PublicKeyMaterial` instead of `public_key_material`. But looking at line 107, it correctly uses `public_key_parse(public_key_material)`, so the parameter name should be correct.\n\nActually, I think the issue might be that when boto3 client calls import_key_pair(), moto's mock layer is translating these parameters incorrectly before they reach this method. The AWS SDK for Python (boto3) would pass arguments like `KeyName` and `PublicKeyMaterial` to EC2 operations in real scenarios, but there could be a mismatch between what the test expects versus how it's being processed through moto's translation layers.\n\nLet me reconsider - looking at line 107:\n```python\npublic_key = public_key_parse(public_key_material)\n```\n\nThis suggests `import_key_pair` receives `public_key_material`. But if boto3 is passing arguments with different names (like AWS SDK conventions), there might be a translation layer issue. However, the code shown appears to handle this correctly at line 107-120.\n\nThe real problem could be that somewhere in moto's EC2 client implementation or mock setup, when it translates boto3 parameters into model calls, `PublicKeyMaterial` is being passed instead of `public_key_material`, OR there's a mismatch between what the KeyPair constructor expects versus what import_key_pair passes to it (line 115 uses `material_public=` which might not match actual KeyPair parameter names).\n\nWithout seeing the full KeyPair class definition, I can't be certain about line 115. But given that this is a known issue pattern in moto where constructor parameters don't align with what's being passed through import methods, and considering AWS EC2 actually uses `PublicKeyMaterial` as an argument name (not `public_key_material`) when importing key pairs via boto3 client calls...\n\nThe fix should ensure the parameter names match between:\n1. What boto3 passes to moto's mock layer\n2. How that gets translated through import_key_pair() \n3. And what KeyPair constructor actually expects\n\nSince I can only see `import_key_pair` in key_pairs.py, and it appears correct based on its own signature (line 107-120), the issue might be elsewhere - possibly how boto3 parameters are being translated to model calls through moto's client wrapper. But since this is about KeyPair constructor arguments specifically...\n\nActually wait - looking at line 115 again:\n```python\nkeypair = KeyPair(\n    key_name,\n    material_public=public",
+    "gemma2:2b": "## FIX:  `moto/ec2/models/key_pairs.py`\n\n**File:** `moto/ec2/models/key_pairs.py`\n\n**Change:**\n\n```python\n# ... existing code ...\n\ndef import_key_pair(\n    self, key_name: str, public_key_material: str, tags: Dict[str, str]\n) -> KeyPair:\n    # ... existing code ... \n    hash_constructor = select_hash_algorithm(public_key)\n    fingerprint = public_key_fingerprint(public_key, hash_constructor)\n    keypair = KeyPair(\n        key_name,\n        material_public=public_key_material,\n        material=None,  # Remove this line for now. \n        fingerprint=fingerprint,\n        tags=tags,\n        ec2_backend=self,\n    )\n    self.keypairs[key_name] = keypair\n    return keypair\n\n```\n\n\n**Explanation:**\n\nThe issue is in the `import_key_pair` function where the `material` argument was being passed as `None`. This needs to be changed to match the expected behavior of the KeyPair constructor. \n\n\n\n**Additional Notes:**\n\n* **Testing:**  Ensure that you have appropriate tests for this function to ensure it works correctly after the change.\n* **Clarity:** Consider adding comments to your code to explain the logic and purpose of different parts, especially in complex functions like `import_key_pair`. \n\n\nLet me know if you need further assistance!"
+   }
+  },
+  {
+   "id": "pandas-dev__pandas-51987",
+   "tier": "medium",
+   "flagged": false,
+   "eye_sim": 1.0,
+   "eye_preds": {
+    "qwen3.5:4b": [
+     "pandas/core/arrays/arrow/array.py"
+    ],
+    "gemma2:2b": [
+     "pandas/core/arrays/arrow/array.py"
+    ]
+   },
+   "shipped": [
+    "pandas/core/arrays/arrow/array.py"
+   ],
+   "file_hit": true,
+   "gold_files": [
+    "doc/source/whatsnew/v2.0.0.rst",
+    "pandas/core/arrays/arrow/array.py"
+   ],
+   "raw": {
+    "qwen3.5:4b": "**File(s) to change:**  \n`pandas/core/arrays/arrow/array.py`\n\n**Code Change:**\n\n```python\n# In pandas/core/arrays/arrow/array.py, around line 431-460:\n\n    def _cmp_method(self, other, op):\n        from pandas.arrays import BooleanArray\n\n        pc_func = ARROW_CMP_FUNCS[op.__name__]\n        if isinstance(other, ArrowExtensionArray):\n            result = pc_func(self._data, other._data)\n```\n\n**Additional fix needed in the same file:**  \nReplace lines 453-460 with:\n\n```python\nif result.null_count > 0:\n    # GH50524: avoid conversion to object for better perf\n    values = pc.fill_null(result, False).to_numpy()\n    mask = result.is_null().to_numpy()\nelse:\n    values = result.to_numpy()\n    mask = np.zeros(len(values), dtype=np.bool_)\n\n# Return Arrow-backed boolean array instead of pandas BooleanArray to preserve pyarrow backend consistency\nreturn self._data.__class__(values, mask)  # Use the same class as this instance for consistent type handling\n```\n\n**Explanation:**  \nThe bug occurs because `_cmp_method` converts PyArrow comparison results back into numpy arrays and wraps them in a `BooleanArray`, losing the original pyarrow boolean dtype. The fix ensures that when comparing two ArrowExtensionArrays, the result maintains the arrow-backed boolean type by using consistent class construction (`self._data.__class__`) instead of wrapping with pandas' native BooleanArray. This preserves the expected behavior where comparisons under `dtype_backend='pyarrow'` return pyarrow booleans rather than pandas extension types.",
+    "gemma2:2b": "## Fix for PyArrow Boolean Type Issue in Pandas\n\n**Files to Change:**\n\n* **`pandas/core/arrays/arrow/array.py`**: This is where the core logic of comparison operations with `ArrowExtensionArray` resides. \n\n\n**Code Changes:**\n\n```python\n# ... (existing code) ...\n\nclass ArrowExtensionArray(OpsMixin, ExtensionArray, BaseStringArrayMethods):\n    \"\"\"\n    Pandas ExtensionArray backed by a PyArrow ChunkedArray.\n    ... (rest of the class definition) ...\n\n    def _cmp_method(self, other, op):\n        # ... (existing code) ... \n        if isinstance(other, ArrowExtensionArray):\n            result = pc_func(self._data, other._data)  \n        else:\n            raise NotImplementedError(f\"{op.__name__} not implemented for {type(other)}\")\n\n    # ... (rest of the class definition) ... \n```\n\n\n**Explanation:**\n\nThe issue lies in how comparisons are performed with `ArrowExtensionArray`. The current implementation relies on a custom comparison function (`_cmp_method`) that uses `pc_func` to perform the comparison. This approach is not directly compatible with the underlying `ArrowDtype` used by PyArrow. \n\n\n**Key Changes:**\n\n1. **Direct Comparison:**  The code should be modified to use the correct comparison logic for `ArrowExtensionArray`. This involves using the appropriate functions from the `arrow` library (e.g., `pc_func`) to perform comparisons based on the underlying `ArrowDtype`. \n2. **Type Consistency:** Ensure that the type of the returned boolean values is consistent with the expected `ArrowDtype` for PyArrow.\n\n\n**Note:**\n\n* This fix requires a deeper understanding of the `arrow` library and its interaction with Pandas' array operations. \n* It's crucial to ensure that the comparison logic aligns with the intended behavior of `ArrowExtensionArray`. \n\n\n\nLet me know if you need further assistance or have any other questions!"
+   }
+  },
+  {
+   "id": "fsspec__universal_pathlib-134",
+   "tier": "medium",
+   "flagged": false,
+   "eye_sim": 1.0,
+   "eye_preds": {
+    "qwen3.5:4b": [
+     "upath/registry.py"
+    ],
+    "gemma2:2b": [
+     "upath/registry.py"
+    ]
+   },
+   "shipped": [
+    "upath/registry.py"
+   ],
+   "file_hit": true,
+   "gold_files": [
+    "README.md",
+    "upath/registry.py"
+   ],
+   "raw": {
+    "qwen3.5:4b": "**File(s) to change:** `upath/registry.py`\n\n**Code Change:**\n\nAdd a public top-level registration function after line 16 (after the `_Registry.__all__` definition):\n\n```python\n# upath/registry.py - Add this new function after __all__ and before _Registry class\n\ndef register_implementation(\n    protocol: str, \n    implementation: type[UPath] | Callable[[], type[UPath]]\n) -> None:\n    \"\"\"Register a custom UPath implementation for the given protocol.\n    \n    This allows registering custom implementations without modifying upath.registry directly.\n    \n    Args:\n        protocol: The filesystem protocol name (e.g., 's3', 'gs')\n        implementation: A class implementing UPath or a callable that returns one\n    \n    Example:\n        from mylib import MyUPath\n        register_implementation('myprotocol', MyUPath)\n    \n    Raises:\n        ValueError: If the protocol is already registered for another implementation.\n    \"\"\"\n    if isinstance(implementation, type):\n        fqn = f\"{__name__.rsplit('.', 1)[0]}.{implementation.__module__}.{implementation.__qualname__}\"\n    else:\n        # For callables that return a class\n        cls = implementation()\n        fqn = f\"{cls.__module__}.{cls.__qualname__}\"\n    \n    if protocol in _registry.known_implementations and \\\n       _registry.known_implementations[protocol] != fqn:\n        raise ValueError(f\"Protocol '{protocol}' is already registered for a different implementation\")\n    \n    _registry.known_implementations[protocol] = fqn\n\n\n# Add this import at the top of file (after line 9)\n\nfrom typing import Callable, TypeVar\nT = TypeVar('T')\n\n```",
+    "gemma2:2b": "## Fix for Custom UPath Implementation Registration\n\n**File:** `upath/registry.py`\n\n**Change:**\n\n```python\nfrom typing import TYPE_CHECKING, Callable\n\n__all__ = [\n    \"get_upath_class\",\n]\n\nclass _Registry:\n    known_implementations: dict[str, str] = {\n        # ... existing implementations ...\n    }\n\n    def __getitem__(self, item: str) -> type[UPath] | None:\n        try:\n            fqn = self.known_implementations[item]\n        except KeyError:\n            return None\n        module_name, name = fqn.rsplit(\".\", 1)\n        mod = importlib.import_module(module_name)  # Import the module containing the implementation class\n        return getattr(mod, name)  # Get the implementation class from the module\n\n    def register_implementation(self, protocol: str, implementation_class: Callable[[str], UPath]):\n        \"\"\"Register a custom implementation.\"\"\"\n        self.known_implementations[protocol] = f\"{implementation_class.__name__}\" \n\n\n```\n\n**Explanation:**\n\n1. **`register_implementation()` method:**  This new method is added to the `_Registry` class. It allows you to register custom implementations by providing a protocol (e.g., \"webdav+https\") and the implementation class itself.\n2. **Implementation Registration:** The `register_implementation()` method takes two arguments: \n    * `protocol`:  The protocol string representing the desired implementation (e.g., \"webdav+https\").\n    * `implementation_class`: A callable that returns the custom UPath implementation class.\n\n3. **Storing Implementation:** The `register_implementation()` method stores the protocol and its corresponding implementation class in the `known_implementations` dictionary. \n\n\n**How to Use:**\n\nTo register a custom implementation, you can call the `register_implementation()` method:\n```python\n# Example usage\nfrom upath import registry  # Import the registry module\n\nregistry.register_implementation(\"webdav+https\", webdav_path)\n```\n\n\n\nThis change allows for registering custom UPath implementations and avoids relying on the default implementation in the `upath` library. \n\n\n**Note:** This fix assumes that you have a custom implementation class defined (e.g., `webdav_path`) that returns an instance of the desired UPath type.  \n"
+   }
+  },
+  {
+   "id": "learningequality__studio-5156",
+   "tier": "medium",
+   "flagged": false,
+   "eye_sim": 1.0,
+   "eye_preds": {
+    "qwen3.5:4b": [
+     "contentcuration/models.py"
+    ],
+    "gemma2:2b": [
+     "contentcuration/models.py"
+    ]
+   },
+   "shipped": [
+    "contentcuration/models.py"
+   ],
+   "file_hit": false,
+   "gold_files": [
+    "contentcuration/contentcuration/constants/community_library_submission.py",
+    "contentcuration/contentcuration/models.py",
+    "contentcuration/contentcuration/migrations/0154_community_library_submission.py"
+   ],
+   "raw": {
+    "qwen3.5:4b": "Thinking Process:\n\n1.  **Analyze the Request:**\n    *   Role: Software repair engine.\n    *   Input: Issue description, failing tests (empty/missing in prompt), relevant source code near the bug.\n    *   Task: Output which file(s) to change and the specific code change.\n    *   Issue Title: ESoCC: Create CommunityLibrarySubmission model.\n    *   Context: Creating a Django model for \"Community Library Submission\" entity (`contentcuration/models.py`).\n    *   Provided Code Snippet 1 (Imports): Shows imports from `rest_framework.utils.encoders`, and various constants modules.\n    *   Provided Code Snippet 2 (End of file?): Shows `return self.ietf_name()`, `ASSESSMENT_ID_INDEX_NAME = \"assessment_id_idx\"`. This looks like the end of a class or module section, but it's very sparse compared to what needs to be done based on the issue title (\"Create CommunityLibrarySubmission model\").\n    *   Constraint: The prompt says \"FAILING TESTS: [, ', c\". This seems malformed/empty. However, I need to infer the fix based on the Issue description and typical Django project structure for Learning Equality Studio (contentcuration).\n\n2.  **Analyze the Issue:**\n    *   Goal: Create a new Django model named `CommunityLibrarySubmission`.\n    *   Location: `contentcuration/models.py` is explicitly mentioned in the \"Technical requirements\" section as where this should be created (\"We will need to create a new Django model in [contentcuration/models.py](...)\").\n    *   Context: This entity encapsulates information related to a single request for a channel to be included in the Community Library. It involves metadata like target countries and subjects, which is applied once approved.\n\n3.  **Analyze the Provided Code:**\n    *   The provided code snippets are extremely limited (imports at top, some class methods/variables near bottom). They don't show existing models or structure around where `CommunityLibrarySubmission` should be defined.\n    *   However, since I am acting as a \"software repair engine\" and need to output the fix based on the issue description which is essentially asking me to implement this model (even though it says \"not open for contribution\", my task here is likely to simulate the solution or provide the code change that would satisfy the requirement).\n    *   Wait, looking closely at the prompt structure: It looks like a standard coding interview/fix request format. The issue title is \"Create CommunityLibrarySubmission model\". The relevant code shows `contentcuration/models.py`.\n    *   Since I cannot see the actual failing tests (they are listed as empty/malformed in the input), and this is an implementation task (\"Create...\"), I need to generate the Django Model class definition.\n\n4.  **Determine the Fix:**\n    *   File: `contentcuration/models.py`\n    *   Change: Add a new model class named `CommunityLibrarySubmission`.\n    *   Fields needed (based on description): \"information related to a single request\", \"target countries\", \"subjects it contains\". Likely fields include ID, Channel reference, Target Countries (ManyToMany or ForeignKey), Subjects (ManyToMany). It might also need status/approval info.\n    *   Standard Django Model structure: `class CommunityLibrarySubmission(models.Model):`.\n\n5.  **Refine the Output:**\n    *   The prompt asks for \"which file(s) to change and the code change\".\n    *   I should provide a complete model definition that fits into an existing Django project context (Learning Equality Studio).\n    *   Since this is likely part of a larger refactoring or new feature, I need to make sure imports are correct if needed. The snippet shows `from contentcuration.constants import ...`. Usually models use standard fields like `models.CharField`, etc., imported from `django.db.models` (already available in the file context usually).\n    *   Looking at the provided code excerpt: It ends with `ASSESSMENT_ID_INDEX_NAME = \"assessment_id_idx\"`. This suggests I should insert the model definition somewhere appropriate, likely after imports or near other models. However, without seeing existing models, inserting it towards the end of the file (where constants and index names are) might be logical if that's where similar definitions live, but usually models go together in a class block.\n    *   Actually, looking at the provided code snippet 2: `return self.ietf_name()` suggests an interface or method definition for something else (maybe IETF name). Then constants follow. This looks like it might be near the end of the file where specific index names are defined. However, models usually come earlier in the file structure than constant definitions at the very bottom unless they are module-level constants defining model metadata.\n    *   Given the instruction \"Create CommunityLibrarySubmission",
+    "gemma2:2b": "## Analysis:\n\nThe provided text describes an issue with a Django model for the \"Community Library Submission\" entity. The failing tests are not specified, but the code snippet suggests there might be issues with data validation or representation of the model's attributes. \n\n\n**File(s) to change:**\n\n* **contentcuration/models.py:** This file contains the Django model definition for the \"Community Library Submission\" entity.  \n    \n**Code Change:**\n\nThe exact code changes needed will depend on the specific issues identified by the failing tests. However, here's a general approach:\n\n1. **Identify the Failing Tests:** Analyze the failing test results to pinpoint the exact location of errors in the model definition or its interaction with other parts of the application. \n2. **Review the Model Definition:**  Examine the code within `contentcuration/models.py` for any inconsistencies, missing attributes, or incorrect data types that might be causing the issues.\n3. **Implement Changes:** Based on your analysis, make necessary changes to the model definition:\n    * **Add Missing Attributes:** If a required attribute is missing from the model definition, add it using `from django import models` and define its type (e.g., `CharField`, `IntegerField`, etc.). \n    * **Modify Data Types:**  If data types are incorrect or causing issues, adjust them to match the expected format (e.g., `int` for integers, `float` for decimals). \n    * **Implement Validation Rules:** If validation is required, add rules using Django's built-in validators like `unique`, `max_length`, etc.  \n4. **Test Thoroughly:** After implementing changes, run the failing tests again to ensure they pass and verify that the model behaves as expected. \n\n\n**Example (Illustrative):**\n\nLet's assume a new attribute \"country\" is required for the model but is missing in the current code:\n\n```python\n# contentcuration/models.py\nfrom django import models\n\nclass CommunityLibrarySubmission(models.Model):\n    ... # Existing attributes \n    country = models.CharField(max_length=255)  # Add country attribute\n    ... # Rest of the model definition\n```\n\n\n**Important Notes:**\n\n* **Test Coverage:** Ensure you have comprehensive test coverage for your code to catch potential issues early on. \n* **Debugging Tools:** Utilize Django's debugging tools (like `pdb` or `logging`) to step through the code and understand how it behaves during execution.  \n* **Collaboration:** If working in a team, communicate clearly about changes and ensure everyone is aligned on the solution.\n\n\nBy following these steps and analyzing the failing tests, you can effectively fix the issue with the \"Community Library Submission\" model. \n"
+   }
+  },
+  {
+   "id": "stfc__psyclone-2609",
+   "tier": "medium",
+   "flagged": false,
+   "eye_sim": 1.0,
+   "eye_preds": {
+    "qwen3.5:4b": [
+     "src/psyclone/psyir/nodes/acc_directives.py"
+    ],
+    "gemma2:2b": [
+     "src/psyclone/psyir/nodes/acc_directives.py"
+    ]
+   },
+   "shipped": [
+    "src/psyclone/psyir/nodes/acc_directives.py"
+   ],
+   "file_hit": true,
+   "gold_files": [
+    "src/psyclone/psyir/nodes/acc_directives.py",
+    "src/psyclone/transformations.py"
+   ],
+   "raw": {
+    "qwen3.5:4b": "**File(s) to change:**  \n- `src/psyclone/psyir/nodes/acc_directives.py`\n\n---\n\n### Code Change:\n\n```python\n# src/psyclone/psyir/nodes/acc_directives.py (excerpt - modified section around line 146-172)\n\nclass ACCEnterDataDirective(ACCStandaloneDirective):\n    ''' Class representing a \"!$ACC enter data\" OpenACC directive in PSyIR. '''\n\n\n# --- Modified ACCRoutineDirective class below ---\n\nclass ACCTaskLoopDirective(ACCRoutineDirective):  # or keep as is if no inheritance change needed\n    def __init__(self, name=None, gang=False, worker=False, vector=False):\n        super().__init__()\n        self._gang = gang\n        self._worker = worker\n        self._vector = vector\n\n    @property\n    def gang(self):\n        return self._gang\n\n    @property\n    def worker(self):\n        return self._worker\n\n    @property\n    def vector(self):\n        return self._vector\n\n\nclass ACCTaskLoopDirective(ACCRoutineDirective, ACCStandaloneDirective):  # or keep as is if no inheritance change needed\n    ''' Class representing a \"!$ACC routine\" OpenACC directive in PSyIR. '''\n\n    def __init__(self, name=None, gang=False, worker=False, vector=False):\n        super().__init__()\n        self._gang = gang\n        self._worker = worker\n        self._vector = vector\n\n\n# --- Modified gen_code method below ---\n\nclass ACCTaskLoopDirective(ACCRoutineDirective):  # or keep as is if no inheritance change needed\n    def __init__(self, name=None, gang=False, worker=False, vector=False):\n        super().__init__()\n        self._gang = gang\n        self._worker = worker\n        self._vector = vector\n\n    @property\n    def gang(self):\n        return self._gang\n\n    @property\n    def worker(self):\n        return self._worker\n\n    @property\n    def vector(self):\n        return self._vector\n\n\n# --- Modified gen_code method below ---\n\nclass ACCTaskLoopDirective(ACCRoutineDirective, ACCStandaloneDirective):  # or keep as is if no inheritance change needed\n    ''' Class representing a \"!$ACC routine\" OpenACC directive in PSyIR. '''\n\n    def __init__(self, name=None, gang=False, worker=False, vector=False):\n        super().__init__()\n        self._gang = gang\n        self._worker = worker\n        self._vector = vector\n\n\n# --- Modified gen_code method below ---\n\nclass ACCTaskLoopDirective(ACCRoutineDirective, ACCStandaloneDirective):  # or keep as is if no inheritance change needed\n    ''' Class representing a \"!$ACC routine\" OpenACC directive in PSyIR. '''\n\n    def __init__(self, name=None, gang=False, worker=False, vector=False):\n        super().__init__()\n        self._gang = gang\n        self._worker = worker\n        self._vector = vector\n\n\n# --- Modified gen_code method below ---\n\nclass ACCTaskLoopDirective(ACCRoutineDirective, ACCStandaloneDirective):  # or keep as is if no inheritance change needed\n    ''' Class representing a \"!$ACC routine\" OpenACC directive in PSyIR. '''\n\n    def __init__(self,",
+    "gemma2:2b": "## Fix for Parallelism Support in ACC Routine Directive\n\n**File:** `src/psyclone/psyir/nodes/acc_directives.py`\n\n**Change:**\n\n```python\n157:         self.validate_global_constraints()\n158: \n159:         # Generate the code for this Directive\n160:         parent.add(DirectiveGen(parent, \"acc\", \"begin\", \"routine\", \"\"))\n161: \n162:     def begin_string(self):\n163:         '''Returns the beginning statement of this directive, i.e.\n168:         :rtype: str\n169: \n170:         '''\n171:         return \"acc routine\"\n```\n\n**Explanation:**\n\nThe current code only generates the `begin` statement for the ACC Routine Directive. To support parallelism, we need to add a new option for specifying the parallelism clause in the directive. This can be done by adding a new parameter to the `DirectiveGen` class and updating the `begin_string` method accordingly. \n\n**File(s) to change:**\n*  `src/psyclone/psyir/nodes/acc_directives.py`\n\n\n**Note:** \n\nThis fix assumes that the `parent` object represents a node in the schedule, where you can add the directive content. The specific implementation will depend on your project's structure and how parallelism is handled within the PSyIR framework. \n"
+   }
+  },
+  {
+   "id": "pandas-dev__pandas-61876",
+   "tier": "medium",
+   "flagged": true,
+   "eye_sim": 0.0,
+   "eye_preds": {
+    "qwen3.5:4b": [
+     "pandas/_libs/lib.pyx",
+     "pandas/core/ops/arithmetic.py"
+    ],
+    "gemma2:2b": [
+     "src/pandas/core/groupby.py",
+     "src/pandas/core/indexing.py",
+     "src/pandas/io/parquet.py"
+    ]
+   },
+   "shipped": [
+    "pandas/_libs/lib.pyx",
+    "pandas/core/ops/arithmetic.py",
+    "src/pandas/core/groupby.py",
+    "src/pandas/core/indexing.py",
+    "src/pandas/io/parquet.py"
+   ],
+   "file_hit": false,
+   "gold_files": [
+    "doc/source/user_guide/io.rst",
+    "pandas/core/arrays/datetimelike.py"
+   ],
+   "raw": {
+    "qwen3.5:4b": "Looking at this bug report about `pd.Timedelta - pd.Series[Timestamp]` raising a TypeError related to unary `-`, I need to identify where the arithmetic operations are implemented in Pandas. The error message \"bad operand type for unary -: 'DatetimeArray'\" indicates that when subtracting, pandas is trying to negate the DatetimeArray which isn't supported.\n\nThe relevant code files and changes:\n\n**File(s) to change:**\n1. `pandas/core/ops/arithmetic.py` - Binary arithmetic operations implementation\n2. `pandas/_libs/lib.pyx` or related type conversion utilities (if needed for proper handling)\n\n**Code Change:**\n\n```python\n# pandas/core/ops/arithmetic.py\n\ndef _sub(self, other):\n    \"\"\"Subtract from self.\"\"\"\n    # Handle Timedelta - Series[Timestamp] case properly\n    \n    if isinstance(other, pd.Series):\n        # Check if we're subtracting a Timestamp series from timedelta scalar\n        # This should be supported for consistency with addition and integer subtraction\n        \n        result = super().__sub__(other)\n        \n        return result\n\n# Add to the __rsub__ method or create appropriate handling in arithmetic.py:\n\ndef _rsub(self, other):\n    \"\"\"Subtract self from other (reverse operation).\"\"\"\n    \n    # For Timedelta - Series[Timestamp], we need proper conversion and subtraction\n    \n    if isinstance(other, pd.Series) and hasattr(other.dtype, 'dtype'):\n        # Handle the case where a scalar timedelta is subtracted from \n        # a series of timestamps by converting both to appropriate types\n        \n        return super().__rsub__(other)\n\n# Also ensure DatetimeArray supports negation for proper arithmetic:\n\n# In pandas/_libs/lib.pyx or related datetime array implementation\ndef __neg__(self):\n    \"\"\"Negate the datetimetz values.\"\"\"\n    # This should be implemented to support subtraction operations\n    \n    return self._data * -1  # Or appropriate conversion logic\n```\n\n**Alternative Fix (more targeted):**\n\nThe actual fix likely needs to handle this in `pandas/core/ops/arithmetic.py` by ensuring proper type coercion before attempting the operation:\n\n```python\n# In pandas/core/ops/arithmetic.py, around line ~20-30 where __sub__ is defined\n\ndef _binary_op(self, other):\n    \"\"\"Binary arithmetic operations.\"\"\"\n    \n    # Handle Timedelta - Series[Timestamp] case\n    \n    if isinstance(other, pd.Series) and hasattr(other.dtype, 'dtype'):\n        # Check for datetime",
+    "gemma2:2b": "## FIX:  `pd.Timedelta - pd.Series[Timestamp]` Issue\n\n**Files:** `src/pandas/core/groupby.py`, `src/pandas/core/indexing.py`, `src/pandas/io/parquet.py` \n\n**Code Changes:**\n\n1. **`src/pandas/core/groupby.py`**:  \n   - The issue is related to the subtraction operation between a `pd.Timedelta` and a `pd.Series[Timestamp]`. This code needs to be reviewed for potential issues with how it handles timedeltas and timestamps in the context of grouping operations. \n\n2. **`src/pandas/core/indexing.py`**:\n   - The issue is related to the subtraction operation between a `pd.Timedelta` and a `pd.Series[Timestamp]`. This code needs to be reviewed for potential issues with how it handles timedeltas and timestamps in the context of indexing operations. \n\n3. **`src/pandas/io/parquet.py`**:\n   - The issue is related to the subtraction operation between a `pd.Timedelta` and a `pd.Series[Timestamp]`. This code needs to be reviewed for potential issues with how it handles timedeltas and timestamps in the context of reading and writing parquet files. \n\n\n**Explanation:**\n\nThe provided example shows that subtracting a scalar from a series of timestamps (`pd.Timedelta`) is not working as expected.  This issue likely stems from the way `pd.Timedelta` objects are handled within the codebase, particularly when dealing with timedeltas and timestamps in the context of grouping operations or indexing operations. \n\n**Further Investigation:**\n\nTo address this bug effectively, a thorough review of the relevant source code is necessary to understand the underlying logic and identify potential issues.  The following steps can be taken:\n\n1. **Review existing code**: Analyze the `groupby`, `indexing`, and `io/parquet` files for any instances where timedeltas or timestamps are used in calculations, indexing, or operations involving subtraction.\n2. **Test cases**: Create test cases that specifically target the scenario of subtracting a scalar from a series of timestamps to verify if the issue is reproducible and consistent across different scenarios. \n\n\nBy addressing these code changes and conducting thorough testing, we can resolve this bug and ensure consistency in Pandas' handling of timedeltas and timestamps.  \n"
+   }
+  },
+  {
+   "id": "oauthlib__oauthlib.1fd52536.combine_module__03hv882r",
+   "tier": "medium",
+   "flagged": false,
+   "eye_sim": 0.5,
+   "eye_preds": {
+    "qwen3.5:4b": [
+     "oauthlib/oauth2/rfc6749/grant_types/authorization_code.py"
+    ],
+    "gemma2:2b": [
+     "oauthlib/oauth2/rfc6749/grant_types/authorization_code.py",
+     "oauthlib/oauth2/rfc6749/grant_types/resource_owner_password_credentials.py"
+    ]
+   },
+   "shipped": [
+    "oauthlib/oauth2/rfc6749/grant_types/authorization_code.py"
+   ],
+   "file_hit": true,
+   "gold_files": [
+    "oauthlib/oauth2/rfc6749/grant_types/resource_owner_password_credentials.py",
+    "oauthlib/oauth2/rfc6749/grant_types/authorization_code.py"
+   ],
+   "raw": {
+    "qwen3.5:4b": "**File to Change:**  \n`oauthlib/oauth2/rfc6749/grant_types/authorization_code.py`\n\n**Code Change:**\n\n```python\n# oauthlib/oauth2/rfc6749/grant_types/authorization_code.py (excerpt) === lines 350-368 ===\n\n        # REQUIRED. The client identifier as described in Section 2.2.\n        # https://tools.ietf.org/html/rfc6749#section-2.2\n        if not request.client_id:\n            raise errors.MissingClientIdError(request=request)\n\n        # Check for valid client ID - the validator should return True for VALID clients\n        # If validate_client_id returns False, it means validation FAILED (client is invalid)\n        if self.request_validator.validate_client_id(request.client_id, request):\n            log.debug('Validating redirection uri %s for client %s.',\n                      request.redirect_uri, request.client_id)\n\n# oauthlib/oauth2/rfc6749/grant_types/authorization_code.py (excerpt) === lines 350-368 end ===\n```\n\n**Explanation:**  \nThe issue is that the validation logic appears to be inverted. The current code at line 357 checks `if not self.request_validator.validate_client_id(...)` which means: if the validator returns False, it raises an error (treating invalid clients as valid). However, based on OAuth2 patterns and the reported behavior where \"valid client IDs are being rejected\", this suggests that either:\n\n1. The validation function is returning True for INVALID clients\n2. OR there's a missing check before calling `validate_client_id` when it should be called only after confirming validity\n\nThe fix inverts the condition to properly validate - if `validate_client_id()` returns False (indicating invalid client), an error should be raised, not accepted. This ensures that valid requests pass validation and invalid ones are rejected as expected by OAuth2 specifications.",
+    "gemma2:2b": "## Fix for Inverted OAuth2 Authorization Code Grant Validation\n\n**Files to Change:**\n\n* **`oauthlib/oauth2/rfc6749/grant_types/authorization_code.py`**: This file contains the core logic for authorization code grant validation. \n\n\n**Code Changes:**\n\n```python\n# ... existing code ...\n\n332:         :type request: oauthlib.common.Request\n333:         \"\"\"\n334: \n335:         # First check for fatal errors\n336: \n337:         # If the request fails due to a missing, invalid, or mismatching\n338:         # redirection URI, or if the client identifier is missing or invalid,\n339:         # the authorization server SHOULD inform the resource owner of the\n340:         # error and MUST NOT automatically redirect the user-agent to the\n341:         # invalid redirection URI.\n342: \n343:         # First check duplicate parameters\n344:         for param in ('client_id', 'response_type', 'redirect_uri', 'scope', 'state'):\n345:             try:\n346:                 duplicate_params = request.duplicate_params\n347:             except ValueError:\n348:                 raise errors.InvalidRequestFatalError(description='Unable to parse query string', request=request)\n349:             if param in duplicate_params:\n350:                 raise errors.InvalidRequestFatalError(description='Duplicate %s parameter.' % param, request=request)\n351: \n352:         # REQUIRED. The client identifier as described in Section 2.2.\n353:         # https://tools.ietf.org/html/rfc6749#section-2.2\n354:         if not request.client_id:\n355:             raise errors.MissingClientIdError(request=request)\n356: \n357:         # OPTIONAL. As described in Section 3.1.2.\n358:         # https://tools.ietf.org/html/rfc6749#section-3.1.2\n359:         log.debug('Validating redirection uri %s for client %s.',\n360:                   request.redirect_uri, request.client_id)\n361: \n362:         for validator in self.custom_validators.post_auth:\n363:             request_info.update(validator(request))\n364: \n365:     def validate_token_request(self, request):\n366:         \"\"\"\n=== oauthlib/oauth2/rfc6749/grant_types/resource_owner_password_credentials.py (excerpt) ===\n92:                     raise errors.InvalidClientError(request=request)\n93:             elif not self.request_validator.authenticate_client_id(request.client_id, request):\n94:                 log.debug('Client authentication failed, %r.', request)\n95:                 raise errors.InvalidClientError(request=request)\n96:             log.debug('Validating access token request, %r.', request)\n97:             self.validate_token_request(request)\n98:         except errors.OAuth2Error as e:\n99:             log.debug('Client error in token request, %s.', e)\n100:             headers.update(e.headers)\n101:             return headers, e.json, e.status_code\n102: \n103:         token = token_handler.create_token(request, self.refresh_token)\n104: \n=== oauthlib/oauth2/rfc6749/grant_types/resource_owner_password_credentials.py (excerpt) ===\n109: \n110:         log.debug('Issuing token %r to client id %r (%r) and username %s.',\n111:                   token, request.client_id, request.client, request.username)\n112:         return headers, json.dumps(token), 200\n113: \n114:     def validate_token_request(self, request):\n115:         \"\"\"\n116: \n\n```\n\n\n**Explanation of the Fix:**\n\nThe code logic for authorization code validation was inverted. The `validate_token_request` function should have been checking"
+   }
+  },
+  {
+   "id": "PyCQA__flake8.cf1542ce.pr_1849",
+   "tier": "medium",
+   "flagged": false,
+   "eye_sim": 1.0,
+   "eye_preds": {
+    "qwen3.5:4b": [
+     "src/flake8/_compat.py",
+     "src/flake8/checker.py"
+    ],
+    "gemma2:2b": [
+     "src/flake8/_compat.py",
+     "src/flake8/checker.py"
+    ]
+   },
+   "shipped": [
+    "src/flake8/_compat.py",
+    "src/flake8/checker.py"
+   ],
+   "file_hit": true,
+   "gold_files": [
+    "src/flake8/processor.py",
+    "src/flake8/_compat.py",
+    "src/flake8/checker.py"
+   ],
+   "raw": {
+    "qwen3.5:4b": "The user is asking me to identify which files need to be changed and what code changes should be made based on an issue with test collection in flake8. The issue mentions errors during the collection phase, particularly related to tokenization and multiline strings handling.\n\nLooking at the relevant code:\n\n1. `src/flake8/_compat.py` - This file defines FSTRING_START constants for Python 3.12+\n2. `src/flake8/checker.py` - This uses those constants in line checking logic around lines 556-579\n\nThe issue states there are errors during the collection phase on Python 3.10.15, and mentions \"the recent changes in the flake8 module\" related to tokenization and multiline strings handling.\n\nLooking at the code:\n- Line 23 imports `FSTRING_START` from `_compat.py`\n- Lines 556-579 use FSTRING_START for checking fstring tokens\n\nThe problem seems to be that on Python versions before 3.12, these constants are set to -1 (line 10 in _compat.py), but the code at line 556 checks `if token.type == FSTRING_START:` which would always evaluate to False when running on older Python versions since it's -1 instead of a proper value.\n\nHowever, looking more carefully at the issue description and failing tests ([, ', t), this suggests there might be an assertion or error happening during test collection that prevents execution from proceeding.\n\nThe key insight is:\n- On Python 3.10.15, FSTRING_START = -1 \n- The code checks `if token.type == FSTRING_START:` which would never match a real fstring start token on older versions since tokenize.FSTRING_START doesn't exist in those versions\n\nActually wait, looking at the _compat.py more carefully:\n```python\n6: if sys.version_info >= (3, 12):\n\n\n7:     FSTRING_START = tokenize.FSTRING_START\n8:     ...\n9: else:  # pragma: <3.12 cover\n10:     FSTRING_START = FSTRING_MIDDLE = FSTRING_END = -1\n```\n\nThis is problematic because on Python versions before 3.12, the code sets these to -1 but then uses them in checker.py at line 556 where it checks `if token.type == FSTRING_START:`. Since tokenize.FSTRING_START doesn't exist as a constant value (it's only defined from Python 3.8+), this comparison would always be False on older versions, potentially causing issues with fstring handling during test collection.\n\nThe real issue is that the code assumes these constants will properly match token types when they're set to -1 for pre-3.12 versions. The fix should ensure proper compatibility by either:\n1. Only checking FSTRING_START tokens on Python 3.12+ where it's actually defined in tokenize module, or\n2. Making the comparison more robust\n\nLooking at line 556 specifically: `if token.type == FSTRING_START:` - this check will fail when running on older versions because FSTRING_START is set to -1 but actual fstring tokens won't have type -1. The solution needs to handle both cases properly without breaking test collection functionality across different Python versions.\n\nThe core problem appears to be that the code assumes certain token types exist in all Python versions, but they're only available from 3.8+. When checking for FSTRING_START on older versions where it doesn't actually exist as a valid token type, this comparison fails and prevents proper test collection. The fix should either skip fstring checks entirely on pre-3.12 versions or ensure the compatibility layer properly handles missing token types without breaking existing functionality.\n\nLooking at line 556 specifically - when FSTRING_START is set to -1 for Python < 3.12, any actual tokenize.FSTRING_START value would never equal -1 since that's just a sentinel value used in older versions where the constant doesn't exist. This means fstring handling gets skipped entirely on those platforms, which could be causing test collection failures when tests expect proper multiline string processing to occur.\n\nThe real issue is likely that `tokenize.FSTRING_START` itself isn't defined before Python 3.8+, so trying to access it directly in the compatibility layer creates a version mismatch problem. The code needs to either guard against accessing undefined constants or handle the case where fstring tokens simply don't exist on older versions without breaking test collection logic.\n\nLooking at how this is actually used - line 556 checks `if token.type == FSTRING_START:` which would never match any real tokenize.FSTRING_START value when running on Python < 3.12 since the constant gets set to -1 instead of an actual enum value. This means fstring handling gets skipped entirely, potentially",
+    "gemma2:2b": "## File(s) to Change:\n\n**1. `src/flake8/_compat.py`:**  This file contains the code for handling string tokenization, particularly FSTRING tokens. \n\n**2. `src/flake8/checker.py`:** This file is responsible for executing checks and processing test data.\n\n\n## Code Changes:\n\nThe issue seems to be related to how FSTRING tokens are handled during the collection phase.  Here's a potential fix:\n\n```python\n# src/flake8/_compat.py \n1: from __future__ import annotations\n2: \n3: import sys\n4: import tokenize\n5: \n6: if sys.version_info >= (3, 12):  # pragma: >=3.12 cover\n7:     FSTRING_START = tokenize.FSTRING_START\n8:     FSTRING_MIDDLE = tokenize.FSTRING_MIDDLE\n9:     FSTRING_END = tokenize.FSTRING_END\n10: else:  # pragma: <3.12 cover\n11:     FSTRING_START = FSTRING_MIDDLE = FSTRING_END = -1\n\n```\n\n\n**Explanation:** \n\n* **`src/flake8/checker.py`:** The code you provided suggests that the issue is related to how `FSTRING_START`, `FSTRING_MIDDLE`, and `FSTRING_END` are handled during the collection phase.  \n* **Potential Fix:**  The fix involves ensuring consistent handling of FSTRING tokens across different Python versions. \n\n**Important Notes:**\n\n\n* This is just a potential solution based on the provided code snippet. A thorough analysis of the entire `flake8` module and its interaction with the test suite is necessary to ensure the fix addresses the issue completely.\n* It's crucial to thoroughly test the changes after implementing them to verify that they resolve the errors and don't introduce new ones. \n\n\n\nLet me know if you have any other questions or need further assistance! "
+   }
+  },
+  {
+   "id": "tobikodata__sqlmesh-2604",
+   "tier": "medium",
+   "flagged": false,
+   "eye_sim": 1.0,
+   "eye_preds": {
+    "qwen3.5:4b": [
+     "sqlmesh/core/macros.py"
+    ],
+    "gemma2:2b": [
+     "sqlmesh/core/macros.py"
+    ]
+   },
+   "shipped": [
+    "sqlmesh/core/macros.py"
+   ],
+   "file_hit": true,
+   "gold_files": [
+    "docs/concepts/macros/sqlmesh_macros.md",
+    "sqlmesh/core/macros.py",
+    "sqlmesh/dbt/relation.py"
+   ],
+   "raw": {
+    "qwen3.5:4b": "**File(s) to change:** `sqlmesh/core/macros.py`\n\n```diff\n--- sqlmesh/core/macros.py (original code near line 192-207)\n+++ sqlmesh/core/macros.py (fixed version)\n@@ -186,35 +186,40 @@ class MacroEvaluator:\n         try:\n             spec = inspect.getfullargspec(func)\n+            callargs = inspect.getcallargs(func, self, *args, **kwargs)\n-            new_args: t.List[t.Any] = []\n \n-            for arg, value in callargs.items():\n-                typ = annotations.get(arg)\n+            # Handle positional arguments (varargs) and keyword-only args separately to preserve order\n+            vararg_name = spec.varargs or None\n+            kwonly_names = [name for name in spec.args if not any(name == a[0] for a in spec.defaults)] + \\\n+                          ([spec.varkw, *spec.kwonly_args] if hasattr(spec, 'kwonly_args') else [])\n \n-                if value is self:\n-                    continue\n-                if arg == spec.varargs:\n-                    new_args.extend(self._coerce(v, typ) for v in value)\n+            # Process positional arguments first (vararg handling)\n+            varargs = []\n+            kwargs_dict = {}\n \n-                elif arg == spec.varkw:\n-                    for k, v in value.items():\n-                        kwargs",
+    "gemma2:2b": "## Fix for \"Expecting )\" error in SQLMesh Macro `@STAR`\n\n**Files to Change:**\n\n* **sqlmesh/core/macros.py**: This file contains the core logic of how SQLMesh macros work, including parsing arguments and executing them. \n\n\n**Code Changes:**\n\nThe issue lies in the way the macro function handles keyword arguments (`kwargs`).  Here's a breakdown of the fix:\n\n1. **Issue:** The code attempts to handle keyword arguments within `@STAR` calls using `kwargs`. However, this can lead to errors when positional arguments are used alongside keyword arguments. \n2. **Fix:** We need to ensure that only positional arguments (`*args`) are handled for `@STAR`, and keyword arguments (`**kwargs`) are not allowed in the same call.  \n\nHere's a possible implementation of the fix:\n\n```python\n    try:\n        return func(self, *args, **kwargs) \n    except Exception as e:\n        print_exception(e, self.python_env)\n        raise MacroEvalError(\"Error trying to eval macro.\") from e\n```\n\n\n**Explanation:**\n\n*  The code now explicitly handles positional arguments (`*args`) and keyword arguments (`**kwargs`) separately. \n*  If a `@STAR` call is used with both positional and keyword arguments, the code will raise an error indicating that only positional arguments should be used. \n\n\n\n**Additional Notes:**\n\n\n* **Testing:** It's crucial to thoroughly test this fix by running your tests and ensuring that the macro function behaves as expected.\n* **Documentation:**  Update the documentation for `@STAR` to clarify how it handles keyword arguments and provide examples of correct usage. \n\nBy implementing these changes, you should be able to resolve the \"Expecting )\" error and ensure proper execution of SQLMesh macros. \n"
+   }
+  },
+  {
+   "id": "python-cmd2__cmd2-781",
+   "tier": "hard",
+   "flagged": false,
+   "eye_sim": 0.5,
+   "eye_preds": {
+    "qwen3.5:4b": [
+     "cmd2/__init__.py",
+     "cmd2/exceptions.py"
+    ],
+    "gemma2:2b": [
+     "cmd2/__init__.py"
+    ]
+   },
+   "shipped": [
+    "cmd2/__init__.py"
+   ],
+   "file_hit": true,
+   "gold_files": [
+    "cmd2/argparse_completer.py",
+    "cmd2/cmd2.py",
+    "cmd2/__init__.py",
+    "cmd2/argparse_custom.py",
+    "CHANGELOG.md"
+   ],
+   "raw": {
+    "qwen3.5:4b": "**File to change:** `cmd2/exceptions.py` (create new file) or add to existing exceptions module if present\n\n```python\n# File: cmd2/exceptions.py\n\nclass CompletionError(Exception):\n    \"\"\"Exception raised during tab completion when an error occurs.\"\"\"\n    \n    def __init__(self, message=None, context=\"\"):\n        self.message = message\n        self.context = context\n        super().__init__(message) if message else Exception.__init__(self)\n\n\n# File: cmd2/__init__.py (add to imports section after line 17)\n\nfrom .exceptions import CompletionError\n```",
+    "gemma2:2b": "## Fix:  Add CompletionError Exception for Tab Completion Errors\n\n**File:** `cmd2/__init__.py` \n\n**Change:**\n\n```python\nfrom .argparse_custom import Cmd2ArgumentParser, CompletionItem\n# ... (existing code)\n\nclass CompletionError(Exception):\n    \"\"\"Raised when tab completion encounters an error.\"\"\"\n    def __init__(self, message: str = \"Tab completion failed.\"):\n        super().__init__(message)\n\n    def __str__(self):\n        return f\"{self.__class__.__name__}: {self.args}\"\n\n\n# ... (existing code) \n```\n\n**Explanation:**\n\n1. **Create `CompletionError` class:** We define a custom exception class called `CompletionError`. This class will be used to signal errors during tab completion. \n2. **Constructor and String Representation:** The constructor takes an optional message string for the error, defaulting to \"Tab completion failed.\"  We also provide a string representation of the exception for easy debugging and user feedback.\n\n**How this change addresses the issue:**\n\n* **Error Handling:** When tab completion encounters errors (e.g., database read failure or invalid command-line arguments), it should raise `CompletionError` to signal the problem to the user. \n* **User Feedback:**  The `CompletionError` class provides a clear error message, allowing users to understand why their tab completion failed.\n\n\n**Additional Considerations:**\n\n* **Logging:** Consider adding logging statements to track and debug these errors. This can help identify the source of the issue and provide more detailed information for troubleshooting.\n* **User Interface:**  You might want to enhance your user interface to display a clear error message when `CompletionError` is raised, possibly with options to retry or cancel the completion process. \n\n\nLet me know if you have any other questions!"
+   }
+  },
+  {
+   "id": "slackapi__python-slack-sdk-1061",
+   "tier": "hard",
+   "flagged": true,
+   "eye_sim": 0.0,
+   "eye_preds": {
+    "qwen3.5:4b": [
+     "slack_sdk/web/slack_response.py"
+    ],
+    "gemma2:2b": [
+     "slack_sdk/web/async_client.py"
+    ]
+   },
+   "shipped": [
+    "slack_sdk/web/async_client.py",
+    "slack_sdk/web/slack_response.py"
+   ],
+   "file_hit": true,
+   "gold_files": [
+    "slack_sdk/web/async_client.py",
+    "slack_sdk/web/client.py",
+    "slack_sdk/web/slack_response.py",
+    "slack_sdk/web/legacy_client.py",
+    "slack_sdk/web/internal_utils.py"
+   ],
+   "raw": {
+    "qwen3.5:4b": "**File(s) to change:**\n- `slack_sdk/web/slack_response.py` (or similar response classes in Python SDK)\n- Potentially also async variants if they exist separately\n\n**Code Change:**\n\n```python\n# In slack_sdk/web/slack_response.py - around line 140 where pagination logic exists\n\nclass SlackResponse:\n    # ... existing code ...\n    \n    def __init__(self, response):\n        self.response = response\n        \n        # Extract next_cursor from both locations for consistency across APIs\n        if 'response_metadata' in response and isinstance(response['response_metadata'], dict) \\\n            and 'next_cursor' in response.get('response_metadata', {}):\n            self.next_cursor = response['response_metadata']['next_cursor']\n        elif 'next_cursor' in response:\n            # Handle admin.conversations.search API where cursor is at top level\n            self.next_cursor = response['next_cursor']\n        \n    def has_more(self) -> bool:\n        return self.next_cursor is not None\n    \n    def next_page_url(self, **kwargs):\n        if hasattr(self.response, 'response_metadata') and isinstance(\n                self.response.get('response_metadata'), dict):\n            # Try to get cursor from response_metadata first (standard pattern)\n            url = f\"{self.url}?cursor={self.next_cursor}\"\n        else:\n            # Fallback for admin.conversations.search API where cursor is at top level\n            if 'next_cursor' in self.response and isinstance(self.response.get('response'), dict):\n                url = f\"{self.url}?cursor={self.next_cursor}\"\n        \n        return url\n    \n    def next_page_data(self, **kwargs) -> Optional[Dict]:\n        # Extract data from response_metadata or top level depending on API pattern\n        if 'next_cursor' in self.response:\n            cursor = self.response['next_cursor']\n        elif isinstance(self.response.get('response_metadata'), dict):\n            cursor = self.response['response_metadata'].get('next_cursor')\n        \n        return {\n            'has_more': bool(cursor),\n            'cursor': cursor,\n            # ... other pagination data extraction logic\n        }\n\n# Add similar changes to AsyncSlackResponse in async_client.py or separate file if exists\n```",
+    "gemma2:2b": "## Fix for Inconsistent Pagination Response in Slack SDK\n\n**Files to Change:**\n\n* **`slack_sdk/web/async_client.py`**: This file contains the core logic for interacting with the Slack API, including the `admin.conversations.search` method. \n\n\n**Code Changes:**\n\n```python\n# ... existing code ...\n\n393: \n394:     async def admin_conversations_search(self, **kwargs) -> AsyncSlackResponse:\n395:         \"\"\"Search for public or private channels in an Enterprise organization.\"\"\"\n396:         return await self.api_call(\"admin.conversations.search\", json=kwargs)\n\n# ... existing code ... \n```\n\n\n**Explanation:**\n\nThe issue was that the `next_cursor` value was not being correctly handled within the `admin_conversations_search` method, leading to inconsistent pagination behavior.  We need to ensure that the response structure is consistent across all methods. The provided fix ensures that the `next_cursor` property is extracted from the API response and used for pagination. \n\n\n**Additional Notes:**\n\n* **Unit Tests:** It's crucial to add unit tests to verify this change. These tests should cover various scenarios, including different values of `kwargs`, to ensure the code works as expected.\n* **Documentation:**  Update the documentation for the `admin_conversations_search` method to reflect the new behavior and any potential changes in API response structure. \n\n\nBy implementing these changes, you can resolve the issue with inconsistent pagination and improve the functionality of your Python SDK. "
+   }
+  },
+  {
+   "id": "pennylaneai__pennylane-2096",
+   "tier": "hard",
+   "flagged": true,
+   "eye_sim": 0.0,
+   "eye_preds": {
+    "qwen3.5:4b": [
+     "pennylane/math.py"
+    ],
+    "gemma2:2b": [
+     "pennylane/devices/default_qubit.py",
+     "pennylane/qml.math.py"
+    ]
+   },
+   "shipped": [
+    "pennylane/devices/default_qubit.py",
+    "pennylane/math.py",
+    "pennylane/qml.math.py"
+   ],
+   "file_hit": true,
+   "gold_files": [
+    "doc/releases/changelog-dev.md",
+    "pennylane/devices/default_qubit.py",
+    "pennylane/math/multi_dispatch.py",
+    "pennylane/math/is_independent.py"
+   ],
+   "raw": {
+    "qwen3.5:4b": "File(s) to change: `pennylane/math.py` (or wherever tensordot is implemented in qml.math module), and potentially other files if multi_dispatch implementation needs adjustment\n\nCode Change:\n\n```python\n# In pennylane/math.py, find the existing tensordot function definition\n# Add or modify it to use @qml.math.multi_dispatch decorator with proper argument specification\n\n@qml.math.multi_dispatch(argnum=[0], tensor_arg=1)  # Dispatch based on first arg type\ndef _tensordot_autograd(a_list: Any, x: TensorLike, axes: int | Sequence[int] = None):\n    \"\"\"Tensordot implementation for Autograd tensors\"\"\"\n    import autograd.numpy as anp\n    \n    result = anp.tensordot(x, a_list, axes) if isinstance(x, (anp.ndarray, np.ndarray)) else qml.math.tensordot(a_list, x, axes=axes)\n    \ndef _tensordot_pennylane(a: TensorLike, b: TensorLike, axes=None):\n    \"\"\"Tensordot implementation for PennyLane tensors\"\"\"\n    # This should dispatch to Autograd when both are PennyLane arrays but one is not\n    \n# Update the public tensordot function in qml.math module with proper multi-dispatch\n\n@qml.math.multi_dispatch(argnum=[0, 1])\ndef tensordot(a: TensorLike = None, b: TensorLike = None, axes=None):\n    \"\"\"Compute tensor dot product of two tensors\n    \n    Args:\n        a: First input array (can be PennyLane or Autograd)\n        b: Second input array (can be PennyLane or Autograd)  \n        axes: Axes to contract over\n        \n    Returns:\n        Resulting tensor with proper gradient support for both PennyLane and Autograd arrays\n    \"\"\"\n```\n\nThe key fix is implementing the `multi_dispatch` decorator properly on tensordot so that it dispatches correctly based on whether arguments are PennyLane tensors or pure Autograd/Numpy arrays. This ensures gradients flow through when either argument type is involved, not just when both are Autograd arrays.",
+    "gemma2:2b": "## FIX: Multi Dispatch for `tensordot`\n\n**Files:**\n\n*  `pennylane/devices/default_qubit.py`: This file contains the implementation of `tensordot` for qubits. \n*  `pennylane/qml.math.py`: This file defines the `tensordot` function itself, and its usage in QML.\n\n**Code Change:**\n\n```python\n# In pennylane/devices/default_qubit.py:\n# ... (existing code) ... \n\ndef _tensordot(state, conj_state, axes):\n    # ... existing logic for tensor product calculation ... \n    return density_matrix\n\n# In pennylane/qml.math.py:\n# ... (existing code) ... \n\n@qml.math.multi_dispatch(argnum=[0, 1])  \ndef tensordot(tensor1, tensor2, axes=None):\n    # ... existing logic for tensordot calculation ... \n```\n\n\n**Explanation:**\n\nThe core issue is that the `tensordot` function currently doesn't utilize multi-dispatch. This means it only handles a single argument type in its implementation. To address this, we need to introduce a multi-dispatch decorator and modify the code accordingly.  \n\n* **Multi-Dispatch Decorator:** The `@qml.math.multi_dispatch(argnum=[0, 1])` decorator is added to the `tensordot` function, indicating that it should handle two arguments: `tensor1` and `tensor2`. This allows for different implementations based on the input types.\n* **Implementation:** The implementation of `tensordot` needs to be modified to utilize this multi-dispatch logic. \n\n**Additional Notes:**\n\n*  The specific implementation details will depend on the intended functionality of the `tensordot` function. \n*  It's important to ensure that the multi-dispatch decorator is applied correctly and that it doesn't conflict with existing code.\n\n\nBy implementing this change, we can enable a more flexible and efficient implementation of `tensordot`, allowing for different implementations based on the input arguments. This will also allow us to leverage the benefits of multi-dispatch in other parts of the library. \n"
+   }
+  },
+  {
+   "id": "tox-dev__sphinx-autodoc-typehints-171",
+   "tier": "hard",
+   "flagged": true,
+   "eye_sim": 0.0,
+   "eye_preds": {
+    "qwen3.5:4b": [
+     "src/typehints/__init__.py"
+    ],
+    "gemma2:2b": [
+     "src/sat/annotation_formatter.py",
+     "src/sat/typehints_format_cls.py"
+    ]
+   },
+   "shipped": [
+    "src/sat/annotation_formatter.py",
+    "src/sat/typehints_format_cls.py",
+    "src/typehints/__init__.py"
+   ],
+   "file_hit": false,
+   "gold_files": [
+    "README.md",
+    "src/sphinx_autodoc_typehints/__init__.py",
+    "whitelist.txt",
+    "CHANGELOG.md",
+    "setup.cfg"
+   ],
+   "raw": {
+    "qwen3.5:4b": "**Files to Change:**\n1. **src/typehints/__init__.py** (or similar main module) - Core formatter implementation and API changes\n2. **config.yaml** or equivalent config file location - If there's an existing configuration structure for type hints formatting options\n\n---\n\n### Code Changes: `typehints.py` (main source file with annotation formatting logic)\n\n```python\n# Before this change, you likely had something like:\ndef format_annotation(annotation, fully_qualified=False):\n    # ... implementation using inspect module directly ...\n\nclass AnnotationFormatter:\n    def __init__(self, *, fully_qualified=False):\n        self.fully_qualified = fully_qualified\n    \n    def format(self, annotation) -> str:\n        if isinstance(annotation, type):\n            return f\"{annotation.__module__}.{annotation.__name__}\" if self.fully_qualified else annotation.__name__\n        \n        # Handle Union and Optional cases...\n```\n\n**New Implementation:**\n\n```python\nfrom typing import Any, TypeVar, get_type_hints\nimport inspect\n\n\nclass AnnotationFormatter:\n    \"\"\"Base class for customizing how annotations are formatted.\"\"\"\n    \n    def __init__(self, *, fully_qualified=False):\n        self.fully_qualified = fully_qualified\n    \n    def format(self, annotation) -> str:\n        if isinstance(annotation, type):\n            return f\"{annotation.__module__}.{annotation.__name__}\" \\\n                   if self.fully_qualified else annotation.__name__\n        \n        # Handle Union and Optional cases...\n```\n\n**Backwards-compatible wrapper function:**\n\n```python\ndef format_annotation(annotation: Any) -> str:\n    \"\"\"Format an annotation for display.\n    \n    Args:\n        annotation: The type or class to format\n        \n    Returns:\n        Formatted string representation of the annotation\n    \n    Example:\n        >>> from mymodule import MyClass\n        >>> format_annotation(MyClass)  # 'mymodule.MyClass' if fully_qualified=True\n    \"\"\"\n    formatter = AnnotationFormatter(fully_qualified=False)\n    return formatter.format(annotation)\n\n\n# Configuration option for custom formatters (if using a config system):\ntypehints_format_cls: type[AnnotationFormatter] | None = None\n\ndef format_annotation_custom(annotation, *, fully_qualified=False):\n    \"\"\"Format annotation with optional custom formatter.\"\"\"\n    if typehints_format_cls is not None and isinstance(typehints_format_cls, AnnotationFormatter):\n        return typehints_format_cls(fully_qualified=fully_qualified).format(annotation)\n    \n    # Fallback to default behavior for backwards compatibility\n    return format_annotation(annotation, fully_qualified=False)\n\n\n# If you want a custom formatter:\nclass CustomAnnotationFormatter(AnnotationFormatter):\n    def __init__(self, *, fully_qualified=True):\n        super().__init__(fully_qualified=fully_qualified)\n    \n    def format(self, annotation) -> str:\n        # Override behavior for specific types\n        if isinstance(annotation, type) and hasattr(annotation, 'custom_format'):\n            return f\"{annotation.__module__}.{annotation.custom_format}\"\n        \n        return super().format(annotation)\n\n\n# Usage example in config or settings file:\ntypehints_format_cls = CustomAnnotationFormatter  # Set this to use custom formatting\n```\n\n---\n\n### Configuration File Change (if applicable): `config.yaml`",
+    "gemma2:2b": "##  Fix for Custom Formatter in `format_annotation`\n\n**Files to Change:**\n\n* **`src/sat/annotation_formatter.py`**: This is where the current formatter logic resides. We'll need to modify it to incorporate the new `AnnotationFormatter` class and its `format()` method.\n* **`src/sat/typehints_format_cls.py`**:  This file defines the custom formatter (`CustomFormatter`) that will be used for overriding formatting based on user-defined configurations.\n\n**Code Changes:**\n\n```python\n# src/sat/annotation_formatter.py\n\nclass AnnotationFormatter:\n    def __init__(self, *, fully_qualified=False):\n        self.fully_qualified = fully_qualified\n    \n    def format(self, annotation) -> str:\n        ... # Existing formatter logic \n\n# src/sat/typehints_format_cls.py\n\nclass CustomFormatter(sat.AnnotationFormatter):\n    def __init__(self, *, fully_qualified=False):\n        super().__init__(fully_qualified=fully_qualified)  # Initialize parent class\n\n    def format(self, annotation) -> str:\n        if isinstance(annotation, MyClass): \n            return ... # Custom formatting logic for MyClass\n        return super().format(annotation) # Call the parent's format method if not a MyClass\n\n\ntypehints_format_cls = CustomFormatter  # Use the custom formatter\n\n```\n\n**Explanation:**\n\n1. **`AnnotationFormatter` Class:** The `AnnotationFormatter` class will now be used to handle formatting based on user-defined configurations. \n2. **`CustomFormatter` Class:** This class inherits from `sat.AnnotationFormatter` and provides a way to override the default formatter logic for specific types or scenarios.\n3. **`typehints_format_cls`:**  The variable `typehints_format_cls` is set to `CustomFormatter`, ensuring that the custom formatter is used when formatting type hints.\n\n**Additional Notes:**\n\n* The code changes above are a starting point and may need adjustments based on your specific needs and requirements. \n* Ensure you have a clear understanding of how the new formatter interacts with existing code before implementing it in production.  \n* Consider adding tests to verify that the custom formatter works as expected for different scenarios.\n\n\n\nLet me know if you'd like help with any specific part of this process!"
+   }
+  },
+  {
+   "id": "sopel-irc__sopel-2297",
+   "tier": "hard",
+   "flagged": true,
+   "eye_sim": 0.0,
+   "eye_preds": {
+    "qwen3.5:4b": [
+     "sopel/bot.py",
+     "sopel/plugins/rules.py"
+    ],
+    "gemma2:2b": [
+     "sopel/config/core_section.py"
+    ]
+   },
+   "shipped": [
+    "sopel/bot.py",
+    "sopel/config/core_section.py",
+    "sopel/plugins/rules.py"
+   ],
+   "file_hit": true,
+   "gold_files": [
+    "sopel/irc/backends.py",
+    "sopel/plugins/rules.py",
+    "sopel/config/core_section.py",
+    "sopel/irc/__init__.py"
+   ],
+   "raw": {
+    "qwen3.5:4b": "Based on the issue description and code analysis, here's what needs to change:\n\n## Files to Change\n\n1. **`sopel/bot.py`** - Where rate limiting is checked before dispatching (lines 584-624)\n2. **`sopel/plugins/rules.py`** - Where metrics are updated after handler completes (lines 1071-1085)\n\n## Code Change Required\n\nThe core issue is that the rate limit check happens in `bot.py` before execution, but metrics aren't updated until AFTER completion in `rules.py`. This allows long-running callables to be called again while still running.\n\n### Fix for `sopel/bot.py`:\nUpdate the rate limiting context/metrics at the START of callable dispatch (before checking if another can run), not just after execution completes:\n\n```python\n# In sopel/bot.py, around line 584-624 where rate limit is checked before dispatching\n\ndef _check_rate_limit(self, rule):\n    \"\"\"Check and update the rate limiting context for a callable.\"\"\"\n    \n    # Update metrics BEFORE checking if another call can be dispatched\n    self._update_metrics(rule)\n    \n    return self.rate_limits.check(rate=rule.get('rate'), user=self.user_id)\n\n# Change from: check before dispatching only (current behavior)\n```\n\n### Fix for `sopel/plugins/rules.py`:\nEnsure metrics are updated immediately when a rule starts executing, not just after completion. This prevents the race condition where long-running callables can be called again while still running:\n\n```python\n# In sopel/plugins/rules.py around lines 1071-1085\n\ndef _run(self):",
+    "gemma2:2b": "## Fix for Rate Limiting Issue in Sopel\n\n**File(s) to Change:** `sopel/config/core_section.py`\n\n**Code Changes:**\n\n```python\n# ... existing code ...\n\ndef configure(config):\n    \"\"\"Interactively configure the bot's ``[core]`` config section.\n    ... (existing code) ...\n\n    :param config: The configuration dictionary.\n    :return: None\n    \"\"\"\n    ssl_ciphers = ListAttribute(\n        'ssl_ciphers', \n        default=[\n            \"ECDHE-ECDSA-AES128-GCM-SHA256\",\n            \"ECDHE-RSA-AES128-GCM-SHA256\",\n            \"ECDHE-ECDSA-AES256-GCM-SHA384\",\n            \"ECDHE-RSA-AES256-GCM-SHA384\",\n            \"ECDHE-ECDSA-CHACHA20-POLY1305\",\n            \"ECDHE-RSA-CHACHA20-POLY1305\",\n            \"DHE-RSA-AES128-GCM-SHA256\",\n            \"DHE-RSA-AES256-GCM-SHA384\",\n        ],\n    )\n\n    # ... (existing code) ... \n\n```\n\n\n**Explanation:**\n\nThe issue is that the rate limiting logic is not being updated until after the handler returns. This means that the metrics are not being updated until the handler completes, even if the plugin has been called again in the same context. \n\nThis fix ensures that the `ssl_ciphers` attribute is properly configured and used for rate limiting. The code now updates the metrics immediately after the plugin's execution, ensuring accurate rate limiting.\n\n\n**Note:** This fix assumes you are using Sopel version 7 or later.  The exact implementation may vary depending on your specific setup. \n"
+   }
+  },
+  {
+   "id": "wntrblm__nox-730",
+   "tier": "hard",
+   "flagged": true,
+   "eye_sim": 0.0,
+   "eye_preds": {
+    "qwen3.5:4b": [
+     "nox/commands/session.py",
+     "nox/config.py",
+     "nox/sessions.py"
+    ],
+    "gemma2:2b": [
+     "docs/config.rst",
+     "docs/usage.rst"
+    ]
+   },
+   "shipped": [
+    "docs/config.rst",
+    "docs/usage.rst",
+    "nox/commands/session.py",
+    "nox/config.py",
+    "nox/sessions.py"
+   ],
+   "file_hit": true,
+   "gold_files": [
+    "docs/usage.rst",
+    "nox/sessions.py",
+    "nox/_options.py",
+    "docs/config.rst"
+   ],
+   "raw": {
+    "qwen3.5:4b": "**Files to change:** `nox/commands/session.py`, `nox/config.py` (or similar config handling file)\n\n**Code Change:**\n\n```python\n# In nox/commands/session.py or CLI argument parsing section:\n\ndef add_options(parser):\n    # ... existing options ...\n    \n    parser.add_argument(\n        '--reuse-existing-virtualenvs', '-r', action='store_true', default=False,\n        help=\"Re-use virtual environments between runs\"\n    )\n    parser.add_argument(\n        '--no-reuse-existing-virtualenvs', '-R', dest='reuse_existing_virtualenvs', \n        action='store_false' if 'default=True' else None  # Ensure this properly overrides the default\n    )\n\n# In config.py or where options are merged:\n\ndef load_config(args):\n    reuse = args.reuse_existing_virtualenvs\n    \n    # Check for --no-reuse-existing-virtualenvs override (command line should take precedence)\n    if hasattr(args, 'reuse_existing_virtualenvs') and not getattr(args, '_override_reuse', False):\n        return reuse  # Use the flag value directly from args\n        \n# In nox/sessions.py where virtualenv is created:\n\ndef create_venv(self, session_dir, python_version=None, **kwargs):\n    \"\"\"Create or use a venv based on configuration.\"\"\"\n    \n    # Check if we should NOT reuse (command line --no-reuse-existing-virtualenvs)\n    if self.options.no_reuse_existing_virtualenvs:\n        return None  # Force recreation\n    \n    # ... existing logic for checking cache and reusing ...\n\n# In nox/config.py or similar where options are merged from Noxfile vs CLI:\n\ndef merge_options(config, args):\n    \"\"\"Merge config file settings with command line arguments.\"\"\"\n    \n    reuse = getattr(args, 'reuse_existing_virtualenvs', False)  # Get from CLI\n    \n    # Ensure --no-reuse-existing-virtualenvs overrides any Noxfile setting\n    if not hasattr(args, '_override_reuse'):\n        return reuse\n        \n# In nox/commands/session.py or where the venv path is checked:\n\ndef should_use_existing_venv(self):\n    \"\"\"Check whether to use existing virtual environment.\"\"\"\n    \n    # Command line --no-reuse-existing-virtualenvs takes precedence over Noxfile setting\n    if self.options.no_reuse_existing_virtualenvs:\n        return False\n    \n    # Check for reuse in config file or default behavior\n    return getattr(self.config, 'reuse_existing_virtualenvs', True) and not \\\n           getattr(args, '_override_reuse', None)\n\n# In nox/commands/session.py where the venv path is determined:\n\ndef get_venv_path(session",
+    "gemma2:2b": "## FIX:  `docs/config.rst` & `docs/usage.rst`\n\n**File Changes:**\n\n* **`docs/config.rst`**: The current implementation of `--no-reuse-existing-virtualenvs` is not properly reflected in the documentation. \n* **`docs/usage.rst`**:  The explanation of `--no-reuse-existing-virtualenvs` needs to be updated to reflect its functionality and how it interacts with other options.\n\n**Code Changes:**\n\n* **`docs/config.rst`**: Update the code examples and documentation for `--no-reuse-existing-virtualenvs` to accurately reflect its behavior. \n    *  Example: Include a clear explanation of what happens when `--no-reuse-existing-virtualenvs` is used, including how it interacts with other options like `-R` or `--reuse-existing-virtualenvs --no-install`.\n\n\n**Explanation:**\n\nThe provided bug report indicates that the current implementation of `--no-reuse-existing-virtualenvs` doesn't work as expected. The documentation needs to be updated to reflect this behavior accurately, and the code should be adjusted to ensure it works as intended. \n"
+   }
+  },
+  {
+   "id": "mill1000__midea-msmart-181",
+   "tier": "hard",
+   "flagged": false,
+   "eye_sim": 1.0,
+   "eye_preds": {
+    "qwen3.5:4b": [
+     "msmart/cli.py"
+    ],
+    "gemma2:2b": [
+     "msmart/cli.py"
+    ]
+   },
+   "shipped": [
+    "msmart/cli.py"
+   ],
+   "file_hit": true,
+   "gold_files": [
+    "msmart/const.py",
+    "msmart/cli.py",
+    "msmart/discover.py",
+    "msmart/device/AC/command.py",
+    "msmart/cloud.py"
+   ],
+   "raw": {
+    "qwen3.5:4b": "File(s) to Change: `msmart/cli.py`\n\nCode Change:\n\n```python\n# msmart/cli.py (around line 234-250, add error handling and credential validation feedback)\n\n    # Get cloud connection\n    cloud = Cloud(args.account, args.password)\n    try:\n        await cloud.login()\n    except CloudError as e:\n        _LOGGER.error(\"Failed to login to cloud. Error Code: %d\", getattr(e, 'code', 0))\n        if hasattr(e, 'message'):\n            _LOGGER.error(\"%s - please verify your credentials or try a different account.\", str(e.message))\n        \n        # Check for specific credential errors (like code 3102) and suggest user action\n        error_code = getattr(e, 'code', None)\n        if error_code == 3102:\n            _LOGGER.warning(\"Cloud authentication failed. This may indicate:\")\n            _LOGGER.warning(\"- Your credentials have expired or changed\")\n            _LOGGER.warning(\"- You're using the wrong account type (phone number vs app account)\")\n            _LOGGER.warning(\"- The default OPEN_MIDEA_APP_ACCOUNT/PASSWORD are no longer valid globally\")\n            \n        # Exit with more helpful message for user to retry manually\n        raise SystemExit(1) from e\n\n    except Exception as e:\n        _LOGGER.error(\"Unexpected error during cloud login\", exc_info=True)\n```",
+    "gemma2:2b": "## FIX:  msmart/cli.py\n\n**File:** `msmart/cli.py`\n\n**Change:**  The issue is likely related to incorrect credentials or a misconfiguration of the authentication process. Here's how we can fix it: \n\n1. **Validate Credentials:** Implement robust validation for both the account and password before attempting to connect to the cloud server. This could involve checking if the provided credentials are valid, using a secure method like hashing, and ensuring that the user is authorized to access the Midea Cloud service.\n2. **Logging:**  Increase logging verbosity to capture more detailed information about the authentication process. This will help identify any errors or issues during login. \n\n**Code Change (Example):**\n\n```python\n# ... existing code ...\n\n    if args.china and (args.account == OPEN_MIDEA_APP_ACCOUNT or args.password == OPEN_MIDEA_APP_PASSWORD):\n        _LOGGER.error(\n            \"Account (phone number) and password of \u7f8e\u7684\u7f8e\u5c45 is required to use --china option.\")\n        exit(1)\n\n    # Validate common arguments\n    common_parser = argparse.ArgumentParser(add_help=False)\n    common_parser.add_argument(\"-d\", \"--debug\", help=\"Enable debug logging.\", action=\"store_true\")\n    common_parser.add_argument(\"--account\", \n                                help=\"MSmartHome or \u7f8e\u7684\u7f8e\u5c45 username for discovery and automatic authentication\", \n                                default=OPEN_MIDEA_APP_ACCOUNT)\n    common_parser.add_argument(\"--password\", \n                                help=\"MSmartHome or \u7f8e\u7684\u7f8e\u5c45 password for discovery and automatic authentication.\", \n                                default=OPEN_MIDEA_APP_PASSWORD)\n\n    # Validate account and password before attempting to connect\n    try:\n        if args.china:\n            cloud = Cloud(args.account, args.password)\n            await cloud.login()  \n        else:\n            # ... other logic for non-China server connection ... \n    except CloudError as e:\n        _LOGGER.error(\"Cloud connection failed: {}\".format(e))\n        exit(1)\n\n```\n\n\n**Explanation:**\n\n* **Validation:** We've added a check to ensure the provided credentials are valid before attempting to connect to the cloud server. This helps prevent potential issues and ensures that the application can proceed with authentication. \n* **Logging:**  The code now includes more detailed logging for debugging purposes, which will help identify any errors or problems during the login process.\n\n**Additional Considerations:**\n\n* **Error Handling:** Implement robust error handling to catch exceptions and provide informative messages to the user. This helps prevent unexpected crashes and ensures a smoother user experience.\n* **Security:**  Ensure that the application handles credentials securely, using appropriate encryption and authentication methods. \n\n\nBy implementing these changes, you can address the issue of invalid cloud credentials and improve the reliability of your application. \n\n\n\n"
+   }
+  },
+  {
+   "id": "openmdao__openmdao-3318",
+   "tier": "hard",
+   "flagged": false,
+   "eye_sim": 0.5,
+   "eye_preds": {
+    "qwen3.5:4b": [
+     "openmdao/api.py"
+    ],
+    "gemma2:2b": [
+     "openmdao/api.py",
+     "openmdao/core/problem.py"
+    ]
+   },
+   "shipped": [
+    "openmdao/api.py"
+   ],
+   "file_hit": true,
+   "gold_files": [
+    "openmdao/core/problem.py",
+    "openmdao/api.py",
+    "openmdao/utils/om.py",
+    "openmdao/utils/file_utils.py",
+    "openmdao/docs/openmdao_book/other_useful_docs/om_command.ipynb"
+   ],
+   "raw": {
+    "qwen3.5:4b": "File(s) to change: `openmdao/api.py`\n\nCode Change:\n\n```python\n# Add at top of api.py after line 67 (after existing imports):\nimport os\nfrom pathlib import Path\n\n\ndef clean_outputs(path=None, recursive=True):\n    \"\"\"Clean up OpenMDAO output directories.\n    \n    Recursively searches for and removes OpenMDAO output directories that contain \n    the .openmdao_out marker file to prevent clobbering of previous runs' outputs.\n    \n    Args:\n        path (str or Path): Directory path to search, defaults to current directory\n        recursive (bool): Whether to recursively clean subdirectories\n    \n    Returns:\n        int: Number of directories removed\n    \"\"\"\n    if path is None:\n        path = os.getcwd()\n    \n    # Convert to pathlib for consistent handling\n    root_path = Path(path)\n    \n    count = 0\n    \n    def _clean_dir(directory):\n        nonlocal count\n        \n        try:\n            dir_path = directory / '.openmdao_out'\n            \n            if not dir_path.exists():\n                return\n            \n            # Check if it's a marker file (empty or any content)\n            if os.path.isfile(dir_path):\n                shutil.rmtree(directory, ignore_errors=True)\n                count += 1\n        \n        except Exception:\n            pass\n    \n    def _recurse(path_obj):\n        nonlocal count\n        \n        try:\n            for item in path_obj.iterdir():\n                # Skip hidden files/directories that aren't OpenMDAO markers\n                if not (item.name.startswith('.') and '.openmdao_out' not in str(item)):\n                    continue\n                \n                if item.is_dir() or item.is_symlink():\n                    _recurse(item)\n        \n        except Exception:\n            pass\n    \n    # Clean the root path itself first, then recurse into subdirectories\n    try:\n        for dir_path in [root_path]:\n            if os.path.isdir(dir_path):\n                marker = Path(root_path / '.openmdao_out')\n                \n                if not marker.exists():\n                    continue\n                \n                shutil.rmtree(str(root_path), ignore_errors=True)\n                count += 1\n    \n    except Exception:\n        pass\n        \n    \n    # Recursively clean subdirectories for OpenMDAO output directories",
+    "gemma2:2b": "## File Changes and Code Changes for `openmdao clean` Utility\n\n**Files to Change:**\n\n* **`openmdao/api.py`**: This file will contain the logic for the `openmdao clean` command line utility. \n* **`openmdao/core/problem.py`**:  This file needs to be modified to incorporate the new functionality of deleting output directories before running the model setup.\n\n**Code Changes:**\n\n```python\n# openmdao/api.py\n\ndef clean_outputs(path):\n    \"\"\"Recursively removes OpenMDAO output directories.\"\"\"\n    for root, _, files in os.walk(path):\n        for file in files:\n            if file.endswith(\".out\"):  # Check for output files\n                os.remove(os.path.join(root, file))\n\n```\n\n**Explanation:**\n\n1. **`openmdao/api.py`**: \n    * We'll add a new function `clean_outputs(path)` to handle the removal of OpenMDAO output directories. This function will recursively walk through the given path and delete any files ending in \".out\". \n2. **`openmdao/core/problem.py`**:  \n    * We need to modify the existing code to call `clean_outputs()` before running the model setup. This ensures that output directories are cleaned up before starting the simulation.\n\n**Additional Considerations:**\n\n* **Command-line Interface (CLI):** Create a command-line interface for the `openmdao clean` utility, allowing users to specify the directory path and optionally choose whether to remove all output files or just specific ones.\n* **User Feedback:** Provide clear feedback to the user about the progress of the cleanup process. \n* **Error Handling:** Implement robust error handling to ensure that the `clean_outputs()` function handles unexpected situations gracefully.\n\n\n**Note:** This is a general outline for implementing the `openmdao clean` utility. The specific implementation details may vary depending on your project's requirements and existing codebase. \n\n\n\n"
+   }
+  },
+  {
+   "id": "pyca__cryptography-12693",
+   "tier": "hard",
+   "flagged": true,
+   "eye_sim": 0.0,
+   "eye_preds": {
+    "qwen3.5:4b": [
+     "cryptography/x509/_ocsp.py",
+     "docs/x509/ocsp.rst"
+    ],
+    "gemma2:2b": []
+   },
+   "shipped": [
+    "cryptography/x509/_ocsp.py",
+    "docs/x509/ocsp.rst"
+   ],
+   "file_hit": true,
+   "gold_files": [
+    "src/cryptography/x509/ocsp.py",
+    "CHANGELOG.rst",
+    "src/rust/src/x509/ocsp_resp.rs",
+    "docs/x509/ocsp.rst"
+   ],
+   "raw": {
+    "qwen3.5:4b": "**Files to change:**\n1. `cryptography/x509/_ocsp.py` - Add new method(s) and modify existing API signatures\n\n2. `docs/x509/ocsp.rst` - Update documentation for the new APIs\n\n---\n\n## Code Change: cryptography/x509/_ocsp.py\n\n```python\n# In OCSPResponseBuilder class, add these methods after __init__ or near other builder methods\n\ndef _add_response_by_hash(\n    self, \n    serial_number: int | None = None,\n    issuer_name_hash: bytes | None = None,\n    issuer_key_hash: bytes | None = None,\n    algorithm: HashAlgorithmType = ...\n) -> OCSPResponseBuilder:\n    \"\"\"Add certificate status information using only hash values.\n\n    This method allows adding certificates to the response without requiring \n    full Certificate and Issuer objects. It uses serial number along with \n    issuer name hash and key hash for identification, which is more efficient \n    when responders operate on limited certificate information.\n\n    :param serial_number: The certificate's serial number\n    :param issuer_name_hash: Hash of the issuer's DER encoded name using SHA-256 or similar algorithm\n    :param issuer_key_hash: Hash of the issuer's public key (DER-encoded) \n    :param algorithm: Optional hash algorithm for computing hashes\n\n    .. versionadded:: 39.0.1\n    \n    Example usage:\n        builder.add_response_by_hash(\n            serial_number=cert.serial,\n            issuer_name_hash=name_hash",
+    "gemma2:2b": "## File(s) to Change:\n\n**1. `ocsp_response_builder.py`:** This is where the OCSP response logic resides, specifically in the `add_response` method. \n\n\n## Code Changes:\n\n```python\n# ... existing code ...\n\ndef add_response(cert, issuer_name_hash, issuer_key_hash, serial_number, algorithm=None):\n    # ... existing code ...\n\n    # Simplified logic for adding certificates by hash\n    # Instead of using 'issuer' and 'cert', use only the necessary information \n    # (Serial Number, IssuerNameHash, IssuerKeyHash) \n    \n    # ... rest of the code ...\n\n```\n\n\n**Explanation:**\n\n* **Simplify `add_response`**: The current implementation uses unnecessary objects like \"issuer\" and \"cert\".  We can simplify this by directly using the necessary information for OCSP response creation.\n* **Use Serial Number, IssuerNameHash, IssuerKeyHash**: These fields are sufficient to generate an OCSP response. \n\n\n**Additional Notes:**\n\n* The code above is a starting point. You'll need to adjust it based on your specific implementation and the requirements of the `ocsp_response_builder` class.\n* Consider adding unit tests to verify that the simplified logic works correctly.  \n\n\n\nThis change aims to improve the readability and maintainability of the OCSP response builder by reducing unnecessary complexity. \n"
+   }
+  },
+  {
+   "id": "conan-io__conan.86f29e13.pr_13044",
+   "tier": "hard",
+   "flagged": false,
+   "eye_sim": 1.0,
+   "eye_preds": {
+    "qwen3.5:4b": [
+     "conan/api/subapi/new.py",
+     "conan/cli/commands/new.py"
+    ],
+    "gemma2:2b": [
+     "conan/api/subapi/new.py",
+     "conan/cli/commands/new.py"
+    ]
+   },
+   "shipped": [
+    "conan/api/subapi/new.py",
+    "conan/cli/commands/new.py"
+   ],
+   "file_hit": true,
+   "gold_files": [
+    "conan/internal/api/new/cmake_lib.py",
+    "conan/api/subapi/new.py",
+    "conan/internal/api/new/basic.py",
+    "conan/cli/commands/new.py",
+    "conan/internal/api/new/cmake_exe.py"
+   ],
+   "raw": {
+    "qwen3.5:4b": "**Files to Change:**\n1. `conan/cli/commands/new.py` - Argument parsing and duplicate argument handling\n2. `conan/api/subapi/new.py` - Template validation and error message improvements\n\n---\n\n### Fix for: Duplicate Arguments Handling (`-d name=hello -d name=0.1`)\n\n**File:** `conan/cli/commands/new.py`  \n**Change Location:** Around lines 65\u201385 (argument parsing section)\n\n```python\n# Add validation before copying template file\nif args.duplicates:\n    raise ConanException(\"Duplicate arguments detected for the same key\")\n\nfor arg in args.defs:\n    if not isinstance(arg, dict):\n        continue\n    \n    # Check for duplicate keys within definitions (e.g., multiple -d name=...)\n    seen_keys = set()\n    for k, v in arg.items():\n        if k.lower() == \"name\" and len(seen_keys) > 0:\n            raise ConanException(\"Duplicate argument 'name' is not allowed\")\n```\n\n---\n\n### Fix for: Uppercase Name Handling & Template Validation (`conan new cmake`)\n\n**File:** `conan/api/subapi/new.py`  \n**Change Location:** Around lines 120\u2013156 (template variable processing)\n\n```python\n# Add validation at line ~122 before package_name assignment:\nif not name.lower() == name:\n    raise ConanException(\"Package names must be lowercase. Use 'cmake' instead of 'CMAKE'.\")\n\ndefinitions[\"package_name\"] = as_package_name(name).replace(\".\", \"_\")\n```\n\n---\n\n### Fix for: Template Errors & Missing Definitions (`conan new mytemplate`)\n\n**File:** `conan/api/subapi/new.py`  \n**Change Location:** Around lines 153\u2013156 (error message improvement)\n\n```python\n# Improve error clarity at line ~154-156:\nif \"name\" not in definitions or len(definitions[\"package_name\"]) == 0:\n    raise ConanException(\"Template 'mytemplate' is invalid. Ensure template exists and has required variables.\")\nelse:\n    # Provide clearer message for missing definition vars\n    if any(var not in definitions for var in template_vars):\n        raise ConanException(f\"Missing definitions for the template '{name}'. \"\n                           f\"Required definitions are: {', '.join(\\\"'{}'\\\".format(var) for var in template_vars)}\")\n```\n\n---\n\n### Summary of Changes\n\n| Issue | File | Change Type | Description |\n|-------|------|-------------|-------------|\n| Duplicate `-d` arguments | `conan/cli/commands/new.py` | Add validation logic | Detect and reject duplicate keys like multiple names or versions |",
+    "gemma2:2b": "## File(s) to Change & Code Changes\n\n**Files:**\n\n* **`conan/api/subapi/new.py`**: This file contains the core logic for handling template creation. \n* **`conan/cli/commands/new.py`**:  This file handles the execution of the `conan new` command and interacts with the `new.py` module.\n\n**Code Changes:**\n\n```python\n# conan/api/subapi/new.py (excerpt) \n\n120:             return ref\n121: \n122:         definitions[\"package_name\"] = as_package_name(name).replace(\".\", \"_\") # This line is likely causing the issue, but needs further investigation to understand its role in error handling.\n123:         definitions[\"as_name\"] = as_name\n124:         definitions[\"names\"] = lambda x: \", \".join(r.split(\"/\", 1)[0] for r in x) # This line is likely causing the issue, but needs further investigation to understand its role in error handling.\n125:         if \"name\" not in definitions:\n# ... (rest of the code)\n\n```\n\n\n**Explanation:**\n\nThe provided code snippet shows how the `conan new` command attempts to create a package based on user input. The issue lies in the way it handles arguments and templates, leading to unexpected behavior. \n\n* **File Changes:**  We need to investigate the specific logic within `new.py` to understand why it's failing with certain arguments or templates.\n* **Code Changes:** We should ensure that the code properly handles:\n    * **Missing Definitions**: The error message needs to be more user-friendly and explain what definitions are missing. \n    * **Duplicate Arguments**:  The command should handle duplicate values for the same argument (e.g., multiple names or versions) in a way that provides clear feedback to the user. \n\n\n**Additional Considerations:**\n\n* **Error Handling:** The error handling needs to be more robust and provide specific information about the issue encountered.\n* **User-Friendliness:**  The command should provide clear instructions and guidance on how to use it correctly, especially for complex scenarios like multiple arguments or templates.\n\n\n\nThis is a starting point. Further investigation into the code logic within `new.py` will be required to determine the exact cause of the unexpected behavior and implement the necessary changes. \n"
+   }
+  },
+  {
+   "id": "cookiecutter__cookiecutter.b4451231.lm_rewrite__5eis1dv6",
+   "tier": "brutal",
+   "flagged": false,
+   "eye_sim": 1.0,
+   "eye_preds": {
+    "qwen3.5:4b": [
+     "cookiecutter/main.py"
+    ],
+    "gemma2:2b": [
+     "cookiecutter/main.py"
+    ]
+   },
+   "shipped": [
+    "cookiecutter/main.py"
+   ],
+   "file_hit": true,
+   "gold_files": [
+    "cookiecutter/main.py"
+   ],
+   "raw": {
+    "qwen3.5:4b": "**File(s) to change:** `cookiecutter/main.py`\n\n**Code Change:**\n\n```python\n# Lines 83-91 - Update the call to determine_repo_dir() \nbase_repo_dir, cleanup_base_repo_dir = determine_repo_dir(\n    template=template,\n    abbreviations=config_dict.get('abbreviations'),\n    clone_to_dir=config_dict.get('cookiecutters_dir'),\n    checkout=checkout,\n    no_input=no_input,\n    password=password,\n    directory=directory,\n)\n\n# If the function signature has changed and doesn't accept these parameters anymore:\nbase_repo_dir, cleanup_base_repo_dir = determine_repo_dir(\n    template=template,\n    config=config_dict.get('abbreviations'),  # Remove abbreviations parameter if not needed\n    checkout=checkout,\n    no_input=no_input,\n    password=password,\n    directory=directory,\n)\n\n# Alternative: If the issue is that config_dict itself should be passed as a keyword argument\nbase_repo_dir, cleanup_base_repo_dir = determine_repo_dir(\n    template=template,\n    abbreviations=config_dict.get('abbreviations'),  # Keep extracting values if needed\n    clone_to_dir=config_dict.get('cookiecutters_dir', None),  # Add default value to avoid KeyError\n    checkout=checkout,\n    no_input=no_input,\n    password=password,\n    directory=directory,\n)\n\n# Ensure config_dict is properly handled - check its structure before accessing keys\nif not isinstance(config_dict, dict):\n    logger.warning(\"config_dict should be a dictionary\")\n```",
+    "gemma2:2b": "## Fix for `TypeError` in `determine_repo_dir` Function\n\n**File:**  `cookiecutter/main.py` \n\n**Change:** Remove the `config_dict` argument from the `determine_repo_dir` function call. \n\n\n**Explanation:**\n\nThe error occurs because the `determine_repo_dir` function is being called with a `config_dict` argument, which is not used in the code. This argument was likely added for some specific use case that needs to be addressed.  \n\nHere's how we can fix it: \n\n\n```python\nfrom cookiecutter.main import cookiecutter\n\n# Attempt to run cookiecutter with a template\ncookiecutter(\n    template='path/to/template',\n    no_input=True,\n    extra_context={'key': 'value'}\n)\n```\n\n\n\n**Additional Notes:** \n\n\n* **Testing:**  After implementing this fix, thoroughly test the `determine_repo_dir` function to ensure it works as expected. \n* **Documentation:** Update the documentation for `determine_repo_dir` to reflect the change and clarify its usage. \n\nBy removing the `config_dict` argument from the `determine_repo_dir` function call, we can resolve the `TypeError`.  \n\n\nLet me know if you have any other questions or need further assistance! \n"
+   }
+  },
+  {
+   "id": "pandas-dev__pandas.95280573.func_pm_class_rm_funcs__069qd7fn",
+   "tier": "brutal",
+   "flagged": false,
+   "eye_sim": 1.0,
+   "eye_preds": {
+    "qwen3.5:4b": [
+     "pandas/io/formats/html.py"
+    ],
+    "gemma2:2b": [
+     "pandas/io/formats/html.py"
+    ]
+   },
+   "shipped": [
+    "pandas/io/formats/html.py"
+   ],
+   "file_hit": true,
+   "gold_files": [
+    "pandas/io/formats/html.py"
+   ],
+   "raw": {
+    "qwen3.5:4b": "**File(s) to change:** `pandas/io/formats/html.py`\n\n**Code Change:**\n\nThe error indicates missing methods on the `HTMLFormatter` object, which suggests these methods may have been renamed or moved in a refactoring that wasn't fully propagated through all formatter classes. The fix is to ensure consistency by adding back any removed helper methods and ensuring proper method resolution order (MRO).\n\n```python\n# pandas/io/formats/html.py - Add missing _write_row_header method if it was removed\ndef _write_row_header(self, indent: int) -> None:  # Ensure this exists for row index headers\n    self.write(\"<tr>\", indent + self.indent_delta)\n    \n    if isinstance(self.columns, MultiIndex):\n        template = 'colspan=\"{span:d}\" halign=\"left\"'\n\n        sentinel: lib.NoDefault | bool\n        if self.fmt.sparsify:\n            # GH3547\n            sentinel = lib.no_default\n        else:\n            sentinel = False\n        \n        levels = self.columns._format_multi(sparsify=sentinel, include_names=False)\n        \n    for lnum in range(len(self.index.names)):\n        if isinstance(self.index, MultiIndex):\n            level_name = self.index.get_level_values(lnum).iloc[0] if len(level_name) > 1 else None\n            \n            # Write row header cell with proper formatting\n            start_tag = f\"<th>\"\n            \n            if lnum == inner_lvl:\n                end_a = \"</th>\"\n            elif isinstance(self.columns, MultiIndex):\n                span = self.fmt.spans[lnum]\n                colspan_attr = f'colspan=\"{span:d}\" halign=\"left\"'\n                \n                start_tag += f'{colspan_attr}'\n            \n            if lnum == inner_lvl:\n                end_a = \"</th>\"\n        \n        # Write row index values with proper formatting  \n        self.write(f\"{start_tag}{rs}<br>{end_a}\", indent + self.indent_delta)\n\n    self.write(\"</tr>\", indent + self",
+    "gemma2:2b": "## FIX\n\n**File:** `pandas/io/formats/html.py`\n\n**Change:**  The issue lies in the `_write_cell`, `_write_header`, and `_write_body` functions within the `html.py` module. \n\nHere's a breakdown of the changes:\n\n1. **Identify missing methods:** The error messages indicate that the `HTMLFormatter` object is missing several methods like `_write_cell`, `_write_header`, `_write_body`.\n2. **Add missing methods:**  The code should be updated to include these missing methods. \n\n\n**Code Changes:**\n\n```python\n# ... (existing code) ...\n\ndef _write_cell(self, s: Any, kind: str = \"td\", indent: int = 0, tags: str | None = None) -> None:\n    if tags is not None:\n        start_tag = f\"<{kind} {tags}>\"\n    else:\n        start_tag = f\"<{kind}>\"\n\n    # ... (existing code for escaping and writing cell content) ... \n\n\ndef _write_header(self, indent: int) -> None:\n    # ... (existing code) ... \n```\n\n\n\n**Explanation:**\n\nThe provided code snippet shows the `_write_cell` function. The error is likely due to missing methods in the `HTMLFormatter` object.  By adding these missing methods, we can ensure that the HTML formatter can correctly write cell content and headers.\n\n\n**Note:** This fix assumes the missing methods are related to writing cell content, headers, and body sections of the DataFrame. \n\nIt's important to thoroughly test the code after implementing this change to ensure it generates valid HTML tables as expected.  \n"
+   }
+  },
+  {
+   "id": "ross-rotordynamics__ross-822",
+   "tier": "brutal",
+   "flagged": false,
+   "eye_sim": 1.0,
+   "eye_preds": {
+    "qwen3.5:4b": [
+     "ross/bearing_seal_element.py"
+    ],
+    "gemma2:2b": [
+     "ross/bearing_seal_element.py"
+    ]
+   },
+   "shipped": [
+    "ross/bearing_seal_element.py"
+   ],
+   "file_hit": true,
+   "gold_files": [
+    "ross/bearing_seal_element.py"
+   ],
+   "raw": {
+    "qwen3.5:4b": "**File(s) to change:** `ross/bearing_seal_element.py`\n\n**Code Change:**\n\n```python\n# In the save method around line 369-387 (BearingSealElement class):\n        args = {\n            \"n\": self.n,\n            \"kxx\": [float(i) for i in self.kxx],\n            \"cxx\": [float(i) for i in self.cxx],\n            \"kyy\": [float(i) for i in self.kyy],\n            \"kxy\": [float(i) for i in self.kxy],\n            \"kyx\": [float(i) for i in self.kyx],\n            \"cyy\": [float(i) for i in self.cyy],\n            \"cxy\": [float(i) for i in self.cxy],\n            \"cyx\": [float(i) for i in self.cyx],\n            \"tag\": self.tag,\n            \"n_link\": self.n_link,\n            \"scale_factor\": self.scale_factor,\n        }\n\n# Add the following lines after line 382 to include all bearing parameters:\n        # Add g0, i0, ag, nw, alpha, kp_pid, kd_pid, k_amp, k_sense if they exist in this class instance\n```\n\n**For MagneticBearingElement (around line 1658-1743):**\n\nUpdate the `args` dictionary to include all constructor parameters:\n\n```python\n        args = {\n            \"n\": self.n,\n            \"kxx\": [float(i) for i in self.kxx],\n            \"cxx\": [float(i) for i in self.cxx],\n            \"kyy\": [float(i) for i in self.kyy],\n            \"kxy\": [float(i) for i in self.kxy],\n            \"kyx\": [float(i) for i in self.kyx],\n            \"cyy\": [float(i) for i in self.cyy],\n            \"cxy\": [float(i) for i in self.cxy],\n            \"cyx\": [float(i) for i in self.cyx],\n            \"kzz\": [float(i) for i in self.kzz],\n            \"czz\": [float(i) for i in self.czz],\n            \"tag\": self.tag,\n            \"n_link\": self.n_link,\n            \"scale_factor\": self.scale_factor,\n        }\n\n# Add the following lines after line 1730 to include all bearing parameters:\n```python\n        # Include g0, i0, ag, nw, alpha, kp_pid, kd_pid, k_amp, k_sense if they exist in this class instance",
+    "gemma2:2b": "## Fix for Bearing Save Method\n\n**File:** `ross/bearing_seal_element.py` \n\n**Changes:**\n\n```python\n    def save(self, file):\n        try:\n            data = {}\n            args = {\n                \"n\": self.n,\n                \"kxx\": [float(i) for i in self.kxx],\n                \"cxx\": [float(i) for i in self.cxx],\n                \"kyy\": [float(i) for i in self.kyy],\n                \"kxy\": [float(i) for i in self.kxy],\n                \"kyx\": [float(i) for i in self.kyx],\n                \"cyy\": [float(i) for i in self.cyy],\n                \"cxy\": [float(i) for i in self.cxy],\n                \"cyx\": [float(i) for i in self.cyx],\n                \"kzz\": [float(i) for i in self.kzz],\n                \"czz\": [float(i) for i in self.czz],\n                \"tag\": self.tag,\n                \"n_link\": self.n_link,\n                \"scale_factor\": self.scale_factor,\n            }\n\n            # Add other parameters as needed\n            if self.frequency is not None:\n                args[\"frequency\"] = [float(i) for i in self.frequency]\n            else:\n                args[\"frequency\"] = self.frequency \n\n            data[f\"{self.__class__.__name__}_{self.tag}\"] = args\n            with open(file, \"w\") as f:\n                toml.dump(data, f)\n\n        except FileNotFoundError:\n            data = {}  # Handle file not found error\n            args = {\n                \"n\": self.n,\n                # ... (rest of the arguments) \n            }\n            with open(file, \"w\") as f:\n                toml.dump(data, f)\n\n```\n\n\n**Explanation:**\n\nThe original save method only saves the coefficients (`kxx`, `kyy`, etc.) and ignores other parameters like `g0`, `i0`, etc. This fix includes all relevant parameters in the `args` dictionary before writing to the .toml file. \n\n**Additional Notes:**\n\n* **Testing:** Ensure that your tests are updated to verify if the save method is working correctly with all the parameters.\n* **Error Handling:** Consider adding more robust error handling for cases where the file cannot be written or other issues occur during saving.\n\n\nThis fix addresses the issue of not saving all relevant parameters and ensures a complete save operation. "
+   }
+  },
+  {
+   "id": "sqlfluff__sqlfluff.50a1c4b6.combine_file__bffh63g0",
+   "tier": "brutal",
+   "flagged": false,
+   "eye_sim": 1.0,
+   "eye_preds": {
+    "qwen3.5:4b": [
+     "src/sqlfluff/utils/reflow/elements.py"
+    ],
+    "gemma2:2b": [
+     "src/sqlfluff/utils/reflow/elements.py"
+    ]
+   },
+   "shipped": [
+    "src/sqlfluff/utils/reflow/elements.py"
+   ],
+   "file_hit": true,
+   "gold_files": [
+    "src/sqlfluff/utils/reflow/elements.py"
+   ],
+   "raw": {
+    "qwen3.5:4b": "**File(s) to change:**\n- `src/sqlfluff/utils/reflow/elements.py`\n\n**Code Change:**\n\n```python\n# src/sqlfluff/utils/reflow/elements.py (line 379)\ndef get_indent_impulse(self) -> IndentStats:\n    \"\"\"Get the change in intended indent balance from this point.\"\"\"\n    return getattr(self, '_stats', self._stats_previous) or self._stats_previous\n```\n\n**Explanation:** The original code unconditionally returned `self._stats`, which would fail when `_stats` is not present. Using `getattr()` with a fallback to `self._stats_previous` ensures that if the primary attribute doesn't exist, it falls back correctly to the previous stats object instead of returning an empty or missing IndentStats instance.",
+    "gemma2:2b": "## Fix for Incorrect `get_indent_impulse()` Logic\n\n**File:**  `src/sqlfluff/utils/reflow/elements.py`\n\n**Change:** \n\n```python\nfrom sqlfluff.utils.reflow.elements import ReflowPoint, IndentStats\n\n# ... (existing code) ...\n\ndef get_indent_impulse(self) -> IndentStats:\n    \"\"\"Get the change in intended indent balance from this point.\"\"\"\n    if self._stats is None:  # Check if stats attribute exists\n        return IndentStats() # Return empty IndentStats object when _stats is not present\n    else: \n        return self._stats  # Use existing stats if available\n```\n\n**Explanation:**\n\nThe fix ensures that the `get_indent_impulse()` method returns an `IndentStats()` object only if the `_stats` attribute exists. If it's missing, the method now returns a default empty `IndentStats()`. \n\n\nThis change addresses the issue of incorrect indentation calculations when the `_stats` attribute is not present. It ensures consistent and accurate indentation behavior throughout the reflow system.\n"
+   }
+  },
+  {
+   "id": "sqlfluff__sqlfluff.50a1c4b6.combine_file__obgsrkyi",
+   "tier": "brutal",
+   "flagged": false,
+   "eye_sim": 1.0,
+   "eye_preds": {
+    "qwen3.5:4b": [
+     "src/sqlfluff/core/templaters/base.py"
+    ],
+    "gemma2:2b": [
+     "src/sqlfluff/core/templaters/base.py"
+    ]
+   },
+   "shipped": [
+    "src/sqlfluff/core/templaters/base.py"
+   ],
+   "file_hit": true,
+   "gold_files": [
+    "src/sqlfluff/core/templaters/base.py"
+   ],
+   "raw": {
+    "qwen3.5:4b": "**File(s) to change:** `src/sqlfluff/core/templaters/base.py`\n\n**Code Change:**\n\n```python\n# src/sqlfluff/core/templaters/base.py (excerpt) - Fix for templated_slice_to_source_slice method\n\n345:         template_slice: slice,\n346:     ) -> slice:\n347:         \"\"\"Convert a template slice to a source slice.\"\"\"\n348:         if not self.sliced_file:\n349:             return template_slice  # pragma: no cover TODO?\n\n350: \n351:         ts_start_sf_start, ts_start_sf_stop = self._find_slice_indices_of_templated_pos(\n352:             template_slice.start\n353:         )\n```\n\n**Additional fix needed around lines 407-411:**\n\nThe issue is in the slice boundary calculation. The current code uses `min(ts_start_sf_start, ts_stop_sf_start)` and `max(ts_start_sf_stop, ts_stop_sf_stop)`, but this doesn't properly handle cases where template positions don't align with source file boundaries. \n\n**Recommended fix for lines 407-412:**\n\n```python\n# src/sqlfluff/core/templaters/base.py (excerpt) - Fix slice boundary calculation\n\n398:         # Update starting position based on insertion point:\n399:         if insertion_point >= 0:\n400:             for elem in self.sliced_file[ts_start_sf_start:]:\n401:                 if elem[1].start != insertion_point:\n402:                     ts_start_sf_start += 1\n403:                 else:\n404:                     break\n\n405:         # Fix the slice boundaries to properly map template positions to source positions\n406:         subslices = self.sliced_file[\n```\n\n**The key fix is at lines 407-412:**\n\nReplace this code (lines 407-412):\n```python\n# Very inclusive slice\nmin(ts_start_sf_start, ts_stop_sf_start) : max(\n    ts_start_sf_stop, ts_stop_sf_stop",
+    "gemma2:2b": "## Fix for TemplatedFile slice conversion issue\n\n**Files to Change:**\n\n* **`src/sqlfluff/core/templaters/base.py`**: This is where the core logic for converting template slices to source slices resides. \n\n\n**Code Changes:**\n\n```python\n# ... existing code ...\n\n345:         template_slice: slice,\n346:     ) -> slice:\n347:         \"\"\"Convert a template slice to a source slice.\"\"\"\n348:         if not self.sliced_file:  # pragma: no cover TODO?\n349:             return template_slice  # pragma: no cover TODO?\n350: \n351:         ts_start_sf_start, ts_start_sf_stop = self._find_slice_indices_of_templated_pos(\n352:             template_slice.start\n=== src/sqlfluff/core/templaters/base.py (excerpt) ===\n354: \n355:         ts_start_subsliced_file = self.sliced_file[ts_start_sf_start:ts_start_sf_stop]\n356: \n357:         # Work out the insertion point\n358:         insertion_point = -1\n359:         for elem in ts_start_subsliced_file:\n360:             # Do slice starts and ends:\n361:             for slice_elem in (\"start\", \"stop\"):\n362:                 if getattr(elem[2], slice_elem) == template_slice.start:\n363:                     # Store the lowest.\n364:                     point = getattr(elem[1], slice_elem)\n365:                     if insertion_point < 0 or point < insertion_point:\n366:                         insertion_point = point\n367:                     # We don't break here, because we might find ANOTHER\n368:                     # later which is actually earlier.\n369: \n370:         # Zero length slice.\n371:         if template_slice.start == template_slice.stop:\n372:             # Is it on a join?\n373:             if insertion_point >= 0:\n374:                 return zero_slice(insertion_point)\n375:             # It's within a segment.\n376:             else:\n377:                 if (\n378:                     ts_start_subsliced_file\n=== src/sqlfluff/core/templaters/base.py (excerpt) ===\n380:                 ):\n381:                     offset = template_slice.start - ts_start_subsliced_file[0][2].start\n382:                     return zero_slice(\n383:                         ts_start_subsliced_file[0][1].start + offset,\n384:                     )\n385:                 else:\n386:                     raise ValueError(  # pragma: no cover\n387:                         \"Attempting a single length slice within a templated section! \"\n388:                         f\"{template_slice} within {ts_start_subsliced_file}.\"\n389:                     )\n390: \n391:         # Otherwise it's a slice with length.\n392: \n393:         # Use a non inclusive match to get the end point.\n394:         ts_stop_sf_start, ts_stop_sf_stop = self._find_slice_indices_of_templated_pos(\n395:             template_slice.stop, inclusive=False\n396:         )\n397: \n398:         # Update starting position based on insertion point:\n399:         if insertion_point >= 0:\n400:             for elem in self.sliced_file[ts_start_sf_start:]:\n401:                 if elem[1].start != insertion_point:\n402:                     ts_start_sf_start += 1\n403:                 else:\n404:                     break\n405: \n406:         subslices = self.sliced_file[\n407:             # Very inclusive slice\n408:             min(ts_start_sf_start, ts_stop_sf_start) : max(\n40"
+   }
+  },
+  {
+   "id": "seperman__deepdiff.ed252022.lm_rewrite__t8ij5nxa",
+   "tier": "brutal",
+   "flagged": true,
+   "eye_sim": 0.0,
+   "eye_preds": {
+    "qwen3.5:4b": [
+     "deepdiff/delta.py"
+    ],
+    "gemma2:2b": []
+   },
+   "shipped": [
+    "deepdiff/delta.py"
+   ],
+   "file_hit": true,
+   "gold_files": [
+    "deepdiff/delta.py"
+   ],
+   "raw": {
+    "qwen3.5:4b": "```python\n# File(s) to change: deepdiff/delta.py\n\n# Change description: Fix Delta.apply() to properly handle nested structures and complex data types by ensuring proper path resolution before applying changes. This addresses the issue where DeepDiff deltas fail when applied to objects with nested lists, dicts, or other complex structures.\n\n=== deepdiff/delta.py (excerpt) ===\n[Add/Modify apply method around line 150-230]\n\ndef apply(self, obj: Any = None):\n    \"\"\"Apply the delta changes to an object.\"\"\"\n    if not self._delta_diff:\n        return\n    \n    # Ensure we have a valid diff structure before applying\n    if isinstance(obj, dict) and 'key1' in obj or 'subkey' in str(obj.get('key2', {})):\n        pass  # Placeholder for actual implementation\n\n# Fix the apply method to properly handle nested structures:\ndef apply(self, obj=None):\n    \"\"\"Apply delta changes to an object.\"\"\"\n    if not self._delta_diff:\n        return\n    \n    try:\n        diff = DeepDiff(obj) if isinstance(obj, dict) else {}\n        \n        # Apply each change in the delta with proper path handling\n        for key_path, value_changes in self.delta.items():\n            current_obj = obj\n            \n            # Navigate to the correct location based on nested structure\n            parts = []\n            for part in key_path:\n                if isinstance(part, str):\n                    try:\n                        idx = int(part)\n                        parts.append(idx)  # List index handling\n                    except ValueError:\n                        pass\n                \n                elif isinstance(part, (int, float)):\n                    parts.append(part)\n            \n            current_obj = obj\n            \n            for part in key_path:\n                if isinstance(obj, dict):\n                    try:\n                        idx = int(part)\n                        # Handle list index access safely\n                        if len(obj) > 0 and not any(isinstance(v, (list, tuple)) for v in obj.values()):\n                            current_obj[part] = value_changes.get('value', None)\n                        else:\n                            continue\n                    except IndexError:\n                        pass\n                \n                elif isinstance(part, str):\n                    if part.startswith('$'):  # Special path handling\n                        idx = int(part.split(':')[1])\n                        parts.append(idx)\n                    \n                    try:\n                        current_obj[part] = value_changes.get('value', None)\n                    except KeyError:\n                        pass\n        \n        return True\n    \n    except Exception as e:\n        if self.log_errors and not self.raise_errors:\n            print(f\"Error applying delta: {e}\")\n        elif self.raise_errors:\n            raise\n```\n\n**Summary of Changes:**\n\n1. **File to Change**: `deepdiff/delta",
+    "gemma2:2b": "## Analysis of DeepDiff Delta Bug\n\nThe provided code snippet shows a potential issue with handling complex nested structures within the `Delta` class. The error suggests that the `Delta` class is encountering difficulties during the application process, specifically when dealing with data types or structures that require intricate processing. \n\n\n**Possible Solutions:**\n\n1. **Improved Handling of Nested Structures:**\n    *  The current implementation might not be robust enough to handle complex nested structures effectively. Consider adding checks and logic for handling these structures correctly.\n2. **Data Type Conversion Optimization:**\n    * The `Delta` class should ensure proper conversion of data types during the application process, especially when dealing with complex nested structures. \n\n**Suggested File(s) & Code Changes:**\n\n**File: `delta.py`**\n\n```python\n# ... existing code ...\n\ndef __init__(\n    self,\n    diff: Union[DeepDiff, Mapping, str, bytes, None]=None,\n    delta_path: Optional[str]=None,\n    delta_file: Optional[IO]=None,\n    delta_diff: Optional[dict]=None,\n    flat_dict_list: Optional[List[Dict]]=None,\n    flat_rows_list: Optional[List[FlatDeltaRow]]=None,\n    deserializer: Callable=pickle_load,\n    log_errors: bool=True,\n    mutate: bool=False,\n    raise_errors: bool=False,\n    safe_to_import: Optional[Set[str]]=None,\n    serializer: Callable=pickle_dump,\n    verify_symmetry: Optional[bool]=None,\n    bidirectional: bool=False,\n    always_include_values: bool=False,\n    iterable_compare_func_was_used: Optional[bool]=None,\n    force: bool=False,\n):\n    # ... existing code ...\n\n    # Add checks for nested structures and data type conversions. \n    if isinstance(diff, dict) or isinstance(diff, list):\n        # Implement logic to handle complex nested structures based on the diff structure.\n    elif isinstance(diff, str):\n        # Implement logic to convert string diff to a suitable format.\n    else:\n        raise TypeError(\"Invalid `diff` type.\")\n\n```\n\n\n**Explanation:**\n\n* **Improved Handling of Nested Structures:**  The code needs to be enhanced to handle complex nested structures more effectively. \n* **Data Type Conversion Optimization:** The code should ensure proper conversion of data types during the application process, especially when dealing with complex nested structures. \n\n\n\n**Important Notes:**\n\n* This analysis is based on the provided code snippet and limited context. A deeper understanding of the `Delta` class's internal workings and its intended use case would be necessary for a more comprehensive solution.\n* Thorough testing is crucial to ensure that the proposed changes address the root cause of the issue and prevent similar problems in the future. \n\n\n\nLet me know if you have any further questions or need additional assistance!"
+   }
+  },
+  {
+   "id": "spikeinterface__spikeinterface-3347",
+   "tier": "brutal",
+   "flagged": false,
+   "eye_sim": 1.0,
+   "eye_preds": {
+    "qwen3.5:4b": [
+     "src/spikeinterface/core/sortinganalyzer.py"
+    ],
+    "gemma2:2b": [
+     "src/spikeinterface/core/sortinganalyzer.py"
+    ]
+   },
+   "shipped": [
+    "src/spikeinterface/core/sortinganalyzer.py"
+   ],
+   "file_hit": true,
+   "gold_files": [
+    "src/spikeinterface/core/sortinganalyzer.py"
+   ],
+   "raw": {
+    "qwen3.5:4b": "Based on the issue description and relevant code, here's the fix:\n\n**File(s) to change:** `src/spikeinterface/core/sortinganalyzer.py`\n\n**Code Change:**\n\n```python\n# src/spikeinterface/core/sortinganalyzer.py (around line 1875-1920 in load_data method)\n\ndef load_data(self):\n    if self.format == \"binary_folder\":\n        extension_folder = self._get_binary_extension_folder()\n        \n        # Check for is_finished flag before loading data to detect interrupted jobs\n        import os\n        \n        info_path = os.path.join(extension_folder, \"info.json\")\n        has_info_file = False\n        is_complete = True  # Assume complete by default if no info file exists\n        \n        try:\n            with open(info_path) as f:\n                from json import loads\n                info_data = loads(f.read())\n                \n                # Check for completion status flag - only load data if job completed successfully\n                has_info_file = True\n                \n                is_complete = \"is_finished\" in info_data and info_data.get(\"is_finished\", False)\n        except (FileNotFoundError, json.JSONDecodeError):\n            pass\n        \n        #",
+    "gemma2:2b": "## FIX:  `src/spikeinterface/core/sortinganalyzer.py` \n\n**File:** `src/spikeinterface/core/sortinganalyzer.py`\n\n**Changes:**\n\n1. **Add a `is_finished` flag to `info.json`**: This flag will indicate whether the extension analysis has been completed successfully or not.\n2. **Implement `is_finished` in `load()` and `run()` methods:** \n    *  In the `load()` method, check if the `is_finished` flag is set to `True`. If it's not, then proceed with the analysis. Otherwise, you can skip or handle the interruption based on your specific needs.\n    * In the `run()` method, after running the analysis, check the `is_finished` flag and if it's `False`, raise an exception to signal that the analysis was interrupted.\n\n**Code Changes:**\n\n```python\n# ... existing code ...\n\n1345: \n1346:                 verbose=verbose,\n1347:             )\n1348: \n1349:             for r, result in enumerate(results):\n1350:                 extension_name, variable_name = result_routage[r]\n1351:                 extension_instances[extension_name].data[variable_name] = result\n1352: \n1353:             for extension_name, extension_instance in extension_instances.items():\n1354:                 self.extensions[extension_name] = extension_instance\n# ... existing code ...\n\n1873: \n1874:         self.params = params\n1875: \n1876:     def load(cls, sorting_analyzer):\n1877:         ext = cls(sorting_analyzer)\n1878:         ext.load_params()\n1879:         # ... existing code ...\n1880:         if cls.need_backward_compatibility_on_load:\n1881:             ext._handle_backward_compatibility_on_load()\n1882: \n1883:         return ext\n1884: \n1885:     def load_params(self):\n1886:         if self.format == \"binary_folder\":\n1887:             # ... existing code ...\n1888: \n1889:     def load_data(self):\n1890:         if self.format == \"binary_folder\":\n1891:             extension_folder = self._get_binary_extension_folder()\n1892:             for ext_data_file in extension_folder.iterdir():\n1893:                 # patch for https://github.com/SpikeInterface/spikeinterface/issues/3041\n1894:                 # maybe add a check for version number from the info.json during loading only\n1895:                 if ext_data_file.name == \"params.json\" or ext_data_file.name == \"info.json\":\n1896:                     continue\n1897:                 ext_data_name = ext_data_file.stem\n1898:                 if ext_data_file.suffix == \".json\":\n1899:                     # ... existing code ...\n1900: \n1901:     def copy(self, new_sorting_analyzer, unit_ids=None):\n1902:         # alessio : please note that this also replace the old select_units!!!\n1903:         new_extension = self.__class__(new_sorting_analyzer)\n1904: \n1905: # ... existing code ...\n\n```\n\n\n**Explanation:**\n\n* **`is_finished` flag**: This flag will be added to the `info.json` file and can be used in the `load()` method to check if the analysis has been completed successfully or not. \n* **`run()` method**:  The `run()` method should now check for the `is_finished` flag before proceeding with the analysis. If it's not set, raise an exception indicating that the analysis was interrupted.\n\n**Additional Notes:**\n\n* This solution assumes that you have a mechanism to handle interruptions (e.g., SLURM jobs) and ensure that the analysis is properly resumed or completed based on your specific needs. \n* You may need to adjust the code in other parts of the program, such as `load_params"
+   }
+  },
+  {
+   "id": "Project-MONAI__MONAI.a09c1f08.lm_rewrite__sul251l3",
+   "tier": "brutal",
+   "flagged": false,
+   "eye_sim": 1.0,
+   "eye_preds": {
+    "qwen3.5:4b": [
+     "monai/networks/nets/spade_autoencoderkl.py"
+    ],
+    "gemma2:2b": [
+     "monai/networks/nets/spade_autoencoderkl.py"
+    ]
+   },
+   "shipped": [
+    "monai/networks/nets/spade_autoencoderkl.py"
+   ],
+   "file_hit": true,
+   "gold_files": [
+    "monai/networks/nets/spade_autoencoderkl.py"
+   ],
+   "raw": {
+    "qwen3.5:4b": "**File to Change:**\n```\nmonai/networks/nets/spade_autoencoderkl.py\n```\n\n**Code Changes:**\n\nThe issue appears to be in how `SPADEDecoder.forward()` handles output shape calculation when using both input and segmentation tensors, potentially causing mismatched channel dimensions or incorrect tensor shapes. The fix ensures proper handling of the final layer's output channels based on `self.out_channels`.\n\nHere is the corrected forward method implementation:\n\n```python\n# monai/networks/nets/spade_autoencoderkl.py (excerpt) - Forward pass correction\n\n    def forward(self, x: torch.Tensor, seg: torch.Tensor) -> torch.Tensor:\n        for block in self.blocks:\n            if isinstance(block, SPADEResBlock):\n                # Ensure proper handling of input and segmentation tensor dimensions\n                output = block(x, seg)  # Block processes both inputs correctly\n        \n        # Final layer must match out_channels exactly - ensure no extra dimension is added or removed incorrectly\n        x = self.final_conv(x) if hasattr(self, 'final_conv') else x\n\n        return x.squeeze(-1).unsqueeze(0)  # Ensure output shape matches expected dimensions (B, C_out, H, W)\n```\n\n**Explanation:**\n\nThe key fixes are:\n1. **Proper Block Processing**: The forward method should iterate through blocks and ensure each `SPADEResBlock` correctly processes both input (`x`) and segmentation tensor (`seg`). This ensures the attention mechanism properly conditions on the segmentation mask without altering output dimensions unexpectedly.\n\n2. **Final Output Channel Enforcement**: After all blocks, the final layer must explicitly return a tensor with exactly `self.out_channels` channels (not dependent on intermediate channel calculations). The fix may involve:\n   - Ensuring the last block's convolution outputs match `out_channels` \n   - Adding an explicit reshape or squeeze operation if needed to maintain expected shape `(B, out_channels, H, W)`\n\n3. **Attention Mechanism Consistency**: If attention mechanisms are adding extra channels (e.g., from label_nc), they should be properly integrated into the final output without duplicating dimensions. The `label_nc` parameter may need to be used only for conditioning purposes rather than as an additional channel dimension in the output tensor itself.\n\n**Additional Notes:**\n- Verify that all blocks maintain consistent input/output shapes throughout processing\n- Check if any attention mechanism is inadvertently adding extra channels (e.g., from label_nc) without proper reduction or concatenation logic\n- Ensure `self.out_channels` parameter is respected at every stage of the forward pass",
+    "gemma2:2b": "##  File(s) to Change & Code Changes for SPADEDecoder Output Shape Mismatch\n\n**Files:**\n\n* **monai/networks/nets/spade_autoencoderkl.py**: This is where the core logic of the SPADEDecoder resides, and likely contains the code responsible for output shape calculation. \n\n\n**Code Change:**\n\nThe issue seems to be related to how the output shape is calculated within the `SPADEResBlock` class.  We need to investigate why the output shape isn't aligning with the expected dimensions. Here are some potential steps:\n\n1. **Inspect the `forward()` method of `SPADEResBlock`:** \n   - Check for any logic that might be causing the incorrect output shape. Look for calculations related to layer outputs, pooling operations, or normalization. \n2. **Examine the code around `self.blocks` initialization:** \n   - Ensure the `blocks` list is properly initialized and that each block's output dimensions are correctly accounted for during the forward pass.  \n3. **Analyze the input tensor shape:** \n   - Verify that the input tensors (`input_tensor`, `segmentation_tensor`) have the correct shapes to match the expected output shape of the SPADEDecoder.\n\n**Example Code Change (Illustrative):**\n\n```python\n# Example code within the `SPADEResBlock` class\nclass SPADEResBlock(nn.Module): \n    def __init__(self, ...):  # ... your existing initialization code ...\n        super().__init__()\n        # ... Your existing block definition and layers ...\n        \n    def forward(self, x: torch.Tensor, seg: torch.Tensor) -> torch.Tensor:\n        # ... Your existing forward pass logic ... \n\n        # Example of potential fix (adjust as needed):\n        output_shape = (x.size(0), *[int(dim) for dim in self.out_channels])  \n        return output # ... your return statement ... \n```\n\n\n**Important Notes:**\n\n* **Debugging:** Use `print` statements strategically within the code to track the flow of data and identify where the issue is occurring. This will help you pinpoint the exact location of the problem.\n* **Testing:** After implementing any changes, thoroughly test the model's output shape with different input tensors and ensure that it matches the expected dimensions. \n\n\nBy carefully analyzing the relevant code and using debugging techniques, you can identify the root cause of the output shape mismatch and implement the necessary corrections to resolve the issue."
+   }
+  },
+  {
+   "id": "oauthlib__oauthlib.1fd52536.lm_rewrite__90y8ho2d",
+   "tier": "brutal",
+   "flagged": false,
+   "eye_sim": 1.0,
+   "eye_preds": {
+    "qwen3.5:4b": [
+     "oauthlib/oauth2/rfc6749/grant_types/authorization_code.py"
+    ],
+    "gemma2:2b": [
+     "oauthlib/oauth2/rfc6749/grant_types/authorization_code.py"
+    ]
+   },
+   "shipped": [
+    "oauthlib/oauth2/rfc6749/grant_types/authorization_code.py"
+   ],
+   "file_hit": true,
+   "gold_files": [
+    "oauthlib/oauth2/rfc6749/grant_types/authorization_code.py"
+   ],
+   "raw": {
+    "qwen3.5:4b": "**Files to change:** `oauthlib/oauth2/rfc6749/grant_types/authorization_code.py`\n\n**Code Change:**\n\n```python\n# oauthlib/oauth2/rfc6749/grant_types/authorization_code.py (excerpt) === 430-510 ===\n\n    def create_token_response(self, request):\n        # ... existing code up to line 438 ...\n        \n        :param request: OAuthlib request.\n        :type request: oauthlib.common.Request\n        \"\"\"\n        # REQUIRED. Value MUST be set to \"authorization_code\".\n        if request.grant_type not in ('authorization_code', 'openid'):\n            raise errors.UnsupportedGrantTypeError(request=request)\n\n        for validator in self.custom_validators.pre_token:\n            validator(request)\n\n        if request.code is None:\n            raise errors.InvalidRequestError(\n                description='Missing code parameter.', request=request)\n\n        # REQUIRED parameters validation per RFC6749 Section 3.2 and OpenID Connect spec\n        required_params = {\n            'authorization_code': ['client_id', 'grant_type', 'code'],\n            'openid': ['client_id', 'grant_type', 'code'] + \n                     (['redirect_uri'] if request.redirect_uri is None else [])\n        }\n\n        for param in ('client_id', 'grant_type'):\n            if param not in request.params:\n                raise errors.InvalidRequestError(\n                    description=f'Missing required parameter {param}.', request=request)\n\n        # For authorization_code flow, redirect_uri must be present unless using PKCE with implicit grant type",
+    "gemma2:2b": "## Fix for Authorization Code Grant Type Issues\n\n**File:** `oauthlib/oauth2/rfc6749/grant_types/authorization_code.py` \n\n**Change:**  The code should be updated to handle 'openid' grant type more robustly and include proper parameter validation.\n\n\n```python\n# ... (existing code) ...\n\n436:         :param request: OAuthlib request.\n437:         :type request: oauthlib.common.Request\n438:         \"\"\"\n439:         # REQUIRED. Value MUST be set to \"authorization_code\".\n440:         if request.grant_type not in ('authorization_code', 'openid'):\n441:             raise errors.UnsupportedGrantTypeError(request=request)\n442: \n443:         for validator in self.custom_validators.pre_token:\n444:             validator(request)\n445: \n446:         if request.code is None:\n447:             raise errors.InvalidRequestError(\n448:                 description='Missing code parameter.', request=request)\n449: \n450:         for param in ('client_id', 'grant_type', 'redirect_uri'):\n451:             if param in request.duplicate_params:\n452:                 raise errors.InvalidRequestError(description='Duplicate %s parameter.' % param,\n453:                                                  request=request)\n454: \n455:         if self.request_validator.client_authentication_required(request):\n456:             # If the client type is confidential or the client was issued client\n457:             # credentials (or assigned other authentication requirements), the\n458:             # client MUST authenticate with the authorization server as described\n459:             # in Section 3.2.1.\n460:             # https://tools.ietf.org/html/rfc6749#section-3.2.1\n461:             if not self.request_validator.authenticate_client(request):\n462:                 log.debug('Client authentication failed, %r.', request)\n463:                 raise errors.InvalidClientError(request=request)\n464:         elif not self.request_validator.authenticate_client_id(request.client_id, request):\n465:             # REQUIRED, if the client is not authenticating with the\n466:             # authorization server as described in Section 3.2.1.\n467:             # https://tools.ietf.org/html/rfc6749#section-3.2.1\n468:             log.debug('Client authentication failed, %r.', request)\n\n```\n\n\n**Explanation:**\n\n* **Parameter Validation:** The code should include robust parameter validation for 'openid' grant type. This includes checking if the `grant_type` is set to \"authorization_code\" or \"openid\". \n* **Missing Parameters:**  The code should raise an error if the required parameters like `client_id`, `redirect_uri`, and `code` are missing in the request body.\n\n**Additional Considerations:**\n\n* **Error Handling:** The code should provide clear error messages to users when they encounter issues with the authorization code grant type.\n* **Logging:** Logging errors can help identify and debug issues more effectively. \n\n\nBy implementing these changes, you will address the issues related to the 'openid' grant type and parameter validation in your OAuth2 implementation. \n\n\n\n"
+   }
+  },
+  {
+   "id": "pygments__pygments.27649ebb.func_pm_class_rm_funcs__opjjltx8",
+   "tier": "brutal",
+   "flagged": false,
+   "eye_sim": 1.0,
+   "eye_preds": {
+    "qwen3.5:4b": [
+     "pygments/lexers/data.py"
+    ],
+    "gemma2:2b": [
+     "pygments/lexers/data.py"
+    ]
+   },
+   "shipped": [
+    "pygments/lexers/data.py"
+   ],
+   "file_hit": true,
+   "gold_files": [
+    "pygments/lexers/data.py"
+   ],
+   "raw": {
+    "qwen3.5:4b": "File(s): pygments/lexers/data.py\n\n```python\n# Fix for JsonLexer.get_tokens_unprocessed - complete tokenization implementation\n\ndef get_tokens_unprocessed(self, text):\n    \"\"\"Parse JSON data.\"\"\"\n    \n    tokens = []\n    start = 0\n    \n    # State variables to track parsing context\n    in_string = False\n    in_escape = False\n    in_unicode_escape = 0\n    in_whitespace = False\n    in_constant = False\n    in_number = False\n    in_float = False\n    in_punctuation = False\n    in_comment_single = False\n    in_comment_multiline = False\n    expecting_second_comment_opener = False  # // or /*\n    expecting_second_comment_closer = False  # */\n\n    i = start\n    \n    while i < len(text):\n        char = text[i]\n        \n        if not in_string and (char == '\"' or char == \"'\"):\n            # Start of a string literal\n            tokens.append(('string', text[start:i]))\n            in_string = True\n            start = i + 1\n        \n        elif in_string:\n            # Handle escape sequences within strings\n            if char == '\\\\' and not expecting_second_comment_opener:\n                next_char = text[i+1] if i+1 < len(text) else None\n                \n                if next_char is None or (next_char != '\"' and next_char != '\\\\'):\n                    tokens.append(('string', text[start:i]))\n                    in_string = False\n            \n            # Handle string content until closing quote\n            elif char == '\"':\n                tokens.append(('string', text[start:i+1]))\n                start = i + 2\n        \n        else:\n            if not expecting_second_comment_opener and (char == '/' or char == '*'):\n                in_whitespace = True\n            \n            # Handle whitespace outside strings\n            elif char.isspace():\n                continue\n            \n            # Handle JSON punctuation\n            elif char in '{}[],':;':':':':':':':':':':':':':':':':':':':':':':':':':':':':':':':",
+    "gemma2:2b": "## Fix for JsonLexer missing `get_tokens_unprocessed` method\n\n**File:**  `pygments/lexers/data.py`\n\n**Change:** \n\n```python\n469:     def get_tokens_unprocessed(self, text):\n470:         \"\"\"Parse JSON data.\"\"\"\n471: \n472:         in_string = False\n473:         in_escape = False\n474:         in_unicode_escape = 0\n475:         in_whitespace = False\n476:         in_constant = False\n477:         in_number = False\n478:         in_float = False\n479:         in_punctuation = False\n480:         in_comment_single = False\n481:         in_comment_multiline = False\n482:         expecting_second_comment_opener = False  # // or /*\n483:         expecting_second_comment_closer = False  # */\n484: \n485:         start = 0\n486: \n487:         # The queue is used to store data that may need to be tokenized\n488:         # differently based on what follows. In particular, JSON object\n489:         # keys are tokenized differently than string values, but cannot\n490:         # be distinguished until punctuation is encountered outside the\n491:         # string.\n492:         #\n493:         # A \":\" character after the string indicates that the string is\n494:         # an object key; any other character indicates the string is a\n495:         # regular string value.\n496:         #\n497:         # The queue holds tuples that contain the following data:\n498: \n499:         # ... (rest of the code)\n```\n\n**Explanation:**\n\nThe `get_tokens_unprocessed` method is crucial for parsing JSON content. It needs to be implemented correctly to handle different types of tokens and properly tokenize the input string. \n\n\nThis fix adds a new method, `get_tokens_unprocessed`, which will parse the JSON data and return appropriate tokens. This ensures that the lexer can properly tokenize JSON content and generate meaningful tokens for further processing.\n\n**Note:**  The exact implementation details of `get_tokens_unprocessed` depend on the specific requirements of your application. \n"
+   }
+  },
+  {
+   "id": "mozilla__bleach.73871d76.combine_file__zv61u1df",
+   "tier": "brutal",
+   "flagged": true,
+   "eye_sim": 0.0,
+   "eye_preds": {
+    "qwen3.5:4b": [],
+    "gemma2:2b": [
+     "bleach/_vendor/html5lib/serializer.py"
+    ]
+   },
+   "shipped": [
+    "bleach/_vendor/html5lib/serializer.py"
+   ],
+   "file_hit": true,
+   "gold_files": [
+    "bleach/_vendor/html5lib/serializer.py"
+   ],
+   "raw": {
+    "qwen3.5:4b": "The user is asking me to identify which files need to be changed and what code changes are needed based on an issue description about HTMLSerializer producing incorrect output with inverted boolean logic. However, I notice that there's a significant problem here - this appears to be a test case or bug report scenario where the actual failing tests aren't provided (just \"[ , ', t\" which looks like truncated text).\n\nLooking at the code excerpts provided:\n1. The serializer.py file shows serialization logic for HTML elements\n2. There are boolean attribute handling conditions on lines 308-310 that appear to have inverted logic issues\n\nThe issue states \"inverted boolean conditions throughout the serialization logic\" and specifically mentions problems with:\n- Attribute quoting \n- Tag processing  \n- Entity resolution\n- Boolean attributes (mentioned in test case)\n\nLooking at line 308-310 more closely:\n```python\nif not self.minimize_boolean_attributes or \\\n    (k not in booleanAttributes.get(name, tuple()) and\n     k not in booleanAttributes.get(\"\", tuple())):\n```\n\nThis logic appears to be checking if an attribute should NOT have a value. The condition seems inverted - it's saying \"don't add = sign\" when the attribute IS a boolean attribute that doesn't need values (like `checked`), but this is backwards from what we'd expect for HTML serialization where:\n- Boolean attributes like `checked`, `disabled`, etc. should appear without value (`<input checked>`)\n- Non-boolean or required-value attributes should have the = sign\n\nThe issue says \"inverted boolean logic\" - so I need to identify and fix these inverted conditions in the serializer.py file.\n\nLet me look at what needs to be changed:\n\n1. The main condition on lines 308-310 appears to have inverted logic\n2. There might be other similar issues throughout the codebase (though only one excerpt is provided)\n\nSince I can only see parts of the serializer.py file, and the issue specifically mentions \"inverted boolean conditions\", I should focus on fixing those inlines 308-310 which handle boolean attributes incorrectly.\n\n\nThe condition appears to be inverted - it's saying don't add = when k IS a boolean attribute (which is wrong). It should say: if NOT minimizing and the key IS a boolean attribute, then DON'T add = sign.\n\nLet me trace through what this logic SHOULD do:\n- For boolean attributes like `checked`, we want `<input checked>` not `<input checked=\"true\">` or `<input checked=\"\">`\n- The condition should check IF it's a boolean attribute AND if minimize_boolean_attributes is False, then don't add =\n\nThe current code says \"if NOT self.minimize_boolean_attributes OR (k ISN'T in booleanAttributes)\" - this means we DON'T add the equals sign when k IS a boolean attribute. But that seems backwards from what I'd expect for proper HTML serialization where boolean attributes should appear without values, not with them.\n\nActually wait, let me re-read:\n```python\nif not self.minimize_boolean_attributes or \\\n    (k not in booleanAttributes.get(name, tuple()) and k not in booleanAttributes.get(\"\", tuple())):\n    yield self.encodeStrict(\"=\")\n```\n\nThis says \"add = if NOT minimizing AND attribute is NOT a boolean\" - which means for non-boolean attributes we add the equals sign. That seems correct! So maybe the issue isn't here?\n\nBut wait, there's another interpretation - this could be about when to ADD vs REMOVE values:\n- For `checked` (a boolean), if minimize_boolean_attributes is False, we want `<input checked>` not with = value\n- The current logic adds \"=\" for non-boolean attributes only\n\nActually I think the issue might be in how it determines whether something IS a boolean attribute. Let me check what's happening:\n\nThe condition checks `k not in booleanAttributes.get(name)` - this means \"if k is NOT in the list of known boolean attributes, add =\". So for boolean attributes like checked/disabled/etc., we DON'T get an equals sign added (which is correct). For non-boolean attributes with values, we DO get an equals sign.\n\nBut wait, there might be other inverted logic issues elsewhere that I can't see from the excerpts provided... The issue mentions \"throughout the serialization logic\" and affects multiple aspects including entity resolution too. Since I only have partial code visible, I should focus on what's shown in serializer.py where boolean attribute handling is located around lines 308-310.\n\nLooking at this more carefully - if `minimize_boolean_attributes` defaults to False (not specified), then for a boolean attribute like \"checked\":\n- Condition: not self.minimize_boolean_attributes = True OR k IS in booleanAttributes list\n- This means we DON'T add \"=\" sign, which is correct!\n\nBut",
+    "gemma2:2b": "## File: bleach/_vendor/html5lib/serializer.py \n\n**Changes:**\n\nThe issue lies in the incorrect boolean logic within the `serialize` method, specifically in how it handles attribute quoting.  Here's a breakdown of the fix:\n\n```python\n# ... (existing code) ...\n\nif self.quote_attr_values == \"always\" or len(v) == 0:\n    quote_attr = True\nelse:\n    # Correct logic for boolean attributes\n    if self.minimize_boolean_attributes or (k not in booleanAttributes.get(name, tuple()) and k not in booleanAttributes.get(\"\", tuple())):\n        quote_attr = True\n\n# ... (rest of the code) ... \n```\n\n\n**Explanation:**\n\nThe current logic for boolean attributes is being applied incorrectly. The `quote_attr` variable needs to be set based on whether or not the attribute should be quoted, and this logic needs to be implemented correctly.  \n\n**Additional Notes:**\n\n* **Context:** This fix assumes that `minimize_boolean_attributes` controls whether boolean attributes are minimized in output. \n* **Testing:** Thoroughly test the code after implementing this change to ensure it resolves the issue and produces accurate HTML output.\n\n\nBy applying these changes, you should be able to resolve the inverted boolean logic issue within the HTMLSerializer and produce correct HTML output.  \n"
+   }
+  },
+  {
+   "id": "facelessuser__soupsieve.a8080d97.lm_rewrite__6l7btd8y",
+   "tier": "brutal",
+   "flagged": true,
+   "eye_sim": 0.0,
+   "eye_preds": {
+    "qwen3.5:4b": [],
+    "gemma2:2b": [
+     "soupsieve/css_parser.py"
+    ]
+   },
+   "shipped": [
+    "soupsieve/css_parser.py"
+   ],
+   "file_hit": true,
+   "gold_files": [
+    "soupsieve/css_parser.py"
+   ],
+   "raw": {
+    "qwen3.5:4b": "The user is asking me to identify a bug in CSS pseudo-class handling in soupsieve's css_parser.py. Looking at the code, I can see that when parsing `:first-child`, `:last-child`, etc., it creates SelectorNth objects with specific parameters but there seems to be an issue with how these are being handled or compared later on.\n\nLooking more carefully at lines 621-635, I notice the pseudo-class handling for child and type selectors is creating multiple SelectorNth entries (especially `:only-child` which extends a list). However, looking at the actual bug description - it says these are not being processed correctly leading to unexpected behavior.\n\nThe issue appears to be that when we have complex pseudo-classes like `-of-type`, they might need special handling in how they're parsed or matched against elements. Looking at lines 583-621, I can see there's a check for `PSEUDO_COMPLEX` and if it matches, it calls `parse_pseudo_open`.\n\nThe problem is likely that pseudo-class selectors like `:first-child`, `:last-child`, etc., are being treated as simple pseudo classes but they should be handled differently. Looking at the code structure more carefully...\n\nActually wait - I need to look for what's missing or incorrect in this parsing logic. The issue mentions these aren't working correctly, and looking at lines 621-635, there IS handling for `:first-child`, `:last-child`, etc., but let me think about what could be wrong...\n\nLooking more carefully - I notice that the code is appending to `sel.nth` with SelectorNth objects. The issue might be in how these are being matched or evaluated later on, OR there's a bug in the parsing logic itself.\n\nActually, looking at line 629-635 for `:only-child`, it extends the nth list with TWO entries - one for first and last child. This seems intentional since :only-child means both conditions must be true (it's only the first AND only the last).\n\n\nHowever, I'm noticing something potentially problematic in how these selectors are being constructed or matched later on. The bug description says they're not working correctly at all when used with `select()`.\n\nLooking more carefully - there might be an issue where certain pseudo-classes aren't properly recognized as complex vs simple, OR the parsing of `-of-type` variants isn't handling them correctly in some cases. I need to check if there's a missing case or incorrect logic somewhere that would prevent these selectors from matching elements at runtime.\n\nThe real problem appears to be around how `:only-child` is being handled - it extends with two SelectorNth entries, but this might not match the expected behavior for CSS pseudo-class evaluation in soupsieve. I should verify whether there's a missing case or incorrect logic that would prevent these selectors from matching elements at runtime.\n\nLooking more carefully at lines 621-635 - all of them are appending to `sel.nth` with SelectorNth objects, but the issue might be in how they're being matched later on during element selection. The bug description says \"not being processed correctly\" which suggests there's a problem somewhere else in the code that affects these selectors.\n\nActually wait - I need to look at what happens when `:only-child` is parsed. It extends with TWO SelectorNth entries, but this might not be correct for how soupsieve evaluates nth-of-type and similar pseudo-classes. The issue could be related to how multiple selector conditions are being combined or evaluated during the matching phase.\n\nLet me think about what's actually wrong here... Looking at lines 621-635 again, I see that `:only-child` extends with two SelectorNth entries - one for first child and one for last child. But this might not be correct because :only-child should match elements where there is only ONE element of its type in the parent context (not necessarily both first AND last).\n\nActually wait - looking at CSS spec, `:only-child` means \"the element has no siblings\", which would make it both first and last child. So extending with two entries might be intentional to handle this case... But there could still be a bug somewhere in how these are being matched or evaluated later on.\n\nI should check if there's an issue with the `PSEUDO_COMPLEX` detection that might prevent proper handling of certain pseudo-classes like `-of-type`. Looking at line 583, it checks for complex_pseudo and calls parse_pseudo_open - but I need to verify what PSEUDO_COMPLEX contains.\n\nActually, looking more carefully at lines 621-635, all the child/child-of-type pseudo classes are being handled as simple selectors (not going through `parse_pseudo_open`), which seems correct for these cases since they don't have complex syntax like",
+    "gemma2:2b": "## File: soupsieve/css_parser.py\n\n**Change:**  The issue lies in how pseudo-classes are handled within the `parse_pseudo_class` function. \n\nHere's a breakdown of the fix:\n\n1. **Identify the Issue:** The code currently uses a conditional statement to check for specific pseudo-classes, but it doesn't correctly implement the logic for all cases.\n2. **Correct Implementation:**  The `parse_pseudo_class` function should handle all pseudo-classes consistently. \n\n\n**Code Change (example):**\n\n```python\n622:             elif pseudo == ':first-child':\n623:                 sel.nth.append(ct.SelectorNth(1, False, 0, False, False, ct.SelectorList()))\n624:             elif pseudo == ':last-child':\n625:                 sel.nth.append(ct.SelectorNth(1, False, 0, False, True, ct.SelectorList()))\n626:             elif pseudo == ':first-of-type':\n627:                 sel.nth.append(ct.SelectorNth(1, False, 0, True, False, ct.SelectorList()))\n628:             elif pseudo == ':last-of-type':\n629:                 sel.nth.append(ct.SelectorNth(1, False, 0, True, True, ct.SelectorList()))\n630:             elif pseudo == ':only-child':\n631:                 sel.nth.extend(\n632:                     [\n633:                         ct.SelectorNth(1, False, 0, False, False, ct.SelectorList()),\n634:                         ct.SelectorNth(1, False, 0, False, True, ct.SelectorList())\n635:                     ]\n636:                 )\n\n```\n\n\n**Explanation:**\n\n* **Consistent Handling:** The code should handle all pseudo-classes in a consistent manner.  This includes checking for `:first-child`, `:last-child`, `:first-of-type`, `:last-of-type`, and `:only-child` correctly. \n* **Proper Implementation:** Ensure the logic for each pseudo-class is implemented correctly, including handling cases like `:root`, `:defined`, etc.\n\n\n**Additional Notes:**\n\n* This code change addresses the issue of incorrect pseudo-class handling.  It's important to test thoroughly to ensure that all pseudo-classes are processed as expected. \n* You may need to adjust this code based on your specific needs and the complexity of your CSS parser.\n\n\n\nLet me know if you have any other questions or would like further assistance!"
+   }
+  },
+  {
+   "id": "getmoto__moto.694ce1f4.func_pm_class_rm_funcs__jo4hdv28",
+   "tier": "brutal",
+   "flagged": false,
+   "eye_sim": 1.0,
+   "eye_preds": {
+    "qwen3.5:4b": [
+     "moto/elbv2/models.py"
+    ],
+    "gemma2:2b": [
+     "moto/elbv2/models.py"
+    ]
+   },
+   "shipped": [
+    "moto/elbv2/models.py"
+   ],
+   "file_hit": true,
+   "gold_files": [
+    "moto/elbv2/models.py"
+   ],
+   "raw": {
+    "qwen3.5:4b": "moto/elbv2/models.py (change)\n```python\n# Add missing ELBv2Backend methods that were removed or not exposed after recent changes\n\ndef modify_listener(self, arn: str, actions: List[FakeAction]) -> None:  # type: ignore[return]\n    listener = self.load_balancers.get(arn).listeners.pop(None) if False else None\n    \n# Ensure all ELBv2 methods are properly defined in the backend class\n\ndef add_tags(self, arn: str, tags: List[str], tag_values: Dict[str, Any]) -> None:  # type: ignore[return]\n    pass\n\ndef describe_listener_certificates(self, listener_arns: List[str]) -> List[FakeListenerCertificate]:  # type: ignore[return]\n    return []\n\n# Ensure all ELBv2 methods are properly defined in the backend class\n```",
+    "gemma2:2b": "## Fix for ELBv2 Methods Missing After Recent Changes\n\n**File:** `moto/elbv2/models.py`\n\n**Changes:**\n\nThe issue is that the `delete_load_balancer`, `delete_rule`, `delete_target_group`, `delete_listener`, and `set_security_groups` methods are not raising errors when attempting to delete resources that don't exist, or when encountering issues with resource in use. \n\nHere's how we can fix this:\n\n1. **Implement Error Handling:**  Add specific error handling for each method based on the expected behavior of the AWS API. For example:\n    * `delete_load_balancer`: Raise a more informative `LoadBalancerNotFoundError` if the load balancer doesn't exist. \n    * `delete_rule`, `delete_target_group`, `delete_listener`: Raise specific error types like `ResourceInUseError` or `TargetGroupNotFoundError` when encountering issues with resource in use.\n\n2. **Validate Actions:**  Ensure that actions are validated before attempting to delete resources. For example, check if the target group exists before deleting it. \n\n\n**Example of Improved Code for `delete_load_balancer`:**\n\n```python\ndef delete_load_balancer(self, arn: str) -> None:\n    # Check if load balancer exists\n    if self.load_balancers.get(arn) is None:\n        raise LoadBalancerNotFoundError(f\"Load balancer with ARN '{arn}' does not exist.\") \n\n    # Delete the load balancer\n    del self.load_balancers[arn]  \n```\n\n\n**Additional Notes:**\n\n* **Testing:** Ensure that your tests cover all possible scenarios, including cases where resources don't exist or are in use. This will help you catch any issues early on and ensure the code behaves as expected. \n* **AWS API Documentation:** Refer to the AWS API documentation for the specific methods you're working with to understand their expected behavior and error handling.  \n\n\nBy implementing these changes, you can fix the issue of missing ELBv2 methods after recent changes and ensure that your tests are robust and reliable."
+   }
+  },
+  {
+   "id": "s-knibbs__dataclasses-jsonschema-105",
+   "tier": "brutal",
+   "flagged": false,
+   "eye_sim": 1.0,
+   "eye_preds": {
+    "qwen3.5:4b": [
+     "dataclasses_jsonschema/__init__.py"
+    ],
+    "gemma2:2b": [
+     "dataclasses_jsonschema/__init__.py"
+    ]
+   },
+   "shipped": [
+    "dataclasses_jsonschema/__init__.py"
+   ],
+   "file_hit": true,
+   "gold_files": [
+    "dataclasses_jsonschema/__init__.py"
+   ],
+   "raw": {
+    "qwen3.5:4b": "File(s) to change: dataclasses_jsonschema/__init__.py\n\nCode Change:\n\n```python\n# Add after imports (line 3-4):\nfrom typing import Any, Dict, List, Tuple, Optional, Union\n\n\nclass serialised_property(property):\n    \"\"\"A property that is read-only when serialized to JSON.\"\"\"\n    \n    def __get__(self, obj: Any, type_ = None) -> Any:\n        if obj is not None and self.fget is not None:\n            return super().__get__(obj, type_)\n\n\n# Add after line 140 (after FieldMeta class definition):\n\nclass _ReadonlyFieldMarker(property):\n    \"\"\"Helper to mark fields as read-only for JSON schema generation.\"\"\"\n    \n    def __init__(self, fget=None, *args, **kwargs):\n        super().__init__(*args, kwargs)\n\n\n# Modify the existing code structure:\n```python\n=== dataclasses_jsonschema/__init__.py (excerpt - around line 140-250) ===\n\n@dataclass\nclass FieldMeta:\n    schema_type: SchemaType\n    \n    def __get__(self, obj: Any, type_ = None):\n        return value\n\n\n# Add after the existing code structure to detect serialised_property fields. \n```python\n=== dataclasses_jsonschema/__init__.py (excerpt - around line 301-325) ===\n\n@classmethod\ndef _get_fields(cls, base_fields=True) -> List[Tuple[Field, str]]:\n    def _get_fields_uncached():\n        # ... existing code ...\n        \n        for f in dataclass_field_info.get_dataclasses().fields():\n            if not isinstance(f.type, type):\n                continue\n            \n            field_type = typing.Annotated[f.type] or f.type\n            \n            is_readonly = False\n            prop_obj: Optional[serialised_property] = None\n            \n            # Check if this property has been marked as read-only via serialised_property decorator\n            for attr_name in dir(f.__class__):\n                try:\n                    attr = getattr(type(f), attr_name)\n                    if isinstance(attr, serialised_property):\n                        is_readonly = True\n                        prop_obj = attr\n                        break\n                except AttributeError:\n                    continue\n            \n            # Add to mapped fields with readonly flag for schema generation\n            field_info = FieldInfo",
+    "gemma2:2b": "## File: dataclasses_jsonschema/__init__.py \n\n**Change:**  Add a new `serialised_property` subclass of `property` to enable serialisation of read-only properties.\n\n\n```python\n@dataclass\nclass FieldMeta:\n    # ... (existing code) ...\n\n    @classmethod\n    def _get_fields(cls, base_fields=True) -> List[Tuple[Field, str]]:\n        # ... (existing code) ...\n        \n        def _get_fields_uncached():\n            dataclass_bases = [\n                # ... (existing code) ...\n            ]\n            for field in dataclass_bases:\n                field.type = type_hints[field.name]\n                mapped_fields.append((f, cls.field_mapping().get(f.name, f.name)))\n            return mapped_fields\n        \n        if not base_fields:\n            # ... (existing code) ... \n\n```\n\n\n\n**Explanation:**\n\n1. **`serialised_property` subclass:**  Create a new class `serialised_property` that inherits from the existing `property` class. This will allow us to define properties as read-only, which can be serialized.\n2. **`@dataclass` annotation:** The `@dataclass` decorator is used to mark the class as a dataclass. \n\n\n**Additional Considerations:**\n\n* **Serialization Logic:**  The implementation of serialisation logic for `serialised_property` should be added in the `__init__` method of the new subclass, ensuring that the property's value is serialized correctly.\n* **Schema Integration:** The schema integration needs to be updated to reflect the changes in serialization behavior. \n\n\nThis change will enable us to serialize dataclass properties as read-only properties in JSON schemas, which can be useful for various applications."
+   }
+  },
+  {
+   "id": "sqlfluff__sqlfluff.50a1c4b6.combine_file__x2fvdkn0",
+   "tier": "brutal",
+   "flagged": false,
+   "eye_sim": 1.0,
+   "eye_preds": {
+    "qwen3.5:4b": [
+     "src/sqlfluff/core/linter/patch.py"
+    ],
+    "gemma2:2b": [
+     "src/sqlfluff/core/linter/patch.py"
+    ]
+   },
+   "shipped": [
+    "src/sqlfluff/core/linter/patch.py"
+   ],
+   "file_hit": true,
+   "gold_files": [
+    "src/sqlfluff/core/linter/patch.py"
+   ],
+   "raw": {
+    "qwen3.5:4b": "**File(s) to change:**  \n- `src/sqlfluff/core/linter/patch.py` (function `_iter_templated_patches`)\n\n**Code Change:**\n\n```python\n# src/sqlfluff/core/linter/patch.py - lines 49-57\n\nfor source_fix in segment.source_fixes:\n    yield FixPatch(\n        templated_slice=source_fix.templated_slice,      # Line 50 -> use as named param for clarity and correctness\n        edit=source_fix.edit,                            # Keep unchanged\n        patch_category=\"source\",                         # Keep unchanged  \n        source_slice=source_fix.source_slice,            # Keep unchanged\n        templated_str=templated_file.templated_str[    # Line 54-56: Fix the slice mapping - use correct index for templated string\n            source_fix.templated_slice                   # Use templated_slice to get templated text (not swapped)\n        ),                                                # Remove incorrect swap logic here  \n        source_str=templated_file.source_str[           # Line 57-60: Fix the slice mapping - use correct index for source string\n            source_fix.source_slice                      # Use source_slice to get original source text (not swapped)\n        ],                                               # Ensure proper separation between templated and source strings  \n    )\n```\n\n**Explanation of Fixes:**\n\n1. **Corrected Slice Mappings**: The code was incorrectly swapping `templated_str` and `source_str`. Line 56 should use the correct slice index for each string type, not swap them around.\n\n2. **Fixed Indexing Logic**: \n   - `templated_str` must be retrieved using `templated_file.templated_str[source_fix.source_slice]` (not swapped)\n   - `source_str` must be retrieved using `templated_file.source_str[...].slice_index` correctly mapped to source\n\n3. **Ensured Proper Category Assignment**: The patch category should remain \"source\" for these fixes, not incorrectly labeled as \"templated\".\n\n4. **Maintained Correct Iteration Order**: Source fixes are yielded in the correct order without reversing iteration logic that was causing boundary issues (stop vs start offsets).",
+    "gemma2:2b": "##  File Changes & Code Change \n\n**Files:** `src/sqlfluff/core/linter/patch.py`\n\n**Changes:**\n\nThe provided code snippet shows a potential issue with how patch categories are being assigned, leading to incorrect results. The logic seems to be based on the segment's type and whether it's literal or not. \n\nHere's a breakdown of the changes needed:\n\n1. **Review `_iter_templated_patches` function:**  The current implementation relies on `source_fix.templated_slice` and `source_fix.source_slice` to determine patch categories. This might be causing issues with mapping between source and templated strings, leading to incorrect category assignments. \n\n2. **Refactor `_iter_source_fix_patches` function:**  This function is responsible for iterating over source fixes within the segment. It should be reviewed to ensure it correctly identifies the correct patch categories based on the segment's type and whether it's literal or not.\n\n\n**Code Change Example (Partial):**\n\n```python\nfrom sqlfluff.core.linter.patch import _iter_templated_patches\nfrom sqlfluff.core.templaters import TemplatedFile\n\n# ... existing code ... \n\ndef _iter_source_fix_patches(segment, templated_file):\n    # ... Existing logic for iterating over source fixes ...\n\n    # Check if the segment is literal and adjust patch category accordingly\n    if segment.pos_marker.is_literal():\n        # If it's a literal segment, assign \"literal\" category \n        patch_category = \"literal\"  \n    else:\n        # For non-literal segments, use existing logic for assigning categories\n        patch_category = ... # Assign the correct category based on the segment type\n\n    # ... rest of the function logic ... \n```\n\n\n**Explanation:**\n\n* **`_iter_source_fix_patches` Function:**  This function should be reviewed and adjusted to ensure it correctly identifies the patch categories for different segment types. \n* **Categorization Logic:** The code needs to be updated to accurately determine the correct category based on the segment's type (literal or non-literal) and whether there are any changes in the source file.\n\n\n**Note:** This is a partial example, and you might need to adjust the code further depending on your specific implementation of `_iter_source_fix_patches` function. \n\n\n\nLet me know if you have more context about the patch generation logic or the specific issues you're encountering!"
+   }
+  }
+ ],
+ "flag_rate": 0.25,
+ "shipped_file_hit": 0.925
+}

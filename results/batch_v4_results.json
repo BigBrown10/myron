@@ -1,0 +1,400 @@
+{
+ "rows": [
+  {
+   "bug": "PyCQA__flake8.cf1542ce.pr_1849",
+   "tier": "medium",
+   "status": "all-targets-failed",
+   "attempts": [
+    {
+     "target": "src/flake8/_compat.py",
+     "status": "env-broken",
+     "out": "\nno tests ran in 0.00s\nERROR: file or directory not found: 'tests/integration/test_aggregator.py::test_aggregate_options_with_config'\n\n"
+    },
+    {
+     "target": "src/flake8/checker.py",
+     "status": "find-miss",
+     "msg": "FIND block not found in src/flake8/checker.py: '    def __init__(\\n        self,\\n        *,\\n        filename: str,\\n        plugin'"
+    }
+   ]
+  },
+  {
+   "bug": "conan-io__conan.86f29e13.pr_13044",
+   "tier": "hard",
+   "status": "all-targets-failed",
+   "attempts": [
+    {
+     "target": "conan/api/subapi/new.py",
+     "status": "no-blocks"
+    },
+    {
+     "target": "conan/cli/commands/new.py",
+     "status": "env-broken",
+     "out": "\nno tests ran in 0.00s\nERROR: file or directory not found: 'test/integration/command/new_test.py::TestNewCommand::test_new_cmake_lib'\n\n"
+    }
+   ]
+  },
+  {
+   "bug": "cookiecutter__cookiecutter.b4451231.lm_rewrite__5eis1dv6",
+   "tier": "brutal",
+   "status": "all-targets-failed",
+   "attempts": [
+    {
+     "target": "cookiecutter/main.py",
+     "status": "env-broken",
+     "out": "ookiecutter.b4451231.lm_rewrite__5eis1dv6\\tests\\conftest.py'.\ntests\\conftest.py:8: in <module>\n    from typing_extensions import TypedDict\nE   ModuleNotFoundError: No module named 'typing_extensions'\n"
+    }
+   ]
+  },
+  {
+   "bug": "facelessuser__soupsieve.a8080d97.lm_rewrite__6l7btd8y",
+   "tier": "brutal",
+   "status": "all-targets-failed",
+   "attempts": [
+    {
+     "target": "soupsieve/css_parser.py",
+     "status": "find-miss",
+     "msg": "FIND block not found in soupsieve/css_parser.py: 'PSEUDO_SIMPLE = {\\n            has_selector = True    elif complex_pseudo and pse'"
+    }
+   ]
+  },
+  {
+   "bug": "getmoto__moto.694ce1f4.combine_module__qmlyvre7",
+   "tier": "medium",
+   "status": "all-targets-failed",
+   "attempts": [
+    {
+     "target": "moto/ec2/models/key_pairs.py",
+     "status": "env-broken",
+     "out": "\n\u001b[33m\u001b[33mno tests ran\u001b[0m\u001b[33m in 0.00s\u001b[0m\u001b[0m\nERROR: file or directory not found: 'tests/test_ec2/test_key_pairs.py::test_key_pairs_import_boto3[rsa-openssh]'\n\n"
+    },
+    {
+     "target": "moto/ec2/models/vpcs.py",
+     "status": "find-miss",
+     "msg": "FIND block not found in moto/ec2/models/vpcs.py: '    def import_key_pair(\\n        self,\\n        ec2_backend: Any,\\n        key_nam'"
+    }
+   ]
+  },
+  {
+   "bug": "mill1000__midea-msmart-181",
+   "tier": "hard",
+   "status": "all-targets-failed",
+   "attempts": [
+    {
+     "target": "msmart/cli.py",
+     "status": "no-blocks"
+    },
+    {
+     "target": "msmart/cloud.py",
+     "status": "env-broken",
+     "out": "\nno tests ran in 0.00s\nERROR: file or directory not found: 'msmart/device/AC/test_command.py::TestCommand::test_frame'\n\n"
+    }
+   ]
+  },
+  {
+   "bug": "oauthlib__oauthlib.1fd52536.combine_module__03hv882r",
+   "tier": "medium",
+   "status": "all-targets-failed",
+   "attempts": [
+    {
+     "target": "oauthlib/oauth2/rfc6749/grant_types/authorization_code.py",
+     "status": "find-miss",
+     "msg": "FIND block not found in oauthlib/oauth2/rfc6749/grant_types/authorization_code.py: '    def create_authorization_response(self, request, token_handler"
+    },
+    {
+     "target": "oauthlib/oauth2/rfc6749/grant_types/resource_owner_password_credentials.py",
+     "status": "no-blocks"
+    }
+   ]
+  },
+  {
+   "bug": "oauthlib__oauthlib.1fd52536.lm_rewrite__90y8ho2d",
+   "tier": "brutal",
+   "status": "all-targets-failed",
+   "attempts": [
+    {
+     "target": "oauthlib/oauth2/rfc6749/grant_types/authorization_code.py",
+     "status": "find-miss",
+     "msg": "FIND block not found in oauthlib/oauth2/rfc6749/grant_types/authorization_code.py: '    def create_token_response(self, request, token_handler=None, *"
+    }
+   ]
+  },
+  {
+   "bug": "openmdao__openmdao-3318",
+   "tier": "hard",
+   "status": "all-targets-failed",
+   "attempts": [
+    {
+     "target": "openmdao/api.py",
+     "status": "no-blocks"
+    },
+    {
+     "target": "openmdao/core/problem.py",
+     "status": "env-broken",
+     "out": "\nno tests ran in 0.00s\nERROR: file or directory not found: 'openmdao/utils/tests/test_cmdline.py::CmdlineTestCase::test_clean'\n\n"
+    }
+   ]
+  },
+  {
+   "bug": "pallets__werkzeug-2995",
+   "tier": "medium",
+   "status": "all-targets-failed",
+   "attempts": [
+    {
+     "target": "src/werkzeug/datastructures/headers.py",
+     "status": "find-miss",
+     "msg": "FIND block not found in src/werkzeug/datastructures/headers.py: '    def extend(\\n        self,\\n        arg: (\\n            Headers\\n            | M'"
+    },
+    {
+     "target": "src/werkzeug/datastructures/structures.py",
+     "status": "env-broken",
+     "out": "\nno tests ran in 0.00s\nERROR: file or directory not found: 'tests/test_datastructures.py::test_iter_multi_data[value2-expect2]'\n\n"
+    }
+   ]
+  },
+  {
+   "bug": "pandas-dev__pandas-49212",
+   "tier": "medium",
+   "status": "all-targets-failed",
+   "attempts": [
+    {
+     "target": "pandas/io/formats/style.py",
+     "status": "no-blocks"
+    },
+    {
+     "target": "pandas/io/formats/style_render.py",
+     "status": "find-miss",
+     "msg": "FIND block not found in pandas/io/formats/style_render.py: '        if dx is not None:  # self.concatenated is not None\\n            self.con'"
+    }
+   ]
+  },
+  {
+   "bug": "pandas-dev__pandas-51987",
+   "tier": "medium",
+   "status": "all-targets-failed",
+   "attempts": [
+    {
+     "target": "pandas/core/arrays/arrow/array.py",
+     "status": "no-blocks"
+    }
+   ]
+  },
+  {
+   "bug": "pandas-dev__pandas-61876",
+   "tier": "medium",
+   "status": "all-targets-failed",
+   "attempts": [
+    {
+     "target": "pandas/core/arrays/datetimelike.py",
+     "status": "no-blocks"
+    }
+   ]
+  },
+  {
+   "bug": "pennylaneai__pennylane-2096",
+   "tier": "hard",
+   "status": "all-targets-failed",
+   "attempts": [
+    {
+     "target": "pennylane/devices/default_qubit.py",
+     "status": "env-broken",
+     "out": "ImportError while loading conftest 'C:\\bugdata\\repos\\pennylaneai__pennylane-2096\\conftest.py'.\nconftest.py:20: in <module>\n    from sybil import Sybil\nE   ModuleNotFoundError: No module named 'sybil'\n"
+    },
+    {
+     "target": "pennylane/math/is_independent.py",
+     "status": "no-blocks"
+    }
+   ]
+  },
+  {
+   "bug": "pyca__cryptography-12693",
+   "tier": "hard",
+   "status": "all-targets-failed",
+   "attempts": [
+    {
+     "target": "src/cryptography/x509/ocsp.py",
+     "status": "env-broken",
+     "out": "phy-12693\\tests\\conftest.py'.\ntests\\conftest.py:11: in <module>\n    from cryptography.hazmat.backends.openssl import backend as openssl_backend\nE   ModuleNotFoundError: No module named 'cryptography'\n"
+    }
+   ]
+  },
+  {
+   "bug": "pytest-dev__pytest-xdist-901",
+   "tier": "medium",
+   "status": "all-targets-failed",
+   "attempts": [
+    {
+     "target": "src/xdist/dsession.py",
+     "status": "find-miss",
+     "msg": "FIND block not found in src/xdist/dsession.py: '    def pytest_testnodeready(self, node):\\n        if self.config.option.verbose '"
+    }
+   ]
+  },
+  {
+   "bug": "python-cmd2__cmd2-781",
+   "tier": "hard",
+   "status": "all-targets-failed",
+   "attempts": [
+    {
+     "target": "cmd2/__init__.py",
+     "status": "find-miss",
+     "msg": "FIND block not found in cmd2/__init__.py: '\"\"\"Import certain things for backwards compatibility.\"\"\"\\n\\nimport contextlib\\nimpo'"
+    },
+    {
+     "target": "cmd2/argparse_completer.py",
+     "status": "env-broken",
+     "out": ": in <module>\n    from .exceptions import Cmd2ShlexError\nE     File \"C:\\bugdata\\repos\\python-cmd2__cmd2-781\\cmd2\\exceptions.py\", line 1\nE       <<<<<<< ours\nE       ^^\nE   SyntaxError: invalid syntax\n"
+    }
+   ]
+  },
+  {
+   "bug": "qiskit__qiskit-11432",
+   "tier": "medium",
+   "status": "all-targets-failed",
+   "attempts": [
+    {
+     "target": "qiskit/circuit/quantumcircuit.py",
+     "status": "no-blocks"
+    }
+   ]
+  },
+  {
+   "bug": "ross-rotordynamics__ross-822",
+   "tier": "brutal",
+   "status": "all-targets-failed",
+   "attempts": [
+    {
+     "target": "ross/bearing_seal_element.py",
+     "status": "no-blocks"
+    }
+   ]
+  },
+  {
+   "bug": "s-knibbs__dataclasses-jsonschema-105",
+   "tier": "brutal",
+   "status": "all-targets-failed",
+   "attempts": [
+    {
+     "target": "dataclasses_jsonschema/__init__.py",
+     "status": "no-blocks"
+    }
+   ]
+  },
+  {
+   "bug": "seperman__deepdiff.ed252022.lm_rewrite__t8ij5nxa",
+   "tier": "brutal",
+   "status": "all-targets-failed",
+   "attempts": [
+    {
+     "target": "deepdiff/delta.py",
+     "status": "env-broken",
+     "out": "\nno tests ran in 0.00s\nERROR: file or directory not found: 'tests/test_command.py::TestCommands::test_deeppatch_command[t1.json-t2.json-args0-0]'\n\n"
+    }
+   ]
+  },
+  {
+   "bug": "slackapi__python-slack-sdk-1061",
+   "tier": "hard",
+   "status": "all-targets-failed",
+   "attempts": [
+    {
+     "target": "slack_sdk/web/async_client.py",
+     "status": "find-miss",
+     "msg": "FIND block not found in slack_sdk/web/async_client.py: '    async def admin_apps_restrict(\\n        *,\\n        app_id: Optional[str] = No'"
+    },
+    {
+     "target": "slack_sdk/web/client.py",
+     "status": "find-miss",
+     "msg": "FIND block not found in slack_sdk/web/client.py: '    def _get_paginated_response(\\n        self,\\n        api_method: str,\\n        '"
+    }
+   ]
+  },
+  {
+   "bug": "spikeinterface__spikeinterface-3347",
+   "tier": "brutal",
+   "status": "all-targets-failed",
+   "attempts": [
+    {
+     "target": "src/spikeinterface/core/sortinganalyzer.py",
+     "status": "find-miss",
+     "msg": "FIND block not found in src/spikeinterface/core/sortinganalyzer.py: '    def has_extension(self, extension_name: str) -> bool:\\n        \"\"\"\\n        C"
+    }
+   ]
+  },
+  {
+   "bug": "sqlfluff__sqlfluff.50a1c4b6.combine_file__bffh63g0",
+   "tier": "brutal",
+   "status": "all-targets-failed",
+   "attempts": [
+    {
+     "target": "src/sqlfluff/utils/reflow/elements.py",
+     "status": "find-miss",
+     "msg": "FIND block not found in src/sqlfluff/utils/reflow/elements.py: '    def get_indent_impulse(self) -> IndentStats:\\n        \"\"\"Get the indent impul'"
+    }
+   ]
+  },
+  {
+   "bug": "sqlfluff__sqlfluff.50a1c4b6.combine_file__obgsrkyi",
+   "tier": "brutal",
+   "status": "all-targets-failed",
+   "attempts": [
+    {
+     "target": "src/sqlfluff/core/templaters/base.py",
+     "status": "find-miss",
+     "msg": "FIND block not found in src/sqlfluff/core/templaters/base.py: '    def templated_slice_to_source_slice(self, templated_slice: slice) -> slice:\\n'"
+    }
+   ]
+  },
+  {
+   "bug": "stfc__psyclone-2609",
+   "tier": "medium",
+   "status": "all-targets-failed",
+   "attempts": [
+    {
+     "target": "src/psyclone/psyir/nodes/acc_directives.py",
+     "status": "env-broken",
+     "out": "\nno tests ran in 0.00s\nERROR: file or directory not found: 'src/psyclone/tests/domain/gocean/transformations/gocean1p0_transformations_test.py::test_accroutinetrans_with_kern'\n\n"
+    },
+    {
+     "target": "src/psyclone/transformations.py",
+     "status": "env-broken",
+     "out": "\nno tests ran in 0.00s\nERROR: file or directory not found: 'src/psyclone/tests/domain/gocean/transformations/gocean1p0_transformations_test.py::test_accroutinetrans_with_kern'\n\n"
+    }
+   ]
+  },
+  {
+   "bug": "tobikodata__sqlmesh-2604",
+   "tier": "medium",
+   "status": "all-targets-failed",
+   "attempts": [
+    {
+     "target": "sqlmesh/core/macros.py",
+     "status": "env-broken",
+     "out": "os import MacroRegistry, macro\nE     File \"C:\\bugdata\\repos\\tobikodata__sqlmesh-2604\\sqlmesh\\core\\macros.py\", line 1\nE       from __future__ import annotations\nE   IndentationError: unexpected indent\n"
+    },
+    {
+     "target": "sqlmesh/dbt/relation.py",
+     "status": "env-broken",
+     "out": "os import MacroRegistry, macro\nE     File \"C:\\bugdata\\repos\\tobikodata__sqlmesh-2604\\sqlmesh\\core\\macros.py\", line 1\nE       from __future__ import annotations\nE   IndentationError: unexpected indent\n"
+    }
+   ]
+  },
+  {
+   "bug": "wntrblm__nox-730",
+   "tier": "hard",
+   "status": "all-targets-failed",
+   "attempts": [
+    {
+     "target": "nox/_options.py",
+     "status": "find-miss",
+     "msg": "FIND block not found in nox/_options.py: '    reuse_venv: ReuseVenvType = attrs.field(\\n        default=\"yes\",\\n        vali'"
+    },
+    {
+     "target": "nox/sessions.py",
+     "status": "find-miss",
+     "msg": "FIND block not found in nox/sessions.py: 'def _get_venv(self) -> ProcessEnv:\\n        \"\"\"Create or reuse a virtualenv for t'"
+    }
+   ]
+  }
+ ],
+ "greens": 0
+}

@@ -1,0 +1,121 @@
+{
+ "rows": [
+  {
+   "bug": "PyCQA__flake8.cf1542ce.pr_1849",
+   "teacher_fixed": false
+  },
+  {
+   "bug": "conan-io__conan.86f29e13.pr_13044",
+   "teacher_fixed": false
+  },
+  {
+   "bug": "cookiecutter__cookiecutter.b4451231.lm_rewrite__5eis1dv6",
+   "teacher_fixed": false
+  },
+  {
+   "bug": "facelessuser__soupsieve.a8080d97.lm_rewrite__6l7btd8y",
+   "teacher_fixed": false
+  },
+  {
+   "bug": "getmoto__moto.694ce1f4.combine_module__qmlyvre7",
+   "teacher_fixed": false
+  },
+  {
+   "bug": "mill1000__midea-msmart-181",
+   "teacher_fixed": false
+  },
+  {
+   "bug": "oauthlib__oauthlib.1fd52536.combine_module__03hv882r",
+   "teacher_fixed": false
+  },
+  {
+   "bug": "oauthlib__oauthlib.1fd52536.lm_rewrite__90y8ho2d",
+   "teacher_fixed": false
+  },
+  {
+   "bug": "openmdao__openmdao-3318",
+   "teacher_fixed": false
+  },
+  {
+   "bug": "pallets__werkzeug-2995",
+   "teacher_fixed": false
+  },
+  {
+   "bug": "pandas-dev__pandas-49212",
+   "teacher_fixed": false
+  },
+  {
+   "bug": "pandas-dev__pandas-51987",
+   "teacher_fixed": false
+  },
+  {
+   "bug": "pandas-dev__pandas-61876",
+   "teacher_fixed": false
+  },
+  {
+   "bug": "pennylaneai__pennylane-2096",
+   "teacher_fixed": false
+  },
+  {
+   "bug": "pyca__cryptography-12693",
+   "teacher_fixed": false
+  },
+  {
+   "bug": "pytest-dev__pytest-xdist-901",
+   "teacher_fixed": false
+  },
+  {
+   "bug": "python-cmd2__cmd2-781",
+   "teacher_fixed": false
+  },
+  {
+   "bug": "qiskit__qiskit-11432",
+   "teacher_fixed": false
+  },
+  {
+   "bug": "ross-rotordynamics__ross-822",
+   "teacher_fixed": false
+  },
+  {
+   "bug": "s-knibbs__dataclasses-jsonschema-105",
+   "teacher_fixed": false
+  },
+  {
+   "bug": "seperman__deepdiff.ed252022.lm_rewrite__t8ij5nxa",
+   "teacher_fixed": false
+  },
+  {
+   "bug": "slackapi__python-slack-sdk-1061",
+   "teacher_fixed": false
+  },
+  {
+   "bug": "spikeinterface__spikeinterface-3347",
+   "teacher_fixed": false
+  },
+  {
+   "bug": "sqlfluff__sqlfluff.50a1c4b6.combine_file__bffh63g0",
+   "teacher_fixed": false
+  },
+  {
+   "bug": "sqlfluff__sqlfluff.50a1c4b6.combine_file__obgsrkyi",
+   "teacher_fixed": false
+  },
+  {
+   "bug": "stfc__psyclone-2609",
+   "teacher_fixed": false
+  },
+  {
+   "bug": "tobikodata__sqlmesh-2604",
+   "teacher_fixed": false
+  },
+  {
+   "bug": "tox-dev__sphinx-autodoc-typehints-171",
+   "teacher_fixed": false
+  },
+  {
+   "bug": "wntrblm__nox-730",
+   "teacher_fixed": false
+  }
+ ],
+ "fixed": 0
+}

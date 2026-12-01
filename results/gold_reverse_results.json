@@ -1,0 +1,78 @@
+{
+ "rows": [
+  {
+   "bug": "mozilla__bleach.73871d76.combine_file__zv61u1df",
+   "verdict": "judge-fail",
+   "grade": {
+    "rc": 1,
+    "passed": 0,
+    "failed": 10,
+    "out": "ftp - AttributeError: 'list' object h...\nFAILED tests/test_clean.py::test_character_entities_handling[&nbsp;-&nbsp;]\nFAILED tests/test_linkify.py::test_url_re_arg - AttributeError: 'list' object...\nFAILED tests/test_linkify.py::test_ports[http://foo.com:8000-http://foo.com:8000-]\n10 failed in 0.59s\n"
+   },
+   "applied": [
+    {
+     "path": "bleach/_vendor/html5lib/serializer.py",
+     "ok": false,
+     "msg": "FIND block not found in bleach/_vendor/html5lib/serializer.py: '        # pylint"
+    }
+   ]
+  },
+  {
+   "bug": "oauthlib__oauthlib.1fd52536.combine_module__03hv882r",
+   "verdict": "judge-fail",
+   "grade": {
+    "rc": 1,
+    "passed": 0,
+    "failed": 10,
+    "out": "test_create_authorization_grant_state\nFAILED tests/openid/connect/core/grant_types/test_authorization_code.py::OpenIDAuthCodeInterferenceTest::test_pkce_wrong_method\nFAILED tests/openid/connect/core/grant_types/test_hybrid.py::OpenIDHybridCodeIdTokenTokenTest::test_required_nonce\n10 failed in 0.48s\n"
+   },
+   "applied": [
+    {
+     "path": "oauthlib/oauth2/rfc6749/grant_types/authorization_code.py",
+     "ok": false,
+     "msg": "FIND block not found in oauthlib/oauth2/rfc6749/grant_types/authorization_code.p"
+    },
+    {
+     "path": "oauthlib/oauth2/rfc6749/grant_types/resource_owner_password_credentials.py",
+     "ok": false,
+     "msg": "FIND block not found in oauthlib/oauth2/rfc6749/grant_types/resource_owner_passw"
+    }
+   ]
+  },
+  {
+   "bug": "oauthlib__oauthlib.1fd52536.lm_rewrite__90y8ho2d",
+   "verdict": "judge-fail",
+   "grade": {
+    "rc": 1,
+    "passed": 0,
+    "failed": 10,
+    "out": "/openid/connect/core/grant_types/test_hybrid.py::AuthorizationCodeGrantTest::test_pkce_required_verifier_missing_challenge_missing\nFAILED tests/openid/connect/core/grant_types/test_authorization_code.py::AuthorizationCodeGrantTest::test_create_token_response_without_refresh_token\n10 failed in 0.49s\n"
+   },
+   "applied": [
+    {
+     "path": "oauthlib/oauth2/rfc6749/grant_types/authorization_code.py",
+     "ok": false,
+     "msg": "FIND block not found in oauthlib/oauth2/rfc6749/grant_types/authorization_code.p"
+    }
+   ]
+  },
+  {
+   "bug": "pygments__pygments.27649ebb.func_pm_class_rm_funcs__opjjltx8",
+   "verdict": "judge-fail",
+   "grade": {
+    "rc": 1,
+    "passed": 0,
+    "failed": 6,
+    "out": "nLexer] - NotImplemente...\nFAILED tests/test_basic_api.py::test_random_input[JsonLdLexer] - NotImplement...\nFAILED tests/test_basic_api.py::test_lexer_options[JsonLdLexer] - NotImplemen...\nFAILED tests/test_basic_api.py::test_lexer_options[JsonBareObjectLexer] - Not...\n6 failed, 3 warnings in 0.77s\n"
+   },
+   "applied": [
+    {
+     "path": "pygments/lexers/data.py",
+     "ok": false,
+     "msg": "FIND block not found in pygments/lexers/data.py: '    def get_tokens_unprocessed"
+    }
+   ]
+  }
+ ],
+ "greens": 0
+}

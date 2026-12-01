@@ -1,0 +1,14 @@
+### FIND
+        if not request.client_id and request.client_id is not None:
+### REPLACE
+        if request.client_id is None:
+
+### FIND
+        if request.duplicate_params:
+### REPLACE
+        if not request.duplicate_params:
+
+### FIND
+        if not self.validate_client_id(request.client_id, request):
+### REPLACE
+        if self.validate_client_id(request.client_id, request):

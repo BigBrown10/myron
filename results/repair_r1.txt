@@ -1,0 +1,18 @@
+Based on the failing test output and the known bug pattern, I can identify the inverted condition in the code. The error message indicates a "Duplicate client_id parameter" issue, which suggests that the validation logic for duplicate parameters is inverted.
+
+Looking at the code, the validation for duplicate parameters is likely in the `validate_authorization_request` method. Here's the fix:
+
+### FIND
+```python
+    raise errors.InvalidRequestFatalError(description='Duplicate %s parameter.' % param, request=request)
+```
+
+### REPLACE
+```python
+    if param in duplicate_params:
+        raise errors.InvalidRequestFatalError(description='Duplicate %s parameter.' % param, request=request)
+```
+
+This fix ensures that the error is raised when a parameter is found in the duplicate_params set, rather than raising it unconditionally. The original code was likely missing the conditional check entirely, causing it to always raise the error.
+
+Note: Since the full content of the `validate_authorization_request` method isn't visible in the provided code, there might be other inverted conditions that need to be fixed. However, based on the test failure and error message, this is the most likely fix needed to resolve the "Duplicate client_id parameter" issue.

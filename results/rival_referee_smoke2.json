@@ -1,0 +1,69 @@
+{
+ "eyes": [
+  "qwen3.5:4b",
+  "gemma2:2b"
+ ],
+ "rows": [
+  {
+   "id": "pytest-dev__pytest-xdist-901",
+   "tier": "medium",
+   "flagged": true,
+   "eye_sim": 0.0,
+   "eye_preds": {
+    "qwen3.5:4b": [],
+    "gemma2:2b": [
+     "config.option.numprocesses",
+     "e.g",
+     "src/xdist/dsession.py"
+    ]
+   },
+   "shipped": [
+    "config.option.numprocesses",
+    "e.g",
+    "src/xdist/dsession.py"
+   ],
+   "file_hit": true,
+   "gold_files": [
+    "src/xdist/dsession.py",
+    "changelog/555.improvement.rst"
+   ],
+   "raw": {
+    "qwen3.5:4b": "",
+    "gemma2:2b": "## File: src/xdist/dsession.py\n\n**Changes:**\n\n1. **Improve Progress Output Clarity**:  The current progress output is quite verbose, especially for users who prefer a concise overview. We can improve this by streamlining the message structure and providing more context about what's happening. \n    * **Example:** Instead of just listing `gw0` and `gw1`, provide a clearer indication of the worker status (e.g., \"Worker [0] is running\", \"Worker [1] is ready\").\n\n2. **Add More Context to Progress Messages**:  Include information about the number of workers being collected, their current status, and any relevant error messages. \n    * **Example:** When a worker fails, provide a more detailed message indicating which test failed and why.\n\n\n**Code Changes (Specific Examples):**\n\n```python\n# src/xdist/dsession.py\n45:         result = config.option.numprocesses * 4  \n46:     return result\n```\n\n**Explanation:**"
+   }
+  },
+  {
+   "id": "pandas-dev__pandas-49212",
+   "tier": "medium",
+   "flagged": true,
+   "eye_sim": 0.0,
+   "eye_preds": {
+    "qwen3.5:4b": [],
+    "gemma2:2b": [
+     "pandas/io/formats/style.py",
+     "self.concatenated",
+     "style.concat",
+     "styler1.concat"
+    ]
+   },
+   "shipped": [
+    "pandas/io/formats/style.py",
+    "self.concatenated",
+    "style.concat",
+    "styler1.concat"
+   ],
+   "file_hit": true,
+   "gold_files": [
+    "pandas/io/formats/style.py",
+    "doc/source/whatsnew/v1.5.3.rst",
+    "pandas/io/formats/style_render.py"
+   ],
+   "raw": {
+    "qwen3.5:4b": "",
+    "gemma2:2b": "## Fix for Chaining Style Concatenation in Pandas\n\n**Issue:** The `style.concat` method is not correctly handling concatenating multiple styled dataframes, leading to unexpected behavior. Specifically, it silently discards the second dataframe (`styler2`) when using `styler1.concat(styler2).concat(styler3)`. \n\n**Solution:**  The code needs a change in how the `concat` method handles multiple style objects. The fix should ensure that all styled dataframes are concatenated correctly, regardless of their order.\n\n\n**File(s) to Change:**\n* **pandas/io/formats/style.py**: This file contains the logic for handling style concatenation. \n\n**Code Change:**\n\n```python\n    def _concat_styles(self, other: 'Styler') -> 'Styler':\n        \"\"\"Concatenates multiple styled dataframes.\"\"\"\n        # ... (existing code) ...\n\n        if self.concatenated is None:  # Check if the concatenated dataframe already exists\n            self."
+   }
+  }
+ ],
+ "flag_rate": 1.0,
+ "shipped_file_hit": 1.0
+}

@@ -1,0 +1,17 @@
+### FIND
+        self.response_types = ['code', 'token'] + common.get_response_modes()
+        if response_type not in self.response_types:
+            raise errors.InvalidRequestError(
+                "Invalid value for parameter `response_type`"
+            )
+        
+    def validate_authorization_code(self, authorization_code):
+
+### REPLACE
+        self.response_types = ['code', 'token'] + common.get_response_modes()
+        if response_type not in self.response_types:
+            raise errors.InvalidRequestError(
+                "Invalid value for parameter `response_type`"
+            )
+        
+    def validate_authorization_code(self, authorization_code):

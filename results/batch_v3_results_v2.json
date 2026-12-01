@@ -1,0 +1,173 @@
+{
+ "rows": [
+  {
+   "bug": "PyCQA__flake8.cf1542ce.pr_1849",
+   "tier": "medium",
+   "status": "apply-failed",
+   "err": "error: repository lacks the necessary blob to perform 3-way merge.\nFalling back to direct application...\nerror: patch failed: src/flake8/_compat.py:1\nerror: src/flake8/_compat.py: patch does not apply\n"
+  },
+  {
+   "bug": "conan-io__conan.86f29e13.pr_13044",
+   "tier": "hard",
+   "status": "apply-failed",
+   "err": "error: corrupt patch at line 60\n"
+  },
+  {
+   "bug": "cookiecutter__cookiecutter.b4451231.lm_rewrite__5eis1dv6",
+   "tier": "brutal",
+   "status": "apply-failed",
+   "err": "error: cookiecutter/main.py: does not match index\n"
+  },
+  {
+   "bug": "facelessuser__soupsieve.a8080d97.lm_rewrite__6l7btd8y",
+   "tier": "brutal",
+   "status": "apply-failed",
+   "err": "error: corrupt patch at line 50\n"
+  },
+  {
+   "bug": "getmoto__moto.694ce1f4.combine_module__qmlyvre7",
+   "tier": "medium",
+   "status": "apply-failed",
+   "err": "error: moto/ec2/models/key_pairs.py: does not match index\n"
+  },
+  {
+   "bug": "mill1000__midea-msmart-181",
+   "tier": "hard",
+   "status": "apply-failed",
+   "err": "error: corrupt patch at line 65\n"
+  },
+  {
+   "bug": "oauthlib__oauthlib.1fd52536.combine_module__03hv882r",
+   "tier": "medium",
+   "status": "apply-failed",
+   "err": "error: corrupt patch at line 6\n"
+  },
+  {
+   "bug": "oauthlib__oauthlib.1fd52536.lm_rewrite__90y8ho2d",
+   "tier": "brutal",
+   "status": "apply-failed",
+   "err": "error: oauthlib/oauth2/rfc6749/grant_types/authorization_code.py: does not match index\n"
+  },
+  {
+   "bug": "openmdao__openmdao-3318",
+   "tier": "hard",
+   "status": "apply-failed",
+   "err": "error: corrupt patch at line 23\n"
+  },
+  {
+   "bug": "pallets__werkzeug-2995",
+   "tier": "medium",
+   "status": "apply-failed",
+   "err": "error: src/werkzeug/datastructures/multi.py: does not exist in index\n"
+  },
+  {
+   "bug": "pandas-dev__pandas-49212",
+   "tier": "medium",
+   "status": "apply-failed",
+   "err": "error: repository lacks the necessary blob to perform 3-way merge.\nFalling back to direct application...\nerror: patch failed: pandas/io/formats/style.py:1\nerror: pandas/io/formats/style.py: patch does not apply\n"
+  },
+  {
+   "bug": "pandas-dev__pandas-51987",
+   "tier": "medium",
+   "status": "apply-failed",
+   "err": "error: corrupt patch at line 95\n"
+  },
+  {
+   "bug": "pandas-dev__pandas-61876",
+   "tier": "medium",
+   "status": "apply-failed",
+   "err": "error: pandas/core/arrays/datetimelike.py: does not match index\n"
+  },
+  {
+   "bug": "pennylaneai__pennylane-2096",
+   "tier": "hard",
+   "status": "apply-failed",
+   "err": "_fix.patch:4: trailing whitespace.\nfrom pennylane.math.tensordot import tensordot\nerror: corrupt patch at line 257\n"
+  },
+  {
+   "bug": "pyca__cryptography-12693",
+   "tier": "hard",
+   "status": "apply-failed",
+   "err": "error: docs/x509/ocsp.rst: does not match index\n"
+  },
+  {
+   "bug": "pytest-dev__pytest-xdist-901",
+   "tier": "medium",
+   "status": "no-diff",
+   "sample": ""
+  },
+  {
+   "bug": "python-cmd2__cmd2-781",
+   "tier": "hard",
+   "status": "apply-failed",
+   "err": "error: cmd2/__init__.py: does not match index\n"
+  },
+  {
+   "bug": "qiskit__qiskit-11432",
+   "tier": "medium",
+   "status": "apply-failed",
+   "err": "_fix.patch:4: trailing whitespace.\n# NOTE: This file has been modified to support parameter binding/assigning by name.\nerror: qiskit/circuit/quantumcircuit.py: does not match index\n"
+  },
+  {
+   "bug": "ross-rotordynamics__ross-822",
+   "tier": "brutal",
+   "status": "apply-failed",
+   "err": "error: corrupt patch at line 76\n"
+  },
+  {
+   "bug": "s-knibbs__dataclasses-jsonschema-105",
+   "tier": "brutal",
+   "status": "apply-failed",
+   "err": "error: dataclasses_jsonschema/__init__.py: does not match index\n"
+  },
+  {
+   "bug": "seperman__deepdiff.ed252022.lm_rewrite__t8ij5nxa",
+   "tier": "brutal",
+   "status": "apply-failed",
+   "err": "error: deepdiff/delta.py: does not match index\n"
+  },
+  {
+   "bug": "slackapi__python-slack-sdk-1061",
+   "tier": "hard",
+   "status": "apply-failed",
+   "err": "error: slack_sdk/web/client.py: does not match index\n"
+  },
+  {
+   "bug": "spikeinterface__spikeinterface-3347",
+   "tier": "brutal",
+   "status": "apply-failed",
+   "err": "error: src/spikeinterface/core/sortinganalyzer.py: does not match index\n"
+  },
+  {
+   "bug": "sqlfluff__sqlfluff.50a1c4b6.combine_file__bffh63g0",
+   "tier": "brutal",
+   "status": "no-diff",
+   "sample": ""
+  },
+  {
+   "bug": "sqlfluff__sqlfluff.50a1c4b6.combine_file__obgsrkyi",
+   "tier": "brutal",
+   "status": "apply-failed",
+   "err": "error: src/sqlfluff/core/templaters/base.py: does not match index\n"
+  },
+  {
+   "bug": "stfc__psyclone-2609",
+   "tier": "medium",
+   "status": "apply-failed",
+   "err": "error: src/psyclone/psyir/nodes/acc_directives.py: does not match index\n"
+  },
+  {
+   "bug": "tobikodata__sqlmesh-2604",
+   "tier": "medium",
+   "status": "apply-failed",
+   "err": "tions\n_fix.patch:15: trailing whitespace.\n                # This handles cases like @STAR(tbl, except := [col]) \n_fix.patch:59: trailing whitespace.\n            # e.g., @STAR(tbl, except := [col]) \nerror: sqlmesh/core/macros.py: does not match index\n"
+  },
+  {
+   "bug": "wntrblm__nox-730",
+   "tier": "hard",
+   "status": "apply-failed",
+   "err": "error: patch fragment without header at line 44: @@ -1,4 +1,4 @@?\n"
+  }
+ ],
+ "greens": 0
+}

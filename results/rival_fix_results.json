@@ -1,0 +1,107 @@
+{
+ "rows": [
+  {
+   "bug": "mozilla__bleach.73871d76.combine_file__zv61u1df",
+   "solved_by": null,
+   "attempts": [
+    {
+     "eye": "qwen3.5:4b",
+     "status": "tests-failed",
+     "grade": {
+      "rc": 1,
+      "passed": 0,
+      "failed": 10,
+      "reg_failed": 376
+     },
+     "edit_size": 478
+    },
+    {
+     "eye": "gemma2:2b",
+     "status": "tests-failed",
+     "grade": {
+      "rc": 4,
+      "passed": 0,
+      "failed": -1,
+      "reg_failed": 0
+     },
+     "edit_size": 276
+    }
+   ],
+   "tier": "brutal"
+  },
+  {
+   "bug": "oauthlib__oauthlib.1fd52536.combine_module__03hv882r",
+   "solved_by": null,
+   "attempts": [
+    {
+     "eye": "qwen3.5:4b",
+     "status": "tests-failed",
+     "grade": {
+      "rc": 4,
+      "passed": 0,
+      "failed": -1,
+      "reg_failed": 0
+     },
+     "edit_size": 832
+    },
+    {
+     "eye": "gemma2:2b",
+     "status": "find-miss: FIND block not found in oauthlib/oauth2/rfc6749/gr"
+    }
+   ],
+   "tier": "medium"
+  },
+  {
+   "bug": "oauthlib__oauthlib.1fd52536.lm_rewrite__90y8ho2d",
+   "solved_by": null,
+   "attempts": [
+    {
+     "eye": "qwen3.5:4b",
+     "status": "tests-failed",
+     "grade": {
+      "rc": 4,
+      "passed": 0,
+      "failed": -1,
+      "reg_failed": 0
+     },
+     "edit_size": 559
+    },
+    {
+     "eye": "gemma2:2b",
+     "status": "tests-failed",
+     "grade": {
+      "rc": 4,
+      "passed": 0,
+      "failed": -1,
+      "reg_failed": 0
+     },
+     "edit_size": 833
+    }
+   ],
+   "tier": "brutal"
+  },
+  {
+   "bug": "pygments__pygments.27649ebb.func_pm_class_rm_funcs__opjjltx8",
+   "solved_by": null,
+   "attempts": [
+    {
+     "eye": "qwen3.5:4b",
+     "status": "find-miss: FIND block not found in pygments/lexers/data.py: '"
+    },
+    {
+     "eye": "gemma2:2b",
+     "status": "tests-failed",
+     "grade": {
+      "rc": 4,
+      "passed": 0,
+      "failed": -1,
+      "reg_failed": 0
+     },
+     "edit_size": 773
+    }
+   ],
+   "tier": "brutal"
+  }
+ ],
+ "greens": 0
+}

@@ -1,0 +1,69 @@
+{
+ "rows": [
+  {
+   "bug": "mozilla__bleach.73871d76.combine_file__zv61u1df",
+   "solved": false,
+   "grade": {
+    "rc": 1,
+    "passed": 0,
+    "failed": 10,
+    "out": "U0001d7e0\\U0001d7d8/-http://foo.com-:\\U0001d7e0\\U0001d7d8/]\nFAILED tests/test_linkify.py::test_link_ftp - AttributeError: 'list' object h...\nFAILED tests/test_clean.py::test_character_entities_handling[&nbsp;-&nbsp;]\nFAILED tests/test_linkify.py::test_url_re_arg - AttributeError: 'list' object...\nFAILED tests/test_linkify.py::test_ports[http://foo.com:8000-http://foo.com:8000-]\n10 failed in 0.27s\n"
+   },
+   "exit_reason": "agent",
+   "error": null,
+   "steps": [],
+   "n_steps": 0,
+   "final_message": "### FIND\nfrom bleach._vendor.html5lib.serializer import HTMLSerializer\nfrom bleach._vendor.html5lib.treewalkers import getTreeWalker\nfrom bleach._vendor.html5lib import parse\n\nfrom bleach.six_shim import text_type\n\nimport re\n\nfrom codecs import register_error, xmlcharrefreplace_errors\n\nfrom .constants import voidElements, booleanAttributes, spaceCharacters\nfrom .constants import rcdataElements, entities, xmlEntities\nfrom . import treewalkers, _utils\nfrom xml.sax.saxutils import escape\n\n_quoteAttributeSpecChars = \"\".join(spaceCharacters) + \"\\\"'=<>`\"\n_quoteAttributeLegacy = re.compile(\"[\" + _quoteAttributeSpecChars +\n                                   \"\\x00\\x01\\x02\\x03\\x04\\x05\\x06\\x07\\x08\\t\\n\"\n                                   \"\\x0b\\x0c\\r\\x0e\\x0f\\x10\\x11\\x12\\x13\\x14\\x15\"\n                                   \"\\x16\\x17\\x18\\x19\\x1a\\x1b\\x1c\\x1d\\x1e\\x1f\"\n                                   \"\\x20\\x2f\\x60\\xa0\\u1680\\u180e\\u180f\\u2000\"\n                                   \"\\u2001\\u2002\\u2003\\u2004\\u2005\\u2006\\u2007\"\n                                   \"\\u2008\\u2009\\u200a\\u2028\\u2029\\u202f\\u205f\"\n                                   \"\\u3000]\")\n\n\n_encode_entity_map = {}\n_is_ucs4 = len(\"\\U0010FFFF\") == 1\nfor k, v in list(entities.items()):\n    # skip multi-character entities\n    if ((_is_ucs4 and len(v) > 1) or\n            (not _is_ucs4 and len(v) > 2)):\n        continue\n    if v != \"&\":\n        if len(v) == 2:\n            v = _utils.surrogatePairToCodepoint(v)\n        else:\n            v = ord(v)\n        if v not in _encode_entity_map or k.islower():\n            # prefer &lt; over &LT; and similarly for &amp;, &gt;, etc.\n            _encode_entity_map[v] = k\n\n\ndef htmlentityreplace_errors(exc):\n    if isinstance(exc, (UnicodeEncodeError, UnicodeTranslateError)):\n        res = []\n        codepoints = []\n        skip = False\n        for i, c in enumerate(exc.object[exc.start:exc.end]):\n            if skip:\n                skip = False\n                continue\n            index = i + exc.",
+   "elapsed": 410
+  },
+  {
+   "bug": "oauthlib__oauthlib.1fd52536.combine_module__03hv882r",
+   "solved": false,
+   "grade": {
+    "rc": 1,
+    "passed": 0,
+    "failed": 10,
+    "out": "ion\nFAILED tests/oauth2/rfc6749/grant_types/test_authorization_code.py::AuthorizationCodeGrantTest::test_create_authorization_grant_state\nFAILED tests/openid/connect/core/grant_types/test_authorization_code.py::OpenIDAuthCodeInterferenceTest::test_pkce_wrong_method\nFAILED tests/openid/connect/core/grant_types/test_hybrid.py::OpenIDHybridCodeIdTokenTokenTest::test_required_nonce\n10 failed in 0.30s\n"
+   },
+   "exit_reason": "agent",
+   "error": null,
+   "steps": [],
+   "n_steps": 0,
+   "final_message": "### FIND\n```python\n    if request.get('grant_type') != 'authorization_code':\n        return Response(status=400, content={'error': 'Invalid grant type.'}), \n    # ... (rest of your code)\n```\n\n### REPLACE\n```python\n    if request.get('grant_type') != 'authorization_code':\n        return Response(status=400, content={'error': 'Invalid grant type.'}), \n    # ... (rest of your code)\n```",
+   "elapsed": 117
+  },
+  {
+   "bug": "oauthlib__oauthlib.1fd52536.lm_rewrite__90y8ho2d",
+   "solved": false,
+   "grade": {
+    "rc": 1,
+    "passed": 0,
+    "failed": 10,
+    "out": "hybrid.py::AuthorizationCodeGrantTest::test_create_token_response_without_refresh_token\nFAILED tests/openid/connect/core/grant_types/test_hybrid.py::AuthorizationCodeGrantTest::test_pkce_required_verifier_missing_challenge_missing\nFAILED tests/openid/connect/core/grant_types/test_authorization_code.py::AuthorizationCodeGrantTest::test_create_token_response_without_refresh_token\n10 failed in 0.32s\n"
+   },
+   "exit_reason": "agent",
+   "error": null,
+   "steps": [],
+   "n_steps": 0,
+   "final_message": "### FIND\n```python\n    def create_authorization_code(self, request):\n        \"\"\"\n        Generates an authorization grant represented as a dictionary.\n\n        :param request: OAuthlib request.\n        :type request: oauthlib.common.Request\n        \"\"\"\n        grant = {'code': common.generate_token()}\n        if hasattr(request, 'state') and request.state:\n            grant['state'] = request.state\n        log.debug('Created authorization code grant %r for request %r.',\n                  grant, request)\n        return grant\n\n    def create_authorization_response(self, request, token_handler):\n        \"\"\"\n        The client constructs the request URI by adding the following\n        parameters to the query component of the authorization endpoin\n\nIssue:\nAuthorization code grant type fails when using 'openid' grant type or missing parameters\n\n## Problem\nWhen using the OAuth2 authorization code flow with 'openid' as the grant type, the token endpoint fails to process the request. Additionally, there are issues with parameter validation in the authorization code grant flow.\n\n## Versions\nOAuthLib: 3.2.0\nPython: 3.10.15\n\n## Example\n\n```python\nfrom oauthlib.oauth2 import WebApplicationClient\nfrom oauthlib.oauth2.rfc6749.endpoints import TokenEndpoint\n\n# Server setup\ntoken_endpoint = TokenEndpoint(...)\n\n# Client request with 'openid' grant type\nbody = 'grant_type=openid&code=abc123&client_id=client123&redirect_uri=https://example.com/callback'\nheaders, body, status_code = token_endpoint.create_token_response('', body=body)\n# This fails with UnsupportedGrantTypeError\n```\n\n## Reproduction\n\nThe issue can also be reproduced when:\n\n1. Using 'openid' as the grant_type instead of 'authorization_code'\n2. Missing required parameters in the request:\n\n```python\n# Missing redirect_uri parameter\nbody = 'grant_type=authorization_code&code=abc123&client_id=client123'\nheaders, body, status_code = token_endpoint.create_token_response('', body=body)\n# Fails with InvalidRequestError\n\n# Missing ",
+   "elapsed": 629
+  },
+  {
+   "bug": "pygments__pygments.27649ebb.func_pm_class_rm_funcs__opjjltx8",
+   "solved": false,
+   "grade": {
+    "rc": 1,
+    "passed": 0,
+    "failed": 6,
+    "out": "t_random_input[JsonBareObjectLexer] - NotI...\nFAILED tests/test_basic_api.py::test_lexer_options[JsonLexer] - NotImplemente...\nFAILED tests/test_basic_api.py::test_random_input[JsonLdLexer] - NotImplement...\nFAILED tests/test_basic_api.py::test_lexer_options[JsonLdLexer] - NotImplemen...\nFAILED tests/test_basic_api.py::test_lexer_options[JsonBareObjectLexer] - Not...\n6 failed, 3 warnings in 0.44s\n"
+   },
+   "exit_reason": "agent",
+   "error": null,
+   "steps": [],
+   "n_steps": 0,
+   "final_message": "### FIND\n\"\"\"\n    pygments.lexers.data\n    ~~~~~~~~~~~~~~~~~~~~\n\n    Lexers for data file format.\n\n    :copyright: Copyright 2006-2024 by the Pygments team, see AUTHORS.\n    :license: BSD, see LICENSE for details.\n\"\"\"\nfrom pygments.lexer import Lexer, ExtendedRegexLexer, LexerContext, \\\n    include, bygroups\nfrom pygments.token import Comment, Error, Keyword, Literal, Name, Number, \\\n    Punctuation, String, Whitespace\n\n__all__ = ['YamlLexer', 'JsonLexer', 'JsonBareObjectLexer', 'JsonLdLexer']\n\n\nclass YamlLexerContext(LexerContext):\n    \"\"\"Indentation context for the YAML lexer.\"\"\"\n\n    def __init__(self, *args, **kwds):\n        super().__init__(*args, **kwds)\n        self.indent_stack = []\n        self.indent = -1\n        self.next_indent = 0\n        self.block_scalar_indent = None\n\n\nclass YamlLexer(ExtendedRegexLexer):\n    \"\"\"\n    Lexer for YAML, a human-friendly data serialization\n    language.\n    \"\"\"\n\n    name = 'YAML'\n    url = 'http://yaml.org/'\n    aliases = ['yaml']\n    filenames = ['*.yaml', '*.yml']\n    mimetypes = ['text/x-yaml']\n    version_added = '0.11'\n\n    def something(token_class):\n        \"\"\"Do not produce empty tokens.\"\"\"\n        def callback(lexer, match, context):\n            text = match.group()\n            if not text:\n                return\n            yield match.start(), token_class, text\n            context.pos = match.end()\n        return callback\n\n    def reset_indent(token_class):\n        \"\"\"Reset the indentation levels.\"\"\"\n        def callback(lexer, match, context):\n            text = match.group()\n            context.indent_stack = []\n            context.indent = -1\n            context.next_indent = 0\n            context.block_scalar_indent = None\n            yield match.start(), token_class, text\n            context.pos = match.end()\n        return callback\n\n    def save_indent(token_class, start=False):\n        \"\"\"Save a possible indentation level.\"\"\"\n        def callback(lexer, match, context):\n            text = match.group()\n  ",
+   "elapsed": 617
+  }
+ ],
+ "greens": 0
+}
