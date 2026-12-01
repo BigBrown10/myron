@@ -240,6 +240,25 @@ free; `PROD_ONLY` skips completed bugs.
 
 ## 11. Roadmap (ordered by value, each additive)
 
+0. **HARDENING GATE — before any new feature (execute in a FRESH session, not after a long
+   context): the repo is public and audited; quality is now external.**
+   - Split `prod_loop.py` (~1000 lines) into: `grading.py` (proof-of-brokenness + F2P grade,
+     ONE copy), `memory.py` (card schema v3, retrieval, state snapshots), `teacher.py`
+     (agentic teacher + candidates + spend caps), `router.py` (tier order + difficulty),
+     `localize.py` (traceback frames + SBFL + discriminating lines). `prod_loop.py` becomes
+     the thin driver.
+   - Unit tests for every file-mutating piece (these can silently corrupt work):
+     `sr_fix.apply_sr`, `rescue_apply` (incl. ambiguity guard), state-replay, `parse_sr`,
+     card save/load round-trip. pytest, stdlib only, fixtures from real cards.
+   - Type hints on all public functions in the split modules; `python -m mypy code/` clean
+     or explicitly waived per line.
+   - Dead-code sweep: diag_* scripts move to `tools/`, legacy one-shot-era scripts get a
+     `legacy/` marker header or deletion (git history keeps them).
+   - Smoke gate: the 4-bug pool pass must stay 4/4 `solved-by-memory` after the refactor.
+   - NMAFC wiring (feedback 2026-12-01): test-based card validity (replay vs snapshot,
+     demote on failure) + supersession (`invalid_at`) + append-only history + family
+     consolidation — built as `memory.py`'s lifecycle layer, replacing time-based decay.
+
 1. **State-card replay proof** — next pass shows $0.00 on solved bugs.
    (Unblocks everything below.)
 2. **Full 39-pool prod pass** with the complete ladder, single runner,
