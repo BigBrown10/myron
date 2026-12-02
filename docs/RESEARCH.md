@@ -177,3 +177,25 @@ audit; patch-similarity stratification (learning-without-replay visible only
 below the similarity threshold); MuBench-style mutation-operator families as
 the disease taxonomy precedent. This protocol is what the LOIO runs must
 follow — no ad-hoc ablations.
+
+## R10. Model composition (qwen+gemma "as one") — RESEARCHED 2 Dec
+
+**Verdict: cross-family weight composition is NOT buildable** (Qwen3.5-4B
+hidden ~2560/36L/~151k vocab vs Gemma2-2B 2304/26L/~256k + soft-capping —
+fails every axis; mergekit issue #361/#640 confirm cross-family fails in
+practice). Self-MoA (arXiv 2502.00674) adds: mixing DIFFERENT models'
+outputs underperforms self-ensembling the best one by 6.6% — evidence
+AGAINST qwen+gemma output blending. The router (our race tiers) remains
+strictly better than every buildable cross-family alternative.
+
+**BUILDABLE, no training — same-family Qwen3.5-4B pair (stock + myron-4b):**
+1. mergekit-moe Qwen3MoE: stock = base (attention + 1 expert), myron-4b
+   MLPs = 2nd expert, `hidden` gate -> GGUF -> Ollama (1-2 days, pin
+   llama.cpp). Preserves both specialties in ONE artifact.
+2. TIES/DARE/soup merge: 1 hour, one file, but dilutes specialty.
+**REJECTED:** BTX/Drop-Upcycling (20-80B-token routing finetune = training);
+franken depth-stacks cross-family (research-only); token surgeon solves
+tokenizer mismatch only. Tri-Meru: unverifiable, treat as noise.
+
+Bottom line: router > every buildable composition for quality-per-token;
+the MoE artifact is the only route to "one model" with specialty preserved.
