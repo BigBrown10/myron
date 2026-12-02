@@ -624,7 +624,8 @@ def main():
     pool = json.load(open("C:/Users/edogu/myron/results/pool_validated.json"))
     todo = [(b, r) for b, r in pool["rows"].items()
             if r.get("verdict") in ("validated", "needs-repro")
-            and r.get("f2p") and b in exam]
+            and b in exam
+            and (r.get("f2p") or r.get("verdict") == "needs-repro")]
     print(f"pool pass: {len(todo)} git-appliable bugs "
           f"(validated + needs-repro)", flush=True)
     only = os.environ.get("PROD_ONLY", "").strip()
@@ -638,25 +639,46 @@ def main():
     results, greens = [], 0
     t0 = time.time()
     os.makedirs(GOLD_DIR, exist_ok=True)
+    real_grade = L.grade  # restore after per-bug suite-grader shims
     for k, (bug, info) in enumerate(todo):
         e = exam[bug]
         repo = os.path.join(REPOS, bug)
         f2p = info["f2p"]
+        suite_mode = info.get("verdict") == "needs-repro" or not f2p
+        sg = None
+        # CLEAN FIRST — a baseline measured on a dirty tree poisons every
+        # comparison (measured: soupsieve inherited an injected tree from a
+        # killed run -> 313->313 false "not broken")
         run("git checkout -- . && git clean -fd", repo, 60)
+        if suite_mode:
+            # needs-repro class: baseline-comparison grading (R3-lite).
+            # The clean-suite baseline is measured BEFORE injection.
+            sg = G.SuiteGrader(repo, L.venv_py(bug))
+            sg.baseline()
+            L.grade = lambda b, f: (sg.solved(), {"suite": True})
         # gold patch lives OUTSIDE the repo — git clean cannot delete it
         gold = os.path.join(
             GOLD_DIR, re.sub(r"[^A-Za-z0-9_.-]", "_", bug)[:100] + ".patch")
         open(gold, "w", encoding="utf-8", newline="\n").write(e["patch"])
         rc, _ = run(f'git apply "{gold}"', repo, 120)
-        # PROOF OF BROKENNESS: >=1 F2P test must FAIL after injection
-        n_fail = f2p_failure_count(bug, f2p) if rc == 0 else -1
-        if rc != 0 or n_fail <= 0:
+        # PROOF OF BROKENNESS: F2P fail count OR suite-baseline drop
+        # (ONE suite run — two calls double the cost for no information)
+        n_fail, broke = None, False
+        if rc == 0:
+            if suite_mode:
+                n_fail = sg.broken()[1]
+                broke = sg.broken_ok
+            else:
+                n_fail = f2p_failure_count(bug, f2p)
+                broke = n_fail > 0
+        if rc != 0 or not broke:
             results.append({"bug": bug, "verdict": "inject-failed",
                             "apply_rc": rc, "f2p_failed": n_fail})
             json.dump({"rows": results, "greens": greens}, open(OUT, "w"),
                       indent=1)
             print(f"[{k+1}/{len(todo)}] {bug[:44]:44s} inject-failed "
-                  f"(rc={rc}, failed={n_fail})", flush=True)
+                  f"(rc={rc}, brokenness={n_fail})", flush=True)
+            L.grade = real_grade
             run("git checkout -- . && git clean -fd", repo, 60)
             continue
 
@@ -823,7 +845,9 @@ def main():
         json.dump({"rows": results, "greens": greens}, open(OUT, "w"), indent=1)
         print(f"[{k+1}/{len(todo)}] {bug[:44]:44s} {str(verdict)[:44]:44s} "
               f"({(time.time()-t0)/60:.0f}m)", flush=True)
+        L.grade = real_grade  # restore F2P grader (per-bug shim lifetime)
         run("git checkout -- . && git clean -fd", repo, 60)
+    L.grade = real_grade
     print(f"\n==== PROD LOOP: {greens}/{len(results)} SOLVED ====", flush=True)
 
 

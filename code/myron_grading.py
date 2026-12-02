@@ -85,3 +85,50 @@ def extract_sr_from_patch(patch: str) -> 'list[tuple[str, str]]':
     if cur_old or cur_new:
         out.append(("\n".join(cur_old), "\n".join(cur_new)))
     return [(o, n) for o, n in out if o.strip() or n.strip()][:4]
+
+
+def suite_outcome(repo: str, vpy: str) -> 'tuple[int, int, int]':
+    """Full-suite outcome: (returncode, passed, errors). The needs-repro
+    class grades by BASELINE COMPARISON (measured on soupsieve/deepdiff:
+    their brokenness shows as collection errors + pass-count drops, not
+    FAILED lines) — execution-graded, no repro synthesis required."""
+    p = subprocess.run(
+        f'"{vpy}" -m pytest -q --no-header -p no:cacheprovider tests '
+        f'--tb=no --continue-on-collection-errors',
+        cwd=repo, capture_output=True, text=True, shell=True, timeout=1800,
+        encoding="utf-8", errors="replace")
+    out = (p.stdout or "") + (p.stderr or "")
+    mp = re.findall(r"(\d+) passed", out)
+    me = re.findall(r"(\d+) error", out)
+    return (p.returncode, int(mp[-1]) if mp else 0,
+            int(me[-1]) if me else 0)
+
+
+class SuiteGrader:
+    """Baseline-comparison grader for needs-repro bugs.
+
+    baseline() on the clean tree; broken() after injection (pass drop or
+    error growth); solved() = baseline restored (passes back, errors back).
+    """
+    def __init__(self, repo: str, vpy: str) -> None:
+        self.repo, self.vpy = repo, vpy
+
+    def baseline(self) -> 'tuple[int, int]':
+        _, passed, errors = suite_outcome(self.repo, self.vpy)
+        self.base_pass, self.base_err = passed, errors
+        print(f"    suite baseline: passed={passed} errors={errors}",
+              flush=True)
+        return passed, errors
+
+    def broken(self) -> 'tuple[bool, str]':
+        _, passed, errors = suite_outcome(self.repo, self.vpy)
+        ok = passed < self.base_pass or errors > self.base_err
+        self.broken_ok = ok
+        why = f"passed {self.base_pass}->{passed}, errors {self.base_err}->{errors}"
+        print(f"    suite brokenness: {why} -> {'BROKEN' if ok else 'NO'}",
+              flush=True)
+        return ok, why
+
+    def solved(self) -> bool:
+        _, passed, errors = suite_outcome(self.repo, self.vpy)
+        return passed >= self.base_pass and errors <= self.base_err
