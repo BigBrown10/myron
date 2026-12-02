@@ -315,8 +315,15 @@ def call_model(messages, tools, model, endpoint, key):
                 body = dict(body)  # keep body intact
                 print(f"    rotating OpenRouter key", flush=True)
             wait = min(2 ** attempt * 2, 30)   # 2,4,8,16,30s backoff
+            # include the endpoint's own error body — HTTP codes alone
+            # cannot distinguish gateway flakes from bad params
+            detail = ""
+            try:
+                detail = exc.read(300).decode("utf-8", "replace")
+            except Exception:
+                detail = str(exc)[:120]
             print(f"    retry {attempt+1}/{MAX_RETRIES} "
-                  f"({type(exc).__name__}: {str(exc)[:80]}) in {wait}s", flush=True)
+                  f"({type(exc).__name__}: {detail}) in {wait}s", flush=True)
             time.sleep(wait)
     raise RuntimeError(f"llm_query_error after {MAX_RETRIES} retries: {last_err}")
 

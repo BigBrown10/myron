@@ -24,7 +24,9 @@ import myron_grading as G          # proof-of-brokenness + state snapshots
 import myron_memory as M           # card v3 store + retrieval + family rules
 import myron_teacher as T          # paid tier: agentic teacher + helpers
 
-OUT = "C:/Users/edogu/myron/results/prod_loop_results.json"
+OUT = os.environ.get(
+    "PROD_OUT",
+    "C:/Users/edogu/myron/results/prod_loop_results.json")
 CARDS_DIR = M.CARDS_DIR
 GOLD_DIR = "C:/bugdata/gold_patches"         # OUTSIDE repos: git clean can't eat it
 EYES = ["qwen3.5:4b", "gemma2:2b"]          # both eyes, tools eye first
@@ -615,6 +617,37 @@ def cooperative_eye(e, repo, pfiles, f2p, memory, gold):
 
 
 # ---------------------------------------------------------------- driver
+def find_parent_commit(repo: str, patch_path: str,
+                       max_walk: int = 300) -> 'str | None':
+    """Time travel for stale patches: walk the repo's history newest ->
+    oldest until the patch fits (git apply --check). Returns the commit
+    sha (checked out) or None. Unlocks the inject-failed class
+    (measured: 23/39 bugs whose checkouts diverged from the photo)."""
+    log = subprocess.run(
+        "git log --format=%H", cwd=repo, capture_output=True, text=True,
+        shell=True, timeout=120)
+    shas = (log.stdout or "").split()
+    # shallow-clone fix (measured: pandas/ross/studio/midea/openmdao all
+    # walk-missed because local clones are depth-limited): unshallow once
+    if len(shas) < 30:
+        subprocess.run("git fetch --unshallow --tags", cwd=repo,
+                       capture_output=True, shell=True, timeout=600)
+        log = subprocess.run(
+            "git log --format=%H", cwd=repo, capture_output=True,
+            text=True, shell=True, timeout=120)
+        shas = (log.stdout or "").split()[:max_walk]
+    shas = shas[:max_walk]
+    for sha in shas:
+        run(f"git checkout {sha}", repo, 120)
+        rc, _ = run(f'git apply --check "{patch_path}"', repo, 120)
+        if rc == 0:
+            rc2, _ = run(f'git apply "{patch_path}"', repo, 120)
+            if rc2 == 0:
+                print(f"    parent commit found: {sha[:10]}", flush=True)
+                return sha
+    return None
+
+
 def main():
     exam = {}
     for l in open(EXAM, encoding="utf-8"):
@@ -623,9 +656,11 @@ def main():
             exam[row["id"]] = row
     pool = json.load(open("C:/Users/edogu/myron/results/pool_validated.json"))
     todo = [(b, r) for b, r in pool["rows"].items()
-            if r.get("verdict") in ("validated", "needs-repro")
+            if r.get("verdict") in ("validated", "needs-repro",
+                                    "inject-failed")
             and b in exam
-            and (r.get("f2p") or r.get("verdict") == "needs-repro")]
+            and (r.get("f2p") or r.get("verdict") == "needs-repro"
+                 or r.get("verdict") == "inject-failed")]
     print(f"pool pass: {len(todo)} git-appliable bugs "
           f"(validated + needs-repro)", flush=True)
     only = os.environ.get("PROD_ONLY", "").strip()
@@ -633,17 +668,46 @@ def main():
         keys = [k.strip() for k in only.split(",") if k.strip()]
         todo = [(b, r) for b, r in todo if any(k in b for k in keys)]
         print(f"PROD_ONLY filter: {len(todo)} bugs", flush=True)
+    skip = os.environ.get("SKIP_BUGS", "").strip()
+    if skip:
+        skips = [k.strip() for k in skip.split(",") if k.strip()]
+        before = len(todo)
+        todo = [(b, r) for b, r in todo
+                if not any(k in b for k in skips)]
+        print(f"SKIP_BUGS: {before - len(todo)} bugs skipped", flush=True)
     print(f"PROD LOOP: {len(todo)} bugs | eyes={EYES} | "
           f"teacher=glm-5.3-flash | memory=ON", flush=True)
 
+    # RESUME: load the existing ledger — finished bugs are skipped, not
+    # re-run (checkpoints survive restarts, measured after the PC reboot
+    # killed a 4-hour pass mid-pool)
     results, greens = [], 0
+    done = set()
+    if os.path.isfile(OUT):
+        try:
+            prev = json.load(open(OUT, encoding="utf-8"))
+            results = prev.get("rows", [])
+            greens = prev.get("greens", 0)
+            for r in results:
+                v = r.get("verdict", "")
+                if v.startswith(("solved-by", "teacher-agent-failed",
+                                 "inject-failed", "flagged-hard")):
+                    done.add(r["bug"])
+            print(f"RESUME: {len(done)} finished verdicts loaded from ledger",
+                  flush=True)
+        except Exception:
+            results, greens = [], 0
+    todo = [(b, r) for b, r in todo if b not in done]
+    print(f"PROD LOOP: {len(todo)} bugs to run "
+          f"({len(done)} already checkpointed) | eyes={EYES} | "
+          f"teacher=doubleword-DeepSeek first | memory=ON", flush=True)
     t0 = time.time()
     os.makedirs(GOLD_DIR, exist_ok=True)
     real_grade = L.grade  # restore after per-bug suite-grader shims
     for k, (bug, info) in enumerate(todo):
         e = exam[bug]
         repo = os.path.join(REPOS, bug)
-        f2p = info["f2p"]
+        f2p = info.get("f2p") or []
         suite_mode = info.get("verdict") == "needs-repro" or not f2p
         sg = None
         # CLEAN FIRST — a baseline measured on a dirty tree poisons every
@@ -661,6 +725,17 @@ def main():
             GOLD_DIR, re.sub(r"[^A-Za-z0-9_.-]", "_", bug)[:100] + ".patch")
         open(gold, "w", encoding="utf-8", newline="\n").write(e["patch"])
         rc, _ = run(f'git apply "{gold}"', repo, 120)
+        if rc != 0 and info.get("verdict") == "inject-failed":
+            # time travel: find the commit the photo was taken at
+            run("git checkout -- . && git clean -fd", repo, 60)
+            sha = find_parent_commit(repo, gold)
+            if sha:
+                rc, _ = run(f'git apply "{gold}"', repo, 120)
+                if rc == 0 and suite_mode:
+                    # the code changed under the venv — re-baseline
+                    sg.baseline()
+            else:
+                print(f"    no parent commit fits within walk", flush=True)
         # PROOF OF BROKENNESS: F2P fail count OR suite-baseline drop
         # (ONE suite run — two calls double the cost for no information)
         n_fail, broke = None, False
