@@ -23,9 +23,12 @@ extract_sr_from_patch = G.extract_sr_from_patch
 OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
 
 # AMD tokenlab free endpoint (verified live 2026-12-01: DeepSeek-V4.1-Flash
-# answers) — the free frontier-class agentic teacher
-AMD_URL = os.environ.get("AMD_BASE_URL", "https://api.tokenlab.amd.com/v1") \
-    .rstrip('/')
+# answers, WITH tools) — the free frontier-class agentic teacher.
+# NOTE: full chat-completions URL — leaf_run/call_model post to `endpoint`
+# directly (a bare base URL 404s — measured).
+AMD_URL = (os.environ.get("AMD_BASE_URL",
+                          "https://api.tokenlab.amd.com/v1").rstrip('/')
+           + "/chat/completions")
 AMD_KEY = os.environ.get("AMD_API_KEY", "")
 if not AMD_KEY:
     try:
@@ -145,9 +148,13 @@ def teacher_solve(bug: str, e: dict, repo: str, pfiles: 'list[str]',
                 print(f"    teacher {model} crashed: {str(exc)[:100]}", flush=True)
                 break
             pin, pout = r.get("prompt_tokens", 0), r.get("completion_tokens", 0)
-            for fam, (pi, po) in PRICE.items():
-                if fam in model:
-                    spend += pin / 1e6 * pi + pout / 1e6 * po
+            # ONLY billed endpoints count spend — AMD/NVIDIA are free
+            # (measured: the "deepseek" substring matched AMD's free
+            # DeepSeek and inflated the ledger)
+            if url == OPENROUTER_URL:
+                for fam, (pi, po) in PRICE.items():
+                    if fam in model:
+                        spend += pin / 1e6 * pi + pout / 1e6 * po
             print(f"    teacher spend so far: ${spend:.4f}", flush=True)
             solved, g = L.grade(bug, f2p)
             if solved:
