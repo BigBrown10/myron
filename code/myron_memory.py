@@ -79,3 +79,73 @@ def retrieve_cards(bug: str) -> str:
                           f"### REPLACE\n{str(ed['replace'])[:400]}\n")
         adapter += block
     return adapter[:4000]
+
+
+# ---------------------------------------------------------------- lifecycle
+# NMAFC/repmem machinery, adapted for CODE cards (2026-12-02):
+# validity = re-execution ("does the replay still work"), NOT recency.
+# supersession = invalid_at on contradicted cards. history = append-only.
+
+HISTORY_PATH = "C:/Users/edogu/myron/results/card_history.jsonl"
+
+
+def _append_history(event: dict) -> None:
+    event["at"] = time.strftime("%Y-%m-%d %H:%M")
+    with open(HISTORY_PATH, "a", encoding="utf-8") as fh:
+        fh.write(json.dumps(event) + chr(10))
+
+
+def supersede(bug: str, retired_by: str, reason: str) -> int:
+    """Mark every other card for this bug invalid_at (supersession)."""
+    n = 0
+    if not os.path.isdir(CARDS_DIR):
+        return 0
+    for cp in os.listdir(CARDS_DIR):
+        if not cp.endswith(".json"):
+            continue
+        path = os.path.join(CARDS_DIR, cp)
+        try:
+            c = json.load(open(path, encoding="utf-8"))
+        except Exception:
+            continue
+        if c.get("bug", c.get("bug_id")) != bug or c.get("invalid_at"):
+            continue
+        if re.sub(r"[^A-Za-z0-9_.-]", "_", bug) + ".json" == cp:
+            continue  # the new card itself
+        c["invalid_at"] = time.strftime("%Y-%m-%d %H:%M")
+        c["invalid_reason"] = reason[:200]
+        c["retired_by"] = retired_by
+        json.dump(c, open(path, "w", encoding="utf-8"), indent=1)
+        _append_history({"event": "supersede", "card": cp, "by": retired_by,
+                         "reason": reason[:100]})
+        n += 1
+    return n
+
+
+def validate_card(card: dict, repo: str) -> 'tuple[bool, str]':
+    """TEST-BASED VALIDITY (the code-era replacement for time decay):
+    a card is valid iff its stored pre-state still matches the repo's
+    files. If the repo moved on, the card is stale — replay would write
+    the wrong fix. No grading needed for the cheap check."""
+    st = card.get("state") or {}
+    pre, post = st.get("pre") or {}, st.get("post") or {}
+    if not pre:
+        return True, "no-state (always candidate)"
+    for hf, prec in pre.items():
+        fp = os.path.join(repo, hf)
+        if not os.path.isfile(fp):
+            return False, f"file gone: {hf}"
+        if open(fp, encoding="utf-8", errors="replace").read() != prec:
+            return False, f"repo moved on: {hf}"
+    return True, "pre-state matches (replayable)"
+
+
+def save_card_with_lifecycle(bug, edits, source, trigger, fix_pattern,
+                             strategy="", state=None):
+    """save_card + supersession + history — the NMAFC merge entry point."""
+    n = supersede(bug, source, f"superseded by {source} solve")
+    if n:
+        print(f"    LIFECYCLE: {n} older card(s) superseded", flush=True)
+    save_card(bug, edits, source, trigger, fix_pattern, strategy=strategy,
+              state=state)
+    _append_history({"event": "save", "bug": bug, "source": source})
