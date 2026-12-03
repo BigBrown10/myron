@@ -278,3 +278,28 @@ free; `PROD_ONLY` skips completed bugs.
 
 *This document replaces all verbal summaries. If code and doc disagree,
 the doc is wrong — fix the doc, then the code, in that order.*
+
+## 12. POOL BUILDER — the supply chain (priority build, 3 Dec)
+
+Decision 2 Dec: the 25 stale-pool bugs are dead infrastructure (refused
+identically with and without auto-repair). Stop env archaeology — build
+fresh. Two sources:
+
+A. REBUILD the existing 25 (no harvest needed):
+   1. full clone / git fetch --unshallow
+   2. find parent commit: walk history, git apply --check (built:
+      find_parent_commit)
+   3. checkout parent commit
+   4. FRESH VENV: python -m venv + pip install -e . + pytest + deps from
+      imports (env doctor seeded with the package itself)
+   5. suite baseline -> must be measurable (passed>0 or clean errors)
+   6. inject -> proof of brokenness -> enter the pool
+   Each step gated; failures logged with the step name, not silently.
+
+B. HARVEST new bugs to 500 (after A proves the pipeline):
+   same steps, fed by fresh GitHub issues + their real fixes
+   (SWE-bench-style: issue text + parent commit + gold patch + tests).
+
+RULE: a bug enters the pool ONLY through the builder — no hand-cloned
+repos, no stale checkouts, no unverified brokenness. The pool-builder is
+the supply chain; every later tier assumes its guarantees.
