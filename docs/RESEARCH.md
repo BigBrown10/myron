@@ -199,3 +199,51 @@ tokenizer mismatch only. Tri-Meru: unverifiable, treat as noise.
 
 Bottom line: router > every buildable composition for quality-per-token;
 the MoE artifact is the only route to "one model" with specialty preserved.
+
+## R11. Baked-in retrieval (embedder inside the model) — RESEARCHED 3 Dec
+
+**Question:** can the card-embedder/retriever be baked INTO the model
+(NMAFC-in-weights) instead of living beside it in the harness?
+
+**Landscape (live-searched 3 Dec):** RETRO (ICML'22) — retrieval inside the
+forward pass via chunked cross-attention, frozen BERT retriever; Atlas
+(JMLR'23) — jointly-trained retriever, index refresh ~30% overhead; the
+lineage's SOTA is 48B (InstructRetro 2310.07713) — NO sub-4B replication
+published. 2025-26 successors: joint retriever+LM fine-tuning (2510.01600),
+retrieval-head training via Gumbel-TopK on Mistral-7B (+17 EM LOFT,
+2501.08248), Memory-R1 (2508.19828, RL-trained ADD/UPDATE/DELETE at 3-14B),
+Re3 (2509.01306, learnable query-aware soft-gating over semantic+temporal).
+**Lifecycle twist:** deterministic supersession now published (MemStrata
+2606.26511 bi-temporal ledger; Fortunate Recall 2609.10413 — beats
+Mem0/MemoryOS on LifecycleBench; TEM 2610.21900 versioned records), but
+retrieval that LEARNS lifecycle semantics jointly with the LM is NOT FOUND
+as one system — the seam is open. Notably supports our design: cosine
+similarity alone is near-chance at staleness detection (0.59 AUROC,
+MemStrata) — deterministic gates (ours) over learned rankers (Re3).
+
+**iGPU feasibility:** Intel iGPU LoRA ceiling measured externally at 1.5B
+BF16 (7B OOMs before forward); our Iris Xe already runs 4B BF16 (23k
+steps/night Nov 8) — above the published ceiling. BERT-class trainable
+retriever (~22-110M) is a negligible param add; constraint is engineering
+(in-batch negatives, Atlas-style index refresh).
+
+**VERDICT TREE (ranked by expected value):**
+1. ADOPTED-NEXT: external store + trainable lifecycle-gated ranker
+   (Re3-style soft-gate over semantic+recency; supersession stays
+   DETERMINISTIC per MemStrata). Days of work; completes the 3 Dec
+   retrieval-v2 (heuristic gates -> learned gates); NMAFC gate-as-router
+   claim carries the novelty. Low risk.
+2. QUEUED: LoRA-train myron-4b on retrieval-decision traces (Memory-R1
+   variant: learn WHEN/WHICH card at 4B). Weeks; moderate novelty; low-med
+   risk. Needs the trajectory corpus (harvest first).
+3. RESEARCH-RISK: mid-forward-pass retrieval head on 4B (2501.08248
+   Gumbel-TopK recipe). First sub-7B instance if it works = headline, but
+   high risk + iGPU memory pressure. Only after 1-2 prove the corpus.
+4. REJECTED: full RETRO at 4B — no published path, months of training,
+   architecture surgery. Do not attempt.
+
+**Bottom line:** "bake the embedder in" splits three ways: gates can be
+learned (option 1, next), the card-selection DECISION can be trained into
+weights (option 2, queued), retrieval-in-attention can be built (option 3,
+high-risk paper 3). The unchanged truth: the STORE stays external — cards
+grow nightly without retraining, which is the whole cost thesis.
