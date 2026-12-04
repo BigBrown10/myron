@@ -41,10 +41,28 @@ if not AMD_KEY:
         pass
 
 
+# doubleword.ai gateway (added 2 Dec, user-provided key in rivalnet/.env):
+# same DeepSeek-V4.1-Flash family that solved the 4 validated bugs.
+# Verified live 2026-12-02 (content OK at real max_tokens; reasoning_content
+# fallback already in teacher_call).
+DW_URL = "https://api.doubleword.ai/v1/chat/completions"
+DW_KEY = os.environ.get("DOUBLEWORD_API_KEY", "")
+if not DW_KEY:
+    try:
+        with open("C:/Users/edogu/rivalnet/.env") as fh:
+            for l in fh:
+                if l.startswith("DOUBLEWORD_API_KEY"):
+                    DW_KEY = l.split("=", 1)[1].strip()
+                    break
+    except OSError:
+        pass
+
+
 def teacher_call(prompt: str) -> 'tuple[str, str]':
-    """Free-teacher chain (user directive 1 Dec): NVIDIA nemotron/glm,
-    AMD DeepSeek. OpenRouter free models as last resort."""
+    """Free/billed teacher chain (user directive): doubleword DeepSeek flash
+    first (the 4/4 model), NVIDIA nemotron/glm, AMD DeepSeek, OpenRouter."""
     attempts = [
+        (DW_URL, "deepseek-ai/DeepSeek-V4.1-Flash", DW_KEY),
         (L.NVIDIA_URL, "nvidia/nemotron-3.5-super-vl-120b-a12b", L.NV_KEY),
         (L.NVIDIA_URL, "nvidia/nemotron-3.5-lightning-30b-a3b", L.NV_KEY),
         (L.NVIDIA_URL, "z-ai/glm-5.3-flash", L.NV_KEY),
@@ -57,7 +75,9 @@ def teacher_call(prompt: str) -> 'tuple[str, str]':
                 "max_tokens": 4096, "temperature": 0.2}
         if url == L.NVIDIA_URL:
             body["chat_template_kwargs"] = {"enable_thinking": False}
-        else:
+        elif url == OPENROUTER_URL:
+            # measured: doubleword 400s on the `reasoning` parameter —
+            # scope it to OpenRouter only
             body["reasoning"] = {"enabled": False}
         headers = {"Content-Type": "application/json"}
         if key:
@@ -85,18 +105,20 @@ def teacher_solve(bug: str, e: dict, repo: str, pfiles: 'list[str]',
     reads files, edits, runs the tests itself — like Claude Code would.
     No SR-format choke-point. Models tried in order, first that works."""
     candidates = [
-        # agentic teacher line (user directive 1 Dec + measured): AMD
-        # DeepSeek first (frontier-class coder, FREE, verified live) —
-        # it is the model family that went 4/4 on the validated pool.
-        # NVIDIA nemotron next; GLM excluded from AGENTIC (returns empty
-        # content with tools — measured) but kept in plain-text chain.
+        # agentic teacher line (user directive 3 Dec): DOUBLEWORD FIRST —
+        # dw: DeepSeek V4.1-Flash + GLM-5.3-Flash (the user's own inference
+        # provider, verified through the 4141 proxy same day)
+        ("deepseek-ai/DeepSeek-V4.1-Flash", DW_URL, DW_KEY),
+        ("zai-org/GLM-5.3-Flash", DW_URL, DW_KEY),
         ("DeepSeek-V4.1-Flash", AMD_URL, AMD_KEY),
         ("nvidia/nemotron-3.5-super-vl-120b-a12b", L.NVIDIA_URL, L.NV_KEY),
         ("nvidia/nemotron-3.5-lightning-30b-a3b", L.NVIDIA_URL, L.NV_KEY),
         ("deepseek/deepseek-v4.1-flash-1017", OPENROUTER_URL, L.OR_KEY),
     ]
     SPEND_CAP = float(os.environ.get("TEACHER_CAP", "3.00"))
-    PRICE = {"deepseek": (0.02, 0.20)}   # $/M in, $/M out per model family
+    # spend = BILLED endpoints only; doubleword pricing unknown at write
+    # time — add its per-M rates here if/when it bills.
+    PRICE = {"deepseek": (0.02, 0.20)}
     spend = 0.0
     stage_deadline = time.monotonic() + 1500   # hard 25-min box for ALL teacher work
     targets = [t for t in f2p

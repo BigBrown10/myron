@@ -91,16 +91,31 @@ def suite_outcome(repo: str, vpy: str) -> 'tuple[int, int, int]':
     """Full-suite outcome: (returncode, passed, errors). The needs-repro
     class grades by BASELINE COMPARISON (measured on soupsieve/deepdiff:
     their brokenness shows as collection errors + pass-count drops, not
-    FAILED lines) — execution-graded, no repro synthesis required."""
-    p = subprocess.run(
+    FAILED lines) — execution-graded, no repro synthesis required.
+    HANG-SAFE (measured: werkzeug's suite hung forever — subprocess.run's
+    timeout never completes on Windows because hung children hold the
+    pipes; Popen + taskkill /T actually kills the tree)."""
+    p = subprocess.Popen(
         f'"{vpy}" -m pytest -q --no-header -p no:cacheprovider tests '
         f'--tb=no --continue-on-collection-errors',
-        cwd=repo, capture_output=True, text=True, shell=True, timeout=1800,
-        encoding="utf-8", errors="replace")
-    out = (p.stdout or "") + (p.stderr or "")
+        cwd=repo, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+        text=True, shell=True, encoding="utf-8", errors="replace")
+    try:
+        out, _err = p.communicate(timeout=1800)
+        rc = p.returncode
+    except subprocess.TimeoutExpired:
+        subprocess.run(["taskkill", "/F", "/T", "/PID", str(p.pid)],
+                       capture_output=True)
+        try:
+            out, _err = p.communicate(timeout=30)
+        except Exception:
+            out, _err = "", ""
+        rc = -1
+        out = (out or "") + "\nSUITE-HUNG (killed at 1800s)"
+    out = (out or "") + (_err or "")
     mp = re.findall(r"(\d+) passed", out)
     me = re.findall(r"(\d+) error", out)
-    return (p.returncode, int(mp[-1]) if mp else 0,
+    return (rc, int(mp[-1]) if mp else 0,
             int(me[-1]) if me else 0)
 
 
@@ -132,3 +147,41 @@ class SuiteGrader:
     def solved(self) -> bool:
         _, passed, errors = suite_outcome(self.repo, self.vpy)
         return passed >= self.base_pass and errors <= self.base_err
+
+
+def env_doctor(repo: str, vpy: str, max_rounds: int = 5) -> 'tuple[bool, list]':
+    """Automatic environment repair for dead venvs (measured: sqlfluff x4,
+    conan, cookiecutter, fsspec all refused on baseline=0). Loop: run suite,
+    parse ModuleNotFoundError, pip install the module, retry. Returns
+    (repaired?, installed list). Public-usable tools cannot ship 25/34
+    refusals — this is the fix for the biggest refusal class."""
+    installed = []
+    for _ in range(max_rounds):
+        rc, passed, errors = suite_outcome(repo, vpy)
+        if passed > 0 or rc == 0:
+            return (passed > 0 or errors == 0), installed
+        p = subprocess.run(
+            f'"{vpy}" -m pytest -q --no-header -p no:cacheprovider tests '
+            f'--tb=line --continue-on-collection-errors -x',
+            cwd=repo, capture_output=True, text=True, shell=True,
+            timeout=600, encoding="utf-8", errors="replace")
+        out = (p.stdout or "") + (p.stderr or "")
+        mods = re.findall(r"ModuleNotFoundError: No module named '([\w.]+)'",
+                          out)
+        if not mods:
+            return False, installed
+        mod = mods[0]
+        # py3.12 removed distutils; old repos import distutils.version ->
+        # setuptools' distutils-hack restores it (measured: 11/13 swe25
+        # f2p-pre-inject-errors were exactly this, sympy+django alike)
+        if mod == "distutils" or mod.startswith("distutils."):
+            mod = "setuptools"
+        pkg = mod.split(".")[0]
+        if pkg in installed:
+            return False, installed
+        print(f"    ENV DOCTOR: installing {pkg}", flush=True)
+        subprocess.run(
+            f'"{vpy}" -m pip install {pkg} --quiet',
+            capture_output=True, shell=True, timeout=600)
+        installed.append(pkg)
+    return False, installed

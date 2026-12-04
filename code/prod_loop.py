@@ -717,7 +717,15 @@ def main():
         if suite_mode:
             # needs-repro class: baseline-comparison grading (R3-lite).
             # The clean-suite baseline is measured BEFORE injection.
+            # DEAD-VENV FIX (env doctor): baseline=0 passed on a suite with
+            # errors = broken env, not a broken repo — repair first, then
+            # measure (measured: sqlfluff x4, conan, cookiecutter, fsspec)
             sg = G.SuiteGrader(repo, L.venv_py(bug))
+            _, base_pass, base_err = G.suite_outcome(repo, L.venv_py(bug))
+            if base_pass == 0 and base_err > 0:
+                ok, installed = G.env_doctor(repo, L.venv_py(bug))
+                if installed:
+                    print(f"    env doctor installed: {installed}", flush=True)
             sg.baseline()
             L.grade = lambda b, f: (sg.solved(), {"suite": True})
         # gold patch lives OUTSIDE the repo — git clean cannot delete it
