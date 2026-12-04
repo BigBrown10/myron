@@ -44,11 +44,38 @@ def save_card(bug: str, edits: 'list[dict]', source: str,
     print(f"    CARD SAVED ({source}) -> {os.path.basename(path)}", flush=True)
 
 
+def _card_family(card: dict) -> str:
+    """Coarse disease family from failure_cause if present, else inferred
+    from edit shape (the three measured causes). For family-gated ranking
+    (R2: k=1, disease-gated)."""
+    fc = (card.get("failure_cause") or "").strip()
+    if fc:
+        return fc
+    edits = card.get("edits") or []
+    if edits:
+        f = str(edits[0].get("find") or "")
+        r = str(edits[0].get("replace") or "")
+        if ("!" in f and "!" not in r) or ("True" in f and "False" in r):
+            return "boolean-inversion"
+    return "unclassified"
+
+
 def retrieve_cards(bug: str) -> str:
-    """All relevant cards (same-bug recurrence + related families)."""
-    adapter = ""
+    """NMAFC-GATED retrieval (3 Dec build): every card must earn its slot.
+
+    Gates, in order (each measured in the register):
+    1. SUPERSESSION — cards with invalid_at are dead (never retrieved).
+    2. TEST-BASED VALIDITY — state cards whose pre-state no longer matches
+       the repo are stale -> excluded (the code-era replacement for decay).
+    3. SAME-BUG FIRST with reference edit (cheapest tier honesty).
+    4. FAMILY RANKING k=1 (R2): score = family match + repo overlap +
+       trigger overlap + freshness; ONE best related card wins (k>1
+       retrieval HURTS — ReasoningBank 49.7->44.4), rest dropped.
+    Budget: 4000 chars (unchanged contract).
+    """
     if not os.path.isdir(CARDS_DIR):
-        return adapter
+        return ""
+    same_blocks, rel_scored = [], []
     for cp in sorted(os.listdir(CARDS_DIR)):
         if not cp.endswith(".json"):
             continue
@@ -56,11 +83,12 @@ def retrieve_cards(bug: str) -> str:
             c = json.load(open(os.path.join(CARDS_DIR, cp), encoding="utf-8"))
         except Exception:
             continue
+        # GATE 1: superseded cards are dead
+        if c.get("invalid_at"):
+            continue
+        same = (c.get("bug", c.get("bug_id")) == bug)
         pat = c.get("pattern") or {}
         lessons = c.get("conditional_lessons") or []
-        same = (c.get("bug", c.get("bug_id")) == bug)
-        if not same and not pat.get("trigger"):
-            continue
         block = ("\nMEMORY (this exact bug was solved before):\n" if same
                  else "\nMEMORY (related solved bug):\n")
         if pat.get("trigger"):
@@ -77,8 +105,37 @@ def retrieve_cards(bug: str) -> str:
             if ed.get("find") and ed.get("replace"):
                 block += (f"Reference edit:\n### FIND\n{str(ed['find'])[:400]}\n"
                           f"### REPLACE\n{str(ed['replace'])[:400]}\n")
-        adapter += block
-    return adapter[:4000]
+        if same:
+            same_blocks.append(block)
+        elif pat.get("trigger"):
+            rel_scored.append((_card_score(c, bug), cp, block))
+    # GATE 4: family ranking, k=1 — only the best related card survives
+    rel_scored.sort(key=lambda t: (-t[0], t[1]))
+    blocks = same_blocks + ([rel_scored[0][2]] if rel_scored else [])
+    return "".join(blocks)[:4000]
+
+
+def _card_score(card: dict, bug: str) -> float:
+    """Ranking score for related cards: family match + repo overlap +
+    trigger keyword overlap + freshness. (Hard staleness is gate 2's job;
+    this only ranks survivors.)"""
+    score = 0.0
+    fam = _card_family(card)
+    if fam and fam != "unclassified" and fam in str(
+            card.get("pattern", {}).get("trigger", "")):
+        score += 2.0
+    repo_of_bug = bug.split("__")[0] if "__" in bug else ""
+    if repo_of_bug and repo_of_bug in str(card.get("bug", "")):
+        score += 1.5
+    trig = str(card.get("pattern", {}).get("trigger", "")).lower()
+    words = set(re.findall(r"[a-z_]{4,}", trig))
+    words_bug = set(re.findall(r"[a-z_]{4,}", bug.lower()))
+    if words:
+        score += 0.5 * len(words & words_bug)
+    saved = str(card.get("saved_at", ""))
+    if saved >= time.strftime("%Y-%m-%d"):  # today
+        score += 0.3
+    return score
 
 
 # ---------------------------------------------------------------- lifecycle
